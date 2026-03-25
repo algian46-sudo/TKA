@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Barisan Bilangan (Matematika Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Menggunakan MathJax untuk render rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Matematika</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Barisan Bilangan</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA Matematika. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Kenali jenis barisan: Aritmatika (beda tetap, +/-) atau Geometri (rasio tetap, x/:). Perhatikan pola angka dengan teliti.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+   
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Matematika Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Barisan dan Deret") ---
+        const questions = [
+            // Soal 1: C3 - Pilihan Ganda (Pengetahuan: Suku Berikutnya)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Diberikan barisan bilangan: 5, 9, 13, 17, ... <br> Dua suku berikutnya dari barisan tersebut adalah...",
+                indicator: "Melakukan perhitungan untuk menentukan suku berikutnya dari barisan aritmatika sederhana.",
+                options: [
+                    "20 dan 24",
+                    "21 dan 25",
+                    "21 dan 24",
+                    "19 dan 23",
+                    "22 dan 26"
+                ],
+                answer: 1, // B
+                explanation: "Pola: Ditambah 4 (+4). <br> 17 + 4 = 21. <br> 21 + 4 = 25. <br> Jadi dua suku berikutnya adalah 21 dan 25."
+            },
+            
+            // Soal 2: C4 - Pilihan Ganda Kompleks (Aplikasi: Tabungan Aritmatika)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Andi menabung setiap hari. Pada hari pertama ia menabung Rp2.000,00, hari kedua Rp2.500,00, hari ketiga Rp3.000,00, dan seterusnya dengan kenaikan tetap. Manakah pernyataan yang **benar**? (Pilih jawaban yang benar)",
+                indicator: "Memodelkan permasalahan kontekstual tabungan ke dalam konsep barisan aritmatika.",
+                options: [
+                    "Kenaikan tabungan setiap hari adalah Rp500,00.",
+                    "Besar tabungan pada hari ke-10 adalah Rp6.500,00.",
+                    "Rumus suku ke-n adalah \\( U_n = 2000 + 500n \\).",
+                    "Masalah ini merupakan penerapan barisan geometri.",
+                    "Besar tabungan pada hari ke-5 adalah Rp4.000,00."
+                ],
+                answers: [0, 1, 4], // A, B, E
+                explanation: "Beda (b) = 500. <br> \\(U_{10} = a + 9b = 2000 + 9(500) = 2000+4500 = 6500\\). <br> \\(U_5 = a + 4b = 2000 + 2000 = 4000\\). <br> Rumus salah, harusnya \\(U_n = 2000 + (n-1)500 = 500n + 1500\\)."
+            },
+
+            // Soal 3: C3 - Kategori Benar/Salah (Pengetahuan: Identifikasi Pola)
+            {
+                type: 'category',
+                level: 'C3',
+                question: "Tentukan apakah pernyataan mengenai jenis barisan berikut Benar atau Salah:",
+                indicator: "Mengelompokkan barisan bilangan berdasarkan karakteristik polanya (aritmatika, geometri, atau bertingkat).",
+                statements: [
+                    { text: "Barisan 2, 4, 8, 16, ... adalah barisan geometri.", isTrue: true },
+                    { text: "Barisan 10, 7, 4, 1, ... adalah barisan aritmatika dengan beda -3.", isTrue: true },
+                    { text: "Barisan 1, 4, 9, 16, ... adalah barisan aritmatika.", isTrue: false }
+                ],
+                explanation: "1. Benar (Rasio x2). <br> 2. Benar (Beda -3). <br> 3. Salah (Ini barisan persegi/kuadrat, bedanya tidak tetap)."
+            },
+
+            // Soal 4: C4 - Pilihan Ganda (Aplikasi: Pelipatan Kertas)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Selembar kertas dipotong menjadi 2 bagian sama besar. Kemudian setiap bagian dipotong lagi menjadi 2 bagian sama besar, dan seterusnya. Banyak potongan kertas setelah pemotongan ke-5 adalah...",
+                indicator: "Mengaplikasikan rumus barisan geometri untuk menyelesaikan masalah pembelahan/pelipatan benda.",
+                options: [
+                    "10 potong",
+                    "12 potong",
+                    "16 potong",
+                    "32 potong",
+                    "64 potong"
+                ],
+                answer: 3, // D
+                explanation: "Ini barisan geometri dengan rasio 2. <br> Awal (n=0): 1 lembar. <br> Potongan ke-1: 2. <br> Ke-2: 4. <br> Ke-5: \\( 2^5 = 32 \\)."
+            },
+
+            // Soal 5: C5 - Pilihan Ganda (Evaluasi: Validitas Rumus)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Budi mengamati pola bilangan: 3, 7, 11, 15, ... Ia menyimpulkan bahwa rumus suku ke-n dari barisan tersebut adalah \\( U_n = 3n + 1 \\). Evaluasilah kesimpulan Budi!",
+                indicator: "Mengevaluasi alternatif solusi (rumus suku ke-n) yang diajukan untuk menemukan kesalahan konsep.",
+                options: [
+                    "Rumus Budi benar karena untuk n=1 hasilnya 4, dekat dengan 3.",
+                    "Rumus Budi salah, seharusnya \\( U_n = 4n - 1 \\).",
+                    "Rumus Budi salah, seharusnya \\( U_n = 4n + 1 \\).",
+                    "Rumus Budi benar, karena bedanya adalah 3.",
+                    "Rumus Budi salah, seharusnya \\( U_n = n + 4 \\)."
+                ],
+                answer: 1, // B
+                explanation: "Cek barisan: b = 4. Maka rumus pasti mengandung \\(4n\\). <br> Untuk \\(n=1\\), hasil harus 3. <br> \\(4(1) - 1 = 3\\). Jadi rumus yang benar adalah \\(4n - 1\\). Rumus Budi salah."
+            },
+
+            // Soal 6: C6 - Pilihan Ganda (Penalaran: Barisan Fibonacci)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Perhatikan pola bilangan berikut: 1, 1, 2, 3, 5, \\(x\\), 13, 21. <br> Nilai \\(x\\) yang memenuhi pola tersebut adalah... dan pola ini disebut...",
+                indicator: "Menarik kesimpulan valid mengenai nilai suku yang hilang dalam barisan Fibonacci.",
+                options: [
+                    "8, Barisan Aritmatika",
+                    "7, Barisan Geometri",
+                    "8, Barisan Fibonacci",
+                    "10, Barisan Persegi",
+                    "9, Barisan Ganjil"
+                ],
+                answer: 2, // C
+                explanation: "Pola: Suku berikutnya adalah jumlah dua suku sebelumnya (1+1=2, 1+2=3, 2+3=5). <br> Maka \\(x = 3 + 5 = 8\\). Cek selanjutnya: 5+8=13 (Benar). Ini adalah ciri **Barisan Fibonacci**."
+            },
+
+            // Soal 7: C4 - Pilihan Ganda Kompleks (Aplikasi: Susunan Kursi)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Dalam sebuah gedung pertunjukan, baris paling depan (baris 1) terdapat 15 kursi, baris 2 terdapat 19 kursi, baris 3 terdapat 23 kursi, dan seterusnya. Manakah pernyataan yang **benar**? (Pilih jawaban yang benar)",
+                indicator: "Menjelaskan makna dari situasi susunan kursi stadion menggunakan konsep barisan aritmatika.",
+                options: [
+                    "Beda atau selisih kursi antar baris adalah 4.",
+                    "Banyak kursi pada baris ke-5 adalah 31 kursi.",
+                    "Banyak kursi pada baris ke-10 dapat dihitung dengan rumus \\(15 + 9 \\times 4\\).",
+                    "Pola ini membentuk barisan geometri.",
+                    "Total kursi hingga baris ke-2 adalah 34."
+                ],
+                answers: [0, 1, 2, 4], // A, B, C, E
+                explanation: "Beda = 4 (A Benar). <br> \\(U_5 = 15 + 4(4) = 15+16=31\\) (B Benar). <br> \\(U_{10} = a+9b\\) (C Benar). <br> Total 2 baris = 15+19=34 (E Benar)."
+            },
+
+            // Soal 8: C5 - Kategori Benar/Salah (Penalaran: Perbandingan Pertumbuhan)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Bandingkan dua skema tabungan berikut:<br>Skema A: Menabung Rp100.000 di awal, lalu bertambah Rp10.000 setiap bulan.<br>Skema B: Menabung Rp1.000 di awal, lalu jumlahnya menjadi 2 kali lipat setiap bulan.<br>Evaluasi pernyataan berikut:",
+                indicator: "Membandingkan laju pertumbuhan dua barisan bilangan (aritmatika vs geometri) untuk pengambilan keputusan jangka panjang.",
+                statements: [
+                    { text: "Skema A mengikuti pola barisan aritmatika, sedangkan Skema B geometri.", isTrue: true },
+                    { text: "Pada bulan ke-5, jumlah uang di Skema A lebih besar daripada Skema B.", isTrue: true },
+                    { text: "Untuk jangka panjang (misal 2 tahun), Skema A akan menghasilkan uang jauh lebih banyak daripada Skema B.", isTrue: false }
+                ],
+                explanation: "1. Benar. 2. Benar (A: 140rb vs B: 16rb). 3. **Salah**, pertumbuhan eksponensial (Geometri) Skema B akan jauh melampaui A dalam jangka panjang."
+            },
+
+            // Soal 9: C3 - Pilihan Ganda (Pengetahuan: Identifikasi Rumus)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Rumus suku ke-n dari barisan bilangan 2, 6, 12, 20, ... adalah...",
+                indicator: "Mengidentifikasi rumus suku ke-n dari pola bilangan persegi panjang (bertingkat satu).",
+                options: [
+                    "\\( U_n = 2n \\)",
+                    "\\( U_n = n^2 + 1 \\)",
+                    "\\( U_n = n(n + 1) \\)",
+                    "\\( U_n = 2n + 2 \\)",
+                    "\\( U_n = 3n - 1 \\)"
+                ],
+                answer: 2, // C
+                explanation: "Cek opsi C: <br> n=1 -> 1(2)=2. <br> n=2 -> 2(3)=6. <br> n=3 -> 3(4)=12. <br> Cocok. Pola ini disebut pola bilangan persegi panjang."
+            },
+
+            // Soal 10: C6 - Pilihan Ganda (Penalaran: Potongan Tali Geometri)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Seutas tali dipotong menjadi 5 bagian yang panjangnya membentuk barisan geometri. Jika potongan tali terpendek adalah 4 cm dan potongan tali terpanjang adalah 324 cm, berapakah panjang potongan tali yang berada di urutan **ke-3 (tengah)**?",
+                indicator: "Menarik kesimpulan tentang nilai suku tengah dari informasi suku awal dan akhir barisan geometri.",
+                options: [
+                    "12 cm",
+                    "36 cm",
+                    "108 cm",
+                    "24 cm",
+                    "54 cm"
+                ],
+                answer: 1, // B
+                explanation: "Diketahui \\(U_1 = a = 4\\) dan \\(U_5 = ar^4 = 324\\). <br> \\(r^4 = 324 / 4 = 81\\). <br> Maka \\(r = 3\\). <br> Suku ke-3 (tengah) = \\(ar^2 = 4 \\times 3^2 = 4 \\times 9 = 36\\) cm."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+            
+            // Trigger MathJax typeset after rendering
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+            // Typeset MathJax in feedback explanation
+            if (window.MathJax) {
+                MathJax.typesetPromise([fb]);
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

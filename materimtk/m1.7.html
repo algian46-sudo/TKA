@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Fungsi Invers dan Representasinya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Fungsi Invers dan Representasinya</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar dan Fungsi</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait konsep, sifat, dan representasi (aljabar, grafik) dari fungsi invers.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Fungsi Invers</h2>
+            <p>Halo! Dalam kehidupan sehari-hari, kita sering melakukan operasi "kebalikan" atau "invers".</p>
+            <ul>
+                <li>Aktivitas: Memakai sepatu &rarr; Inversnya: Melepas sepatu.</li>
+                <li>Aktivitas: Mengunci pintu &rarr; Inversnya: Membuka kunci pintu.</li>
+            </ul>
+            <p>Dalam matematika, <strong>fungsi</strong> bisa kita anggap sebagai "mesin" yang mengubah input (<code>x</code>) menjadi output (<code>y</code>). </p>
+            <p>Sebuah <strong>fungsi invers</strong> (ditulis <code>f⁻¹</code>, dibaca "f invers") adalah "mesin kebalikan" yang mengubah output (<code>y</code>) tadi kembali menjadi input (<code>x</code>) semula.</p>
+            
+            <div class="text-example-green">
+                <p>Jika fungsi <code>f</code> memetakan <code>x</code> ke <code>y</code>, (ditulis <code>f(x) = y</code>),
+                <br>maka fungsi invers <code>f⁻¹</code> memetakan <code>y</code> kembali ke <code>x</code> (ditulis <code>f⁻¹(y) = x</code>).</p>
+                <p>Sederhananya: <strong>Invers adalah proses membalik hubungan x dan y.</strong></p>
+            </div>
+
+            <h3>Syarat Fungsi Memiliki Invers</h3>
+            <p>Penting! <strong>Tidak semua fungsi memiliki invers.</strong> Sebuah fungsi *hanya* bisa dibalik (memiliki invers) jika fungsi tersebut adalah <strong>fungsi bijektif (satu-ke-satu)</strong>.</p>
+            <p>Artinya: Satu input (x) hanya boleh punya satu output (y), dan satu output (y) hanya boleh berasal dari satu input (x).</p>
+            <ul>
+                <li><strong>Contoh Punya Invers:</strong> <code>f(x) = x + 3</code>. (Fungsi linear pasti satu-ke-satu).
+                <br><code>f(2) = 5</code>. Inversnya jelas, <code>5</code> pasti berasal dari <code>2</code>.</li>
+                <li><strong>Contoh TIDAK Punya Invers:</strong> <code>f(x) = x²</code>.
+                <br><code>f(2) = 4</code>
+                <br><code>f(-2) = 4</code>
+                <br>Masalah: Jika outputnya <code>4</code>, inversnya berapa? <code>2</code> atau <code>-2</code>? Karena membingungkan (tidak satu-ke-satu), maka <code>f(x) = x²</code> secara utuh tidak memiliki invers.</li>
+            </ul>
+            
+            <h2>B. Mengaplikasikan: Menemukan Rumus Fungsi Invers</h2>
+            <p>Kita bisa menemukan rumus aljabar untuk fungsi invers. Ada 3 langkah mudah:</p>
+            <ol class="list-decimal">
+                <li>Ubah <code>f(x)</code> menjadi <code>y</code>.</li>
+                <li>Selesaikan persamaan tersebut untuk <code>x</code> (buat agar menjadi bentuk <code>x = ...</code>).</li>
+                <li>Ganti <code>x</code> dengan <code>f⁻¹(x)</code> dan ganti <code>y</code> dengan <code>x</code>.</li>
+            </ol>
+
+            <h3>Contoh 1: Fungsi Linear</h3>
+            <p>Tentukan invers dari <code>f(x) = 3x - 5</code>.</p>
+            <ul>
+                <li><strong>Langkah 1:</strong> <code>y = 3x - 5</code></li>
+                <li><strong>Langkah 2 (Selesaikan x):</strong>
+                <br><code>y + 5 = 3x</code>
+                <br><code>x = (y + 5) / 3</code></li>
+                <li><strong>Langkah 3 (Ganti x dan y):</strong>
+                <br><code>f⁻¹(x) = (x + 5) / 3</code></li>
+                <li><strong>Selesai.</strong> Invers dari <code>f(x) = 3x - 5</code> adalah <code>f⁻¹(x) = (x + 5) / 3</code>.</li>
+            </ul>
+            
+            <h3>Contoh 2: Fungsi Rasional (Pecahan)</h3>
+            <p>Tentukan invers dari <code>f(x) = (2x + 1) / (x - 4)</code>, dimana <code>x ≠ 4</code>.</p>
+            <ul>
+                <li><strong>Langkah 1:</strong> <code>y = (2x + 1) / (x - 4)</code></li>
+                <li><strong>Langkah 2 (Selesaikan x):</strong>
+                <br><code>y(x - 4) = 2x + 1</code> (Kali silang)
+                <br><code>xy - 4y = 2x + 1</code> (Distributif)
+                <br><code>xy - 2x = 4y + 1</code> (Kumpulkan semua 'x' di satu sisi)
+                <br><code>x(y - 2) = 4y + 1</code> (Keluarkan/Faktorkan 'x')
+                <br><code>x = (4y + 1) / (y - 2)</code> (Bagi)</li>
+                <li><strong>Langkah 3 (Ganti x dan y):</strong>
+                <br><code>f⁻¹(x) = (4x + 1) / (x - 2)</code></li>
+                <li><strong>Selesai.</strong> Inversnya adalah <code>f⁻¹(x) = (4x + 1) / (x - 2)</code>, dimana <code>x ≠ 2</code>.</li>
+            </ul>
+
+            <h2>C. Bernalar: Representasi dan Sifat-Sifat Invers</h2>
+            <p>Invers bukan hanya soal rumus. Kita bisa "melihat" invers secara visual (grafik) dan memahami sifatnya yang unik.</p>
+
+            <h3>1. Representasi Grafik (Visual)</h3>
+            <p>Ini adalah konsep yang sangat indah. Jika Anda menggambar grafik <code>f(x)</code> dan grafik <code>f⁻¹(x)</code> pada satu bidang Kartesius, Anda akan melihat sesuatu yang istimewa.</p>
+            <p><strong>Grafik <code>f⁻¹(x)</code> adalah cerminan (refleksi) dari grafik <code>f(x)</code> terhadap garis <code>y = x</code>.</strong> </p>
+            <p><strong>Mengapa?</strong> Ingat, invers adalah menukar <code>x</code> dan <code>y</code>.
+            <br>Jika titik <code>(a, b)</code> ada di grafik <code>f(x)</code> (misal <code>(3, 4)</code>),
+            <br>maka titik <code>(b, a)</code> pasti ada di grafik <code>f⁻¹(x)</code> (pasti <code>(4, 3)</code>).
+            <br>Proses menukar <code>(a, b)</code> menjadi <code>(b, a)</code> adalah definisi geometris dari pencerminan terhadap garis <code>y = x</code>.</p>
+            
+            <h3>2. Sifat Komposisi (Tes Fungsi Invers)</h3>
+            <p>Bagaimana cara menguji apakah dua fungsi <code>f(x)</code> dan <code>g(x)</code> benar-benar saling invers? Kita gunakan komposisi fungsi.</p>
+            <p>Jika <code>f</code> dan <code>g</code> saling invers, mereka akan "membatalkan" satu sama lain dan menghasilkan input aslinya (<code>x</code>).</p>
+            <p><code>(f o g)(x) = f(g(x)) = x</code>
+            <br><strong>DAN</strong>
+            <br><code>(g o f)(x) = g(f(x)) = x</code></p>
+            
+            <p><i>Uji Coba Contoh 1: <code>f(x) = 3x - 5</code> dan <code>g(x) = (x + 5) / 3</code></i>
+            <br><code>f(g(x)) = f( (x + 5) / 3 ) = 3[ (x + 5) / 3 ] - 5 = (x + 5) - 5 = x</code>. (Benar!)
+            <br><code>g(f(x)) = g( 3x - 5 ) = [ (3x - 5) + 5 ] / 3 = (3x) / 3 = x</code>. (Benar!)
+            <br><strong>Penalaran:</strong> Karena keduanya menghasilkan <code>x</code>, terbukti bahwa <code>f</code> dan <code>g</code> saling invers.</p>
+
+            <h3>Studi Kasus 3: Penerapan (Bernalar)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah toko pakaian di Amerika menjual jaket. Rumus untuk mengubah ukuran jaket Eropa (<code>E</code>) ke ukuran Amerika (<code>A</code>) adalah <code>A(E) = 2E + 8</code>.
+                <br>Seorang turis dari Prancis (Eropa) ingin membeli jaket. Ia tahu ukuran Amerikanya (<code>A</code>) tapi lupa ukuran Eropanya (<code>E</code>). Buatlah fungsi invers untuk membantu turis itu menemukan ukuran Eropanya jika ia tahu ukuran Amerikanya!</p>
+                
+                <p><strong>Penalaran (Langkah 1: Membuat Model):</strong>
+                <br>Kita punya fungsi <code>A = 2E + 8</code>.
+                <br>Kita ingin mencari fungsi kebalikannya: <code>E</code> sebagai fungsi dari <code>A</code>, atau <code>E(A)</code>. Ini adalah masalah invers!</p>
+                
+                <p><strong>Penalaran (Langkah 2: Selesaikan 'E'):</strong>
+                <br><code>A = 2E + 8</code>
+                <br><code>A - 8 = 2E</code>
+                <br><code>E = (A - 8) / 2</code></p>
+                
+                <p><strong>Penalaran (Langkah 3: Jawaban):</strong>
+                <br>Fungsi inversnya adalah <code>E(A) = (A - 8) / 2</code>.
+                <br>Jadi, jika turis itu tahu ukuran Amerikanya <code>40</code>, ukuran Eropanya adalah:
+                <br><code>E(40) = (40 - 8) / 2 = 32 / 2 = 16</code>.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

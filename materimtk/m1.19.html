@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Perbandingan Trigonometri Dasar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Perbandingan Trigonometri Dasar</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait perbandingan trigonometri (sinus, kosinus, tangen, kotangen, sekan, kosekan).</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Trigonometri</h2>
+            <p>Halo! Pernahkah kalian berpikir bagaimana kita bisa mengukur tinggi gunung atau lebar sungai tanpa harus mengukurnya langsung dengan meteran? Jawabannya ada di <strong>Trigonometri</strong>.</p>
+            <p>Trigonometri adalah cabang matematika yang mempelajari hubungan antara <strong>sudut</strong> dan <strong>sisi</strong> pada segitiga. Fondasinya dimulai dari <strong>segitiga siku-siku</strong>.</p>
+            
+            <h3>Konsep Kunci: Sisi DEPAN, SAMPING, dan MIRING</h3>
+            <p>Ini adalah konsep paling penting. Perhatikan sebuah segitiga siku-siku dengan sudut $\theta$ (theta) sebagai acuan kita.</p>
+            
+            <!--  -->
+            <div class="my-4 p-4 bg-gray-100 rounded-lg text-center">
+                <p class="text-gray-600 italic">[Gambar segitiga siku-siku. Sudut $\theta$ di kiri bawah. Sisi Miring (Hipotenusa) di seberang sudut 90°. Sisi Depan di seberang sudut $\theta$. Sisi Samping di sebelah sudut $\theta$.]</p>
+            </div>
+
+            <ol class="list-decimal">
+                <li><strong>Sisi Miring (MI / Hipotenusa):</strong> Sisi terpanjang, <strong>selalu</strong> di seberang sudut siku-siku 90°.</li>
+                <li><strong>Sisi Depan (DE):</strong> Sisi yang berada <strong>di seberang</strong> sudut acuan ($\theta$).</li>
+                <li><strong>Sisi Samping (SA):</strong> Sisi yang berada <strong>di sebelah</strong> sudut acuan ($\theta$) (dan bukan sisi miring).</li>
+            </ol>
+            
+            <div class="bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg mt-4">
+                <strong>Peringatan Penting:</strong> Posisi 'Depan' dan 'Samping' <strong>BERGANTUNG PADA SUDUT $\theta$</strong> yang kita lihat! Jika sudutnya pindah, sisi Depan dan Sampingnya juga akan bertukar.
+            </div>
+
+            <h2>B. Mengaplikasikan: 6 Perbandingan Trigonometri</h2>
+            <p>Trigonometri mendefinisikan 6 perbandingan (rasio) ajaib berdasarkan ketiga sisi tersebut. Cara termudah menghafalnya adalah dengan jembatan keledai <strong>"SinDeMi, CosSaMi, TanDeSa"</strong>.</p>
+
+            <h3>1. Tiga Rasio Utama (Sin, Cos, Tan)</h3>
+            <ul>
+                <li><strong>Sinus (<code>sin</code>):</strong> $\sin(\theta) = \frac{\text{Depan}}{\text{Miring}}$ (SinDeMi)</li>
+                <li><strong>Kosinus (<code>cos</code>):</strong> $\cos(\theta) = \frac{\text{Samping}}{\text{Miring}}$ (CosSaMi)</li>
+                <li><strong>Tangen (<code>tan</code>):</strong> $\tan(\theta) = \frac{\text{Depan}}{\text{Samping}}$ (TanDeSa)</li>
+            </ul>
+
+            <h3>2. Tiga Rasio Kebalikan (Csc, Sec, Cot)</h3>
+            <p>Ini adalah kebalikan dari tiga rasio utama:</p>
+            <ul>
+                <li><strong>Kosekan (<code>csc</code>):</strong> Kebalikan dari Sinus.
+                <br>$\csc(\theta) = \frac{1}{\sin(\theta)} = \frac{\text{Miring}}{\text{Depan}}$</li>
+                
+                <li><strong>Sekan (<code>sec</code>):</strong> Kebalikan dari Kosinus.
+                <br>$\sec(\theta) = \frac{1}{\cos(\theta)} = \frac{\text{Miring}}{\text{Samping}}$</li>
+                
+                <li><strong>Kotangen (<code>cot</code>):</strong> Kebalikan dari Tangen.
+                <br>$\cot(\theta) = \frac{1}{\tan(\theta)} = \frac{\text{Samping}}{\text{Depan}}$</li>
+            </ul>
+
+            <h3>Contoh Aplikasi Rumus</h3>
+            <p>Perhatikan segitiga siku-siku dengan sisi 3 cm, 4 cm, dan 5 cm. (Ingat Tripel Pythagoras: $3^2 + 4^2 = 5^2$).</p>
+            <!--  -->
+            <p class="text-gray-600 italic text-center">[Gambar segitiga siku-siku, alas 4, tinggi 3, miring 5. Sudut $\theta$ ada di antara sisi 4 dan 5.]</p>
+            <p>Jika $\theta$ adalah sudut yang diapit sisi 4 (Samping) dan 5 (Miring):</p>
+            <ul>
+                <li>Depan (DE) = 3</li>
+                <li>Samping (SA) = 4</li>
+                <li>Miring (MI) = 5</li>
+            </ul>
+            <p><strong>Maka, 6 perbandingannya adalah:</strong></p>
+            <div class="grid grid-cols-2 gap-4">
+                <ul>
+                    <li>$\sin(\theta) = \frac{DE}{MI} = \frac{3}{5}$</li>
+                    <li>$\cos(\theta) = \frac{SA}{MI} = \frac{4}{5}$</li>
+                    <li>$\tan(\theta) = \frac{DE}{SA} = \frac{3}{4}$</li>
+                </ul>
+                <ul>
+                    <li>$\csc(\theta) = \frac{MI}{DE} = \frac{5}{3}$</li>
+                    <li>$\sec(\theta) = \frac{MI}{SA} = \frac{5}{4}$</li>
+                    <li>$\cot(\theta) = \frac{SA}{DE} = \frac{4}{3}$</li>
+                </ul>
+            </div>
+            
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Inilah kekuatan trigonometri. Jika kita tahu <strong>satu sisi</strong> dan <strong>satu sudut</strong>, kita bisa mencari semua sisi lainnya.</p>
+
+            <h3>Konsep Kunci 2: Sudut Istimewa</h3>
+            <p>Untuk bisa menghitung tanpa kalkulator, kita harus menghafal nilai-nilai dari "sudut istimewa" (0°, 30°, 45°, 60°, 90°).</p>
+            <!--  -->
+            <table class="w-full text-left border-collapse border border-gray-400 my-4">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border border-gray-300 p-2">$\theta$</th>
+                        <th class="border border-gray-300 p-2">0°</th>
+                        <th class="border border-gray-300 p-2">30°</th>
+                        <th class="border border-gray-300 p-2">45°</th>
+                        <th class="border border-gray-300 p-2">60°</th>
+                        <th class="border border-gray-300 p-2">90°</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border border-gray-300 p-2">$\sin(\theta)$</td>
+                        <td class="border border-gray-300 p-2">$0$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}\sqrt{2}$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}\sqrt{3}$</td>
+                        <td class="border border-gray-300 p-2">$1$</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2">$\cos(\theta)$</td>
+                        <td class="border border-gray-300 p-2">$1$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}\sqrt{3}$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}\sqrt{2}$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{2}$</td>
+                        <td class="border border-gray-300 p-2">$0$</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2">$\tan(\theta)$</td>
+                        <td class="border border-gray-300 p-2">$0$</td>
+                        <td class="border border-gray-300 p-2">$\frac{1}{3}\sqrt{3}$</td>
+                        <td class="border border-gray-300 p-2">$1$</td>
+                        <td class="border border-gray-300 p-2">$\sqrt{3}$</td>
+                        <td class="border border-gray-300 p-2">Tak terdefinisi</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Studi Kasus 1: Mengukur Tinggi Pohon (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Budi (tinggi 1,6 m) berdiri 12 meter dari sebatang pohon.  Ia mengukur sudut elevasi (sudut pandang ke atas) ke puncak pohon sebesar 30°. Berapa tinggi total pohon tersebut?</p>
+                
+                <p><strong>Penalaran (Langkah 1: Visualisasi):</strong>
+                <br>Ada segitiga siku-siku yang terbentuk oleh mata Budi, puncak pohon, dan garis horizontal sejajar tanah.</p>
+                <ul>
+                    <li>Sudut acuan ($\theta$) = 30°.</li>
+                    <li>Sisi Samping (SA) = Jarak Budi ke pohon = 12 m.</li>
+                    <li>Sisi Depan (DE) = Tinggi pohon di atas mata Budi (Kita sebut <code>t</code>).</li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 2: Pilih Rumus):</strong>
+                <br>Kita tahu SA (12 m) dan $\theta$ (30°). Kita ingin mencari DE (t).
+                <br>Rumus yang menghubungkan DE dan SA adalah <strong>TanDeSa</strong> (Tangen).
+                <br>$\tan(\theta) = \frac{DE}{SA}$</p>
+
+                <p><strong>Penalaran (Langkah 3: Hitung):</strong>
+                <br>$\tan(30^\circ) = \frac{t}{12}$
+                <br>Lihat tabel: $\tan(30^\circ) = \frac{1}{3}\sqrt{3}$ (atau $\frac{1}{\sqrt{3}}$)
+                <br>$t = 12 \times \tan(30^\circ) = 12 \times (\frac{\sqrt{3}}{3}) = 4\sqrt{3}$ meter.
+                <br>($\sqrt{3} \approx 1.73$, jadi $t \approx 4 \times 1.73 = 6.92$ meter).</p>
+
+                <p><strong>Penalaran (Langkah 4: Jawab Pertanyaan):</strong>
+                <br><code>t</code> (6.92 m) baru tinggi pohon di atas mata Budi.
+                <br>Tinggi Total Pohon = <code>t</code> + Tinggi Budi
+                <br>Tinggi Total = $6.92 + 1.6 = 8.52$ meter.</p>
+                
+                <p><strong>Jawaban:</strong> Tinggi total pohon adalah $4\sqrt{3} + 1.6$ meter, atau sekitar 8.52 meter.</p>
+            </div>
+            
+            <h3>Studi Kasus 2: Mencari Sudut Kemiringan</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah tangga sepanjang 5 meter bersandar pada tembok.  Jarak kaki tangga ke tembok adalah 3 meter. Berapa besar sudut ($\theta$) yang dibentuk tangga dengan lantai?</p>
+                
+                <p><strong>Penalaran (Langkah 1: Visualisasi):</strong>
+                <br>Tangga, lantai, dan tembok membentuk segitiga siku-siku.</p>
+                <ul>
+                    <li>Sudut acuan ($\theta$) ada di lantai.</li>
+                    <li>Sisi Miring (MI) = Panjang tangga = 5 m.</li>
+                    <li>Sisi Samping (SA) = Jarak kaki tangga ke tembok = 3 m.</li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 2: Pilih Rumus):</strong>
+                <br>Kita tahu SA (3 m) dan MI (5 m). Kita ingin mencari sudut $\theta$.
+                <br>Rumus yang menghubungkan SA dan MI adalah <strong>CosSaMi</strong> (Kosinus).
+                <br>$\cos(\theta) = \frac{SA}{MI}$</p>
+
+                <p><strong>Penalaran (Langkah 3: Hitung):</strong>
+                <br>$\cos(\theta) = \frac{3}{5} = 0.6$
+                <br>Untuk mencari sudut ($\theta$) dari nilai kosinus, kita menggunakan fungsi invers (Arccos) di kalkulator.
+                <br>$\theta = \arccos(0.6)$
+                <br>$\theta \approx 53.1^\circ$</p>
+                
+                <p><strong>Jawaban:</strong> Sudut kemiringan tangga dengan lantai adalah sekitar 53.1°.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

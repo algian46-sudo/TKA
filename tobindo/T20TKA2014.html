@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal TKA: Bahasa Indonesia Fase D (Kelas 9)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+            color: #1e293b;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #15803d, #16a34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .option-button, .category-button, .matching-select {
+            transition: all 0.2s ease-in-out;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+        }
+        .option-button:hover:not(:disabled), .category-button:hover:not(:disabled), .matching-select:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #22c55e;
+        }
+        .option-button.selected, .category-button.selected {
+            background-color: #22c55e;
+            color: #FFFFFF;
+            border-color: #16a34a;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+        }
+        .option-button.correct, .category-button.correct, .matching-select.correct {
+            background-color: #16a34a !important;
+            color: white !important;
+            border-color: #15803d !important;
+        }
+        .option-button.incorrect, .category-button.incorrect, .matching-select.incorrect {
+            background-color: #dc2626 !important;
+            color: white !important;
+            border-color: #b91c1c !important;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .main-button {
+            background: linear-gradient(to right, #15803d, #16a34a);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .main-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(22, 163, 74, 0.25);
+        }
+        #koreksi-button {
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .question-text {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            color: #334155;
+        }
+        .stimulus-text {
+            background-color: #f8fafc;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        #notification {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: top 0.5s ease-in-out;
+            z-index: 1000;
+        }
+        #notification.show {
+            top: 20px;
+        }
+        #notification.success {
+            background-color: #22c55e;
+        }
+        #notification.error {
+            background-color: #ef4444;
+        }
+        .form-input {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-input:focus {
+            background-color: #ffffff;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="notification"></div>
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-full">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-800 mb-2">
+                <span class="gradient-text">Latihan Soal TKA: Bahasa Indonesia SMP</span>
+            </h1>
+            <p class="text-lg text-slate-500">Kelas IX - Literasi & Pemahaman Teks</p>
+        </header>
+        
+        <div id="identity-page" class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 mb-8 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Isi Data Diri</h2>
+            <div class="space-y-4">
+                <div>
+                    <label for="nama-siswa" class="block text-sm font-medium text-gray-600 mb-1">Nama Lengkap</label>
+                    <input type="text" id="nama-siswa" name="nama-siswa" placeholder="Masukkan nama lengkap Anda..." class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition">
+                </div>
+                <div>
+                    <label for="asal-sekolah" class="block text-sm font-medium text-gray-600 mb-1">Asal Sekolah</label>
+                    <input type="text" id="asal-sekolah" name="asal-sekolah" placeholder="Masukkan nama sekolah Anda..." class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition">
+                </div>
+                <div>
+                    <label for="kelas" class="block text-sm font-medium text-gray-600 mb-1">Kelas</label>
+                    <input type="text" id="kelas" name="kelas" placeholder="Masukkan kelas Anda..." class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition">
+                </div>
+                <div>
+                    <label for="no-absen" class="block text-sm font-medium text-gray-600 mb-1">No Presensi / No Absen</label>
+                    <input type="number" id="no-absen" name="no-absen" placeholder="Masukkan nomor absen Anda..." class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition">
+                </div>
+            </div>
+            <button id="start-quiz-button" class="mt-8 w-full main-button text-white px-4 py-3 rounded-lg hover:bg-green-700 transition-colors text-lg font-bold">Mulai Latihan</button>
+        </div>
+
+        <div id="quiz-page" class="hidden">
+            <div id="mobile-timer-bar" class="lg:hidden fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-sm p-3 z-50 border-b border-slate-200 shadow-sm">
+                <div class="max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-6 lg:px-8">
+                    <h3 class="text-base font-semibold text-slate-800">Sisa Waktu</h3>
+                    <p id="mobile-timer" class="text-xl font-bold text-green-600 tracking-wider">60:00</p>
+                </div>
+            </div>
+
+            <main class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-20 lg:pt-0">
+                <div id="question-container" class="lg:col-span-9 space-y-6">
+                    <!-- Soal dimuat di sini -->
+                </div>
+
+                <aside class="lg:col-span-3">
+                    <div class="sticky top-8">
+                        <div class="card p-6">
+                            <div class="hidden lg:block text-center mb-4">
+                                <h3 class="text-lg font-semibold text-slate-600">Sisa Waktu</h3>
+                                <p id="timer" class="text-4xl font-bold text-green-600">60:00</p>
+                            </div>
+                            <hr class="hidden lg:block my-4">
+                            <h2 class="text-xl font-bold mb-4 text-center text-slate-700">Laporan Skor</h2>
+                            <div class="chart-container relative w-full max-w-xs mx-auto h-64">
+                                <canvas id="scoreChart"></canvas>
+                            </div>
+                            <div id="score-details" class="mt-4 text-center space-y-2">
+                                <p class="text-lg">Total Soal: <span id="total-questions" class="font-semibold text-slate-800">0</span></p>
+                                <p class="text-lg">Benar: <span id="correct-answers" class="font-semibold text-green-600">0</span></p>
+                                <p class="text-lg">Salah: <span id="incorrect-answers" class="font-semibold text-red-600">0</span></p>
+                                <button id="reset-button" class="mt-4 w-full main-button text-white px-4 py-2 rounded-lg transition-colors font-semibold">Ulangi Latihan</button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Data Soal: 30 Soal (PG, PG Kompleks, Kategori) - Diacak
+        const questions = [
+            // --- SOAL PILIHAN GANDA (MCQ - 5 Opsi) ---
+            {
+                type: 'mcq', level: 2, 
+                stimulus: "Bacalah paragraf berikut:\n'Ekosistem terumbu karang merupakan habitat bagi ribuan biota laut. Namun, kerusakan akibat *bleaching* atau pemutihan karang semakin meluas akibat kenaikan suhu air laut.'",
+                question: "Makna istilah *bleaching* dalam konteks paragraf tersebut adalah...",
+                indicator: "Mengidentifikasi penggunaan istilah dalam berbagai bidang (Sains/Lingkungan).",
+                options: ["Pewarnaan karang menjadi lebih cerah", "Proses hilangnya warna pada karang akibat stres lingkungan", "Pertumbuhan karang yang sangat cepat", "Perpindahan habitat biota laut ke tempat lain", "Pencemaran air laut oleh limbah industri"],
+                answer: "Proses hilangnya warna pada karang akibat stres lingkungan",
+                explanation: "Bleaching (pemutihan) pada karang adalah fenomena lepasnya alga simbiotik yang menyebabkan karang menjadi putih/pucat, biasanya karena suhu air yang panas."
+            },
+            {
+                type: 'mcq', level: 3, 
+                stimulus: "Kutipan Novel:\n'Mentari baru saja mengintip malu-malu dari balik bukit, menyisakan embun yang masih menggelayut manja di dedaunan. Udara dingin menusuk tulang, namun para petani sudah bergegas memikul cangkul menuju sawah.'",
+                question: "Latar waktu dan suasana yang tergambar dalam kutipan tersebut adalah...",
+                indicator: "Mengidentifikasi objek dan/atau latar berdasarkan teks fiksi.",
+                options: ["Sore hari yang hangat", "Siang hari yang terik", "Pagi hari yang dingin dan giat", "Malam hari yang sunyi", "Senja yang syahdu"],
+                answer: "Pagi hari yang dingin dan giat",
+                explanation: "'Mentari mengintip', 'embun', dan 'udara dingin' menunjukkan pagi hari. Aktivitas petani menunjukkan suasana giat."
+            },
+            {
+                type: 'mcq', level: 2, 
+                stimulus: "Teks Laporan:\n'Komodo adalah kadal terbesar di dunia yang hanya ditemukan di Indonesia, khususnya di Pulau Komodo, Rinca, Flores, Gili Motang, dan Gili Dasami. Hewan ini termasuk karnivora yang berburu mangsa dengan mengandalkan indra penciumannya yang tajam.'",
+                question: "Informasi tersurat yang sesuai dengan teks laporan tersebut adalah...",
+                indicator: "Mengidentifikasi informasi penting yang tersurat dalam teks.",
+                options: ["Komodo dapat ditemukan di seluruh pulau di Indonesia.", "Komodo adalah herbivora yang memakan tumbuhan.", "Komodo mengandalkan penglihatan untuk berburu.", "Habitat asli Komodo terbatas pada beberapa pulau di Indonesia.", "Komodo adalah hewan yang bisa terbang."],
+                answer: "Habitat asli Komodo terbatas pada beberapa pulau di Indonesia.",
+                explanation: "Teks menyebutkan spesifik pulau-pulau habitatnya, bukan seluruh Indonesia."
+            },
+            {
+                type: 'mcq', level: 4, 
+                stimulus: "Teks Eksposisi:\n'Pendidikan karakter sangat penting diterapkan sejak dini. Hal ini bertujuan untuk membentuk generasi yang tidak hanya cerdas secara intelektual, tetapi juga memiliki moral yang baik. Oleh karena itu, sekolah harus mengintegrasikan nilai-nilai karakter dalam setiap mata pelajaran.'",
+                question: "Ide pokok paragraf tersebut adalah...",
+                indicator: "Menyimpulkan ide pokok dalam teks.",
+                options: ["Sekolah adalah tempat utama pendidikan.", "Kecerdasan intelektual lebih penting daripada moral.", "Pentingnya penerapan pendidikan karakter sejak dini.", "Integrasi mata pelajaran di sekolah.", "Generasi muda yang cerdas."],
+                answer: "Pentingnya penerapan pendidikan karakter sejak dini.",
+                explanation: "Kalimat utama terletak di awal paragraf (deduktif) yang membahas urgensi pendidikan karakter."
+            },
+            {
+                type: 'mcq', level: 3, 
+                stimulus: "Perhatikan kalimat berikut: 'Ombak bergulung-gulung mengejar pasir di pantai, seolah ingin menelan daratan.'",
+                question: "Majas yang digunakan dalam kalimat tersebut adalah...",
+                indicator: "Menjelaskan bahasa kias (majas) dalam teks fiksi.",
+                options: ["Hiperbola", "Metafora", "Personifikasi", "Simile", "Litotes"],
+                answer: "Personifikasi",
+                explanation: "Benda mati (ombak) digambarkan seolah-olah hidup (mengejar, ingin menelan)."
+            },
+            {
+                type: 'mcq', level: 5, 
+                stimulus: "Kutipan Berita: 'Pemerintah berencana menaikkan pajak kendaraan bermotor untuk mengurangi kemacetan. Namun, pengamat transportasi menilai kebijakan ini tidak akan efektif jika transportasi umum belum memadai.'",
+                question: "Berdasarkan teks, evaluasi terhadap rencana pemerintah tersebut adalah...",
+                indicator: "Menilai kesesuaian/keefektifan usulan dalam teks.",
+                options: ["Kebijakan tersebut pasti berhasil mengurangi macet.", "Menaikkan pajak adalah satu-satunya solusi.", "Kebijakan tersebut perlu didukung perbaikan transportasi umum agar efektif.", "Masyarakat pasti setuju dengan kenaikan pajak.", "Pengamat transportasi menolak segala bentuk pajak."],
+                answer: "Kebijakan tersebut perlu didukung perbaikan transportasi umum agar efektif.",
+                explanation: "Evaluasi didasarkan pada pendapat pengamat yang menyaratkan perbaikan transportasi umum."
+            },
+            {
+                type: 'mcq', level: 6, 
+                stimulus: "Situasi: Sebuah video viral menunjukkan seorang remaja membantu nenek menyeberang jalan di tengah hujan deras.",
+                question: "Respons emosional positif yang paling tepat terhadap situasi tersebut adalah...",
+                indicator: "Menyimpulkan respons emosional terhadap peristiwa.",
+                options: ["Marah karena remaja itu basah kuyup.", "Kagum dan terinspirasi oleh kepedulian remaja tersebut.", "Cemas karena lalu lintas sangat padat.", "Biasa saja karena itu kewajiban.", "Bingung mengapa tidak ada orang lain."],
+                answer: "Kagum dan terinspirasi oleh kepedulian remaja tersebut.",
+                explanation: "Tindakan menolong di situasi sulit (hujan) memancing rasa kagum/inspirasi (estetis/moral)."
+            },
+            {
+                type: 'mcq', level: 4, 
+                stimulus: "Teks: 'Kenaikan harga BBM selalu diikuti dengan kenaikan harga bahan pokok. Hal ini terjadi karena biaya distribusi barang meningkat. Akibatnya, daya beli masyarakat menurun.'",
+                question: "Hubungan logis antarperistiwa dalam teks tersebut adalah...",
+                indicator: "Menjelaskan kelogisan hubungan antarperistiwa (Sebab-Akibat).",
+                options: ["Perbandingan", "Sebab-Akibat", "Kronologis", "Spasial", "Generalisasi"],
+                answer: "Sebab-Akibat",
+                explanation: "Kenaikan BBM (sebab) -> Biaya distribusi naik -> Harga pokok naik -> Daya beli turun (akibat)."
+            },
+            {
+                type: 'mcq', level: 5, 
+                stimulus: "Ilustrasi: Seorang siswa selalu menyalin tugas temannya karena malas belajar. Saat ujian, ia tidak bisa menjawab satu pun soal.",
+                question: "Prediksi peristiwa yang paling mungkin terjadi selanjutnya adalah...",
+                indicator: "Memprediksi peristiwa dalam teks.",
+                options: ["Ia akan mendapatkan nilai terbaik di kelas.", "Temannya akan memberinya jawaban saat ujian.", "Ia akan gagal dalam ujian dan menyesali perbuatannya.", "Guru akan memujinya karena tenang saat ujian.", "Ia akan langsung lulus tanpa syarat."],
+                answer: "Ia akan gagal dalam ujian dan menyesali perbuatannya.",
+                explanation: "Logika konsekuensi: Tidak belajar/hanya menyalin -> Tidak menguasai materi -> Gagal ujian."
+            },
+            {
+                type: 'mcq', level: 4, 
+                stimulus: "Petunjuk Penggunaan Obat: 'Minum 3x1 tablet sehari sesudah makan. Jika sakit berlanjut, hubungi dokter.'",
+                question: "Maksud dari '3x1 tablet sehari' adalah...",
+                indicator: "Mengidentifikasi informasi penting tersurat (instruksi).",
+                options: ["Minum 3 tablet sekaligus satu kali sehari.", "Minum 1 tablet setiap 8 jam (3 kali sehari).", "Minum 1 tablet tiga hari sekali.", "Minum 3 tablet setiap makan.", "Minum obat saat sakit saja."],
+                answer: "Minum 1 tablet setiap 8 jam (3 kali sehari).",
+                explanation: "Notasi medis standar 3x1 artinya frekuensi 3 kali, jumlah 1 tablet per kali minum."
+            },
+
+            // --- SOAL PILIHAN GANDA KOMPLEKS (MCMA) ---
+            {
+                type: 'mcma', level: 4, 
+                stimulus: "Teks Biografi:\n'B.J. Habibie dikenal sebagai teknokrat jenius. Ia pernah menjabat sebagai Menteri Riset dan Teknologi, Wakil Presiden, hingga Presiden RI ke-3. Dedikasinya pada industri dirgantara melahirkan pesawat N-250 Gatotkaca. Selain cerdas, Habibie juga dikenal sangat setia kepada istrinya, Ainun.'",
+                question: "Manakah pernyataan yang merupakan fakta mengenai tokoh B.J. Habibie berdasarkan teks? (Pilih jawaban yang benar)",
+                indicator: "Menyimpulkan tokoh dan peristiwa dalam teks.",
+                options: ["Ia adalah Presiden RI ke-3.", "Ia menciptakan pesawat N-250 Gatotkaca.", "Ia tidak pernah menjadi Wakil Presiden.", "Ia dikenal sebagai sosok yang setia."],
+                answer: ["Ia adalah Presiden RI ke-3.", "Ia menciptakan pesawat N-250 Gatotkaca.", "Ia dikenal sebagai sosok yang setia."],
+                explanation: "Jabatan Wapres juga fakta (opsi 'tidak pernah' salah)."
+            },
+            {
+                type: 'mcma', level: 5, 
+                stimulus: "Teks Laporan Hasil Observasi (Sampah Plastik):\n'Sampah plastik membutuhkan waktu ratusan tahun untuk terurai. Penumpukan sampah ini di laut mengancam kehidupan biota laut karena sering tertelan atau menjerat hewan. Selain itu, mikroplastik yang masuk ke rantai makanan dapat membahayakan kesehatan manusia.'",
+                question: "Dampak negatif sampah plastik yang disebutkan dalam teks adalah...",
+                indicator: "Mengidentifikasi informasi penting yang tersurat dan tersirat.",
+                options: ["Membutuhkan waktu lama untuk terurai.", "Menyuburkan tanaman laut.", "Mengancam kehidupan biota laut.", "Membahayakan kesehatan manusia melalui mikroplastik."],
+                answer: ["Mengancam kehidupan biota laut.", "Membahayakan kesehatan manusia melalui mikroplastik."],
+                explanation: "'Membutuhkan waktu lama' adalah sifat/fakta fisik, dampaknya adalah ancaman biota dan kesehatan."
+            },
+            {
+                type: 'mcma', level: 3, 
+                stimulus: "Pantun:\n'Berakit-rakit ke hulu,\nBerenang-renang ke tepian.\nBersakit-sakit dahulu,\nBersenang-senang kemudian.'",
+                question: "Pilihlah makna atau nilai yang terkandung dalam pantun tersebut!",
+                indicator: "Menyimpulkan nilai-nilai dalam teks sastra (Pantun).",
+                options: ["Kita harus bisa berenang agar selamat.", "Kesuksesan membutuhkan pengorbanan dan kerja keras.", "Jangan pergi ke hulu sungai sendirian.", "Setelah kesulitan pasti ada kemudahan."],
+                answer: ["Kesuksesan membutuhkan pengorbanan dan kerja keras.", "Setelah kesulitan pasti ada kemudahan."],
+                explanation: "Pantun ini adalah pantun nasihat tentang perjuangan."
+            },
+            {
+                type: 'mcma', level: 6, 
+                stimulus: "Fenomena: Banyak remaja yang lebih suka menggunakan bahasa asing atau bahasa gaul dicampur bahasa Indonesia (Jaksel style) dalam percakapan sehari-hari.",
+                question: "Evaluasi relevansi fenomena ini terhadap pelestarian Bahasa Indonesia adalah...",
+                indicator: "Menilai relevansi peristiwa dengan kehidupan sehari-hari.",
+                options: ["Dapat mengikis kemampuan berbahasa Indonesia yang baik dan benar.", "Menunjukkan kemajuan intelektual remaja.", "Dapat menyebabkan lunturnya identitas bangsa jika berlebihan.", "Harus dilarang keras dalam segala situasi."],
+                answer: ["Dapat mengikis kemampuan berbahasa Indonesia yang baik dan benar.", "Dapat menyebabkan lunturnya identitas bangsa jika berlebihan."],
+                explanation: "Fenomena ini relevan dengan isu pengikisan identitas bahasa, namun pelarangan keras di segala situasi (opsi 4) kurang bijak/realistis."
+            },
+            {
+                type: 'mcma', level: 4, 
+                stimulus: "Kutipan Cerpen: 'Desa itu kini sepi. Tak ada lagi tawa anak-anak di surau. Sejak pabrik itu berdiri, limbahnya membuat sungai menghitam dan bau busuk menyergap setiap sudut desa. Warga satu per satu pindah mencari penghidupan yang lebih sehat.'",
+                question: "Manakah unsur intrinsik yang menonjol dalam kutipan cerpen tersebut?",
+                indicator: "Mengidentifikasi objek/latar dan konflik.",
+                options: ["Latar Suasana (Sepi, Muram)", "Alur Maju", "Latar Tempat (Desa, Surau)", "Sudut Pandang Orang Pertama"],
+                answer: ["Latar Suasana (Sepi, Muram)", "Latar Tempat (Desa, Surau)"],
+                explanation: "Teks mendeskripsikan suasana desa yang berubah dan tempat kejadian."
+            },
+            {
+                type: 'mcma', level: 5, 
+                stimulus: "Teks Prosedur 'Cara Mencuci Tangan':\n(1) Basahi tangan dengan air.\n(2) Tuang sabun secukupnya.\n(3) Gosok telapak, punggung tangan, dan sela jari.\n(4) Bilas dengan air mengalir.\n(5) Keringkan dengan handuk bersih.",
+                question: "Mengapa urutan langkah tersebut harus dilakukan secara sistematis?",
+                indicator: "Menjelaskan kelogisan hubungan antarbagian dalam teks.",
+                options: ["Agar tangan menjadi wangi.", "Agar kuman dan virus mati secara efektif.", "Karena itu aturan dari pemerintah.", "Agar proses pembersihan berjalan optimal dari awal hingga akhir."],
+                answer: ["Agar kuman dan virus mati secara efektif.", "Agar proses pembersihan berjalan optimal dari awal hingga akhir."],
+                explanation: "Logika prosedur medis/kebersihan adalah efektivitas pembasmian kuman."
+            },
+            {
+                type: 'mcma', level: 4, 
+                stimulus: "Kalimat-kalimat sumbang:\n(1) Kucing adalah hewan peliharaan yang populer.\n(2) Bulunya lembut dan tingkahnya lucu.\n(3) Gajah memiliki belalai yang panjang.\n(4) Kucing juga sangat mandiri dalam menjaga kebersihan.",
+                question: "Manakah kalimat yang *tidak padu* atau tidak relevan dalam paragraf tentang kucing?",
+                indicator: "Menilai kesesuaian unsur (kepaduan paragraf).",
+                options: ["Kalimat (1)", "Kalimat (2)", "Kalimat (3)", "Kalimat (4)"],
+                answer: ["Kalimat (3)"],
+                explanation: "Kalimat (3) membahas Gajah, sedangkan topik utama adalah Kucing."
+            },
+            {
+                type: 'mcma', level: 3, 
+                stimulus: "Teks: 'Batik merupakan warisan budaya Indonesia yang telah diakui UNESCO. Setiap motif batik memiliki filosofi tersendiri. Misalnya, motif Parang melambangkan semangat yang tak pernah padam.'",
+                question: "Informasi apa saja yang bisa didapatkan dari teks di atas?",
+                indicator: "Mengelompokkan informasi eksplisit dari teks.",
+                options: ["Batik adalah warisan budaya dunia dari Indonesia.", "Motif Parang melambangkan kesedihan.", "UNESCO mengakui batik sebagai warisan budaya.", "Setiap motif batik memiliki makna filosofis."],
+                answer: ["Batik adalah warisan budaya dunia dari Indonesia.", "UNESCO mengakui batik sebagai warisan budaya.", "Setiap motif batik memiliki makna filosofis."],
+                explanation: "Motif Parang melambangkan semangat (bukan kesedihan)."
+            },
+            {
+                type: 'mcma', level: 5, 
+                stimulus: "Kutipan Novel: 'Rani tahu ia bisa saja menyontek saat ujian matematika yang sulit itu. Pengawas sedang mengantuk. Namun, ia ingat pesan ibunya: nilai angka bisa dicari, tapi nilai kejujuran dibawa mati.'",
+                question: "Evaluasi karakter tokoh Rani berdasarkan kutipan tersebut!",
+                indicator: "Menyimpulkan tokoh dan nilai-nilai.",
+                options: ["Rani adalah anak yang penakut.", "Rani memegang teguh nilai kejujuran.", "Rani memiliki integritas yang tinggi.", "Rani tidak pandai matematika."],
+                answer: ["Rani memegang teguh nilai kejujuran.", "Rani memiliki integritas yang tinggi."],
+                explanation: "Keputusan untuk tidak menyontek menunjukkan integritas dan kejujuran, bukan rasa takut atau ketidakmampuan."
+            },
+            {
+                type: 'mcma', level: 4, 
+                stimulus: "Daftar kata: (1) Apotek, (2) Praktek, (3) Nasihat, (4) Analisa, (5) Kualitas.",
+                question: "Manakah kata yang penulisannya *baku* menurut PUEBI/KBBI?",
+                indicator: "Menilai keakuratan unsur kebahasaan (Kata Baku).",
+                options: ["Apotek", "Praktek", "Nasihat", "Analisa", "Kualitas"],
+                answer: ["Apotek", "Nasihat", "Kualitas"],
+                explanation: "Praktek (baku: Praktik), Analisa (baku: Analisis)."
+            },
+
+            // --- SOAL KATEGORI BENAR/SALAH (Category) ---
+            {
+                type: 'category', level: 3, 
+                stimulus: "Kalimat: 'Ayah sedang membaca *koran* di teras sambil meminum kopi.'",
+                question: "Tentukan Benar/Salah terkait unsur kalimat.",
+                indicator: "Mengidentifikasi objek dalam kalimat.",
+                statements: [
+                    { text: "Kata 'koran' berkedudukan sebagai Objek.", answer: true },
+                    { text: "Kata 'Ayah' berkedudukan sebagai Predikat.", answer: false },
+                    { text: "Kalimat tersebut adalah kalimat aktif transitif.", answer: true },
+                    { text: "Keterangan tempatnya adalah 'sambil meminum kopi'.", answer: false } // di teras
+                ],
+                explanation: "S-P-O-K. Ayah (S) membaca (P) koran (O) di teras (K-Tempat)."
+            },
+            {
+                type: 'category', level: 4, 
+                stimulus: "Teks Fabel: 'Kancil yang cerdik menipu Buaya agar berbaris di sungai untuk dihitung, padahal ia hanya ingin menyeberang.'",
+                question: "Analisis watak dan amanat.",
+                indicator: "Menyimpulkan tokoh dan nilai-nilai dalam fabel.",
+                statements: [
+                    { text: "Watak Kancil adalah cerdik namun licik.", answer: true },
+                    { text: "Buaya digambarkan sebagai tokoh yang mudah dibohongi/polos.", answer: true },
+                    { text: "Amanat cerita adalah kita boleh menipu untuk tujuan baik.", answer: false },
+                    { text: "Kancil menggunakan akalnya untuk menyelesaikan masalah.", answer: true }
+                ],
+                explanation: "Amanat menipu tidak pernah dibenarkan secara moral positif mutlak, meski Kancil protagonis."
+            },
+            {
+                type: 'category', level: 5, 
+                stimulus: "Opini: 'Pembelajaran jarak jauh (PJJ) kurang efektif karena kendala sinyal dan minimnya interaksi guru-siswa.'",
+                question: "Evaluasi argumen.",
+                indicator: "Menilai kelogisan hubungan antargagasan.",
+                statements: [
+                    { text: "Argumen tersebut bersifat subjektif (opini).", answer: true },
+                    { text: "Alasan yang dikemukakan (sinyal, interaksi) logis mendukung klaim ketidakefektifan.", answer: true },
+                    { text: "Pernyataan ini adalah fakta yang berlaku mutlak di seluruh dunia.", answer: false },
+                    { text: "Teks menyoroti kendala teknis dan sosial dalam pendidikan.", answer: true }
+                ],
+                explanation: "Efektivitas PJJ relatif, bukan fakta mutlak alam."
+            },
+            {
+                type: 'category', level: 6, 
+                stimulus: "Puisi: 'Aku ini binatang jalang / Dari kumpulannya terbuang' (Chairil Anwar).",
+                question: "Apresiasi gaya bahasa.",
+                indicator: "Menjelaskan citraan dan gaya bahasa.",
+                statements: [
+                    { text: "Penyair menggunakan metafora 'binatang jalang' untuk menggambarkan semangat kebebasan/pemberontakan.", answer: true },
+                    { text: "Citraan yang dominan adalah citraan penglihatan.", answer: false }, // Perasaan/Psikologis
+                    { text: "Diksi yang digunakan sangat sopan dan formal.", answer: false },
+                    { text: "Puisi ini mengekspresikan rasa terasing namun tegar.", answer: true }
+                ],
+                explanation: "'Binatang jalang' adalah metafora kuat, bukan bahasa formal sopan."
+            },
+            {
+                type: 'category', level: 4, 
+                stimulus: "Kerangka Karangan: (1) Definisi Kebersihan, (2) Manfaat Kebersihan, (3) Cara Menjaga Kebersihan.",
+                question: "Penyusunan kerangka.",
+                indicator: "Menyusun kerangka berdasarkan bagian penting teks.",
+                statements: [
+                    { text: "Urutan kerangka tersebut sudah logis (deduktif/umum ke khusus).", answer: true },
+                    { text: "Poin (3) sebaiknya diletakkan sebelum poin (1).", answer: false },
+                    { text: "Kerangka ini cocok untuk teks eksposisi atau persuasi.", answer: true },
+                    { text: "Judul yang tepat adalah 'Bahaya Sampah'.", answer: false }
+                ],
+                explanation: "Urutan logis: Apa itu -> Mengapa penting -> Bagaimana caranya."
+            },
+            {
+                type: 'category', level: 5, 
+                stimulus: "Iklan: 'Minuman X, mengembalikan ion tubuh seketika! Segar, sehat, alami!'",
+                question: "Evaluasi bahasa iklan.",
+                indicator: "Menilai tujuan dan ciri kebahasaan.",
+                statements: [
+                    { text: "Bahasa yang digunakan bersifat persuasif.", answer: true },
+                    { text: "Klaim 'seketika' adalah hiperbola untuk menarik minat.", answer: true },
+                    { text: "Tujuan utama teks adalah memberikan informasi ilmiah.", answer: false }, // Tujuan: Menjual
+                    { text: "Target audiensnya adalah orang yang aktif/berolahraga.", answer: true }
+                ],
+                explanation: "Iklan bertujuan komersial, bukan edukasi ilmiah murni."
+            },
+            {
+                type: 'category', level: 3, 
+                stimulus: "Kalimat: 'Budi *membanting tulang* demi menyekolahkan adiknya.'",
+                question: "Identifikasi makna idiom.",
+                indicator: "Menjelaskan makna kata/ungkapan.",
+                statements: [
+                    { text: "'Membanting tulang' bermakna bekerja keras.", answer: true },
+                    { text: "Ini adalah makna denotatif.", answer: false }, // Konotatif
+                    { text: "Ungkapan ini menunjukkan pengorbanan.", answer: true },
+                    { text: "Budi benar-benar mematahkan tulangnya.", answer: false }
+                ],
+                explanation: "Idiom adalah makna kias."
+            },
+            {
+                type: 'category', level: 4, 
+                stimulus: "Paragraf: 'Lalu lintas di Jakarta sangat padat. Kemacetan terjadi di mana-mana. Polusi udara pun semakin parah.'",
+                question: "Analisis kohesi dan koherensi.",
+                indicator: "Menjelaskan hubungan antarkalimat.",
+                statements: [
+                    { text: "Paragraf tersebut memiliki kesatuan topik (Masalah Jakarta).", answer: true },
+                    { text: "Kalimat-kalimatnya tidak saling berhubungan.", answer: false },
+                    { text: "Terdapat hubungan sebab-akibat tersirat antar kalimat.", answer: true },
+                    { text: "Ini adalah contoh paragraf deskripsi subjektif.", answer: false } // Eksposisi/Deskripsi Faktual
+                ],
+                explanation: "Padat -> Macet -> Polusi (berhubungan erat)."
+            },
+            {
+                type: 'category', level: 5, 
+                stimulus: "Kutipan Drama: (Tokoh A membentak) 'Keluar kau dari sini!' (Tokoh B menangis) 'Tapi aku tidak punya siapa-siapa lagi...'",
+                question: "Interpretasi drama.",
+                indicator: "Menyimpulkan respons emosional dan konflik.",
+                statements: [
+                    { text: "Konflik yang terjadi adalah konflik eksternal antar tokoh.", answer: true },
+                    { text: "Suasana adegan tersebut adalah tegang dan menyedihkan.", answer: true },
+                    { text: "Tokoh A memiliki watak penyabar.", answer: false },
+                    { text: "Petunjuk lakuan (membentak/menangis) membantu memahami emosi.", answer: true }
+                ],
+                explanation: "Membentak = kasar/pemarah, bukan penyabar."
+            },
+            {
+                type: 'category', level: 6, 
+                stimulus: "Prediksi Cerita: 'Setelah kapal pecah dihantam badai, sang tokoh utama terdampar di pulau tak berpenghuni dengan bekal seadanya.'",
+                question: "Prediksi kelanjutan plot.",
+                indicator: "Memprediksi peristiwa dalam teks fiksi.",
+                statements: [
+                    { text: "Ia akan berusaha bertahan hidup (survival) mencari air dan makanan.", answer: true },
+                    { text: "Ia akan langsung menemukan kota metropolitan di pulau itu.", answer: false },
+                    { text: "Cerita akan berfokus pada perjuangan manusia melawan alam.", answer: true },
+                    { text: "Ia akan menyerah dan cerita langsung selesai.", answer: false }
+                ],
+                explanation: "Logika cerita survival: Struggle -> Survive."
+            }
+        ];
+        
+        // --- LOGIKA APLIKASI QUIZ ---
+        let userAnswers = {};
+        let scoreChart;
+        let isCorrected = false;
+        let timerInterval;
+
+        function startQuiz() {
+            const identityPage = document.getElementById('identity-page');
+            const quizPage = document.getElementById('quiz-page');
+            const namaSiswa = document.getElementById('nama-siswa').value.trim();
+            const asalSekolah = document.getElementById('asal-sekolah').value.trim();
+            const kelas = document.getElementById('kelas').value.trim();
+            const noAbsen = document.getElementById('no-absen').value.trim();
+
+            if (!namaSiswa || !asalSekolah || !kelas || !noAbsen) {
+                showNotification('Semua data diri wajib diisi!', 'error');
+                return;
+            }
+            
+            identityPage.classList.add('hidden');
+            quizPage.classList.remove('hidden');
+            startTimer(60 * 60); 
+            window.scrollTo(0,0);
+            renderQuestions();
+        }
+        
+        // Fungsi acak array (Fisher-Yates)
+        const shuffleArray = (array) => {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        };
+        
+        // Render Soal ke HTML
+        const renderQuestions = () => {
+            const questionContainer = document.getElementById('question-container');
+            // Acak urutan soal utama
+            const shuffledQuestions = shuffleArray([...questions]);
+            
+            // Simpan referensi soal yang sudah diacak agar indeks konsisten saat koreksi
+            window.currentQuestions = shuffledQuestions;
+
+            document.getElementById('total-questions').textContent = shuffledQuestions.length;
+            questionContainer.innerHTML = '';
+            isCorrected = false;
+            userAnswers = {}; // Reset jawaban
+            
+            window.currentQuestions.forEach((q, index) => {
+                // Acak opsi jawaban untuk tipe MCQ dan MCMA
+                if (q.type === 'mcq' || q.type === 'mcma') {
+                    if(!q.shuffledOptions) {
+                        q.shuffledOptions = shuffleArray([...q.options]);
+                    }
+                } 
+
+                const questionCard = document.createElement('div');
+                questionCard.className = 'card p-6';
+                let levelText;
+                if (q.level <= 2) levelText = "Pemahaman (C2)";
+                else if (q.level === 3) levelText = "Penerapan (C3)";
+                else if (q.level === 4) levelText = "Analisis (C4)";
+                else if (q.level === 5) levelText = "Evaluasi (C5)";
+                else levelText = "Kreasi (C6)";
+
+                let contentHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">Soal ${index + 1}</h3>
+                            <p class="text-xs text-slate-500 font-medium">${getQuestionType(q.type)}</p>
+                        </div>
+                        <span class="text-xs font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full whitespace-nowrap">${levelText}</span>
+                    </div>
+                    ${q.stimulus ? `<div class="stimulus-text text-sm">${q.stimulus.replace(/\n/g, '<br>')}</div>` : ''}
+                    <div class="mb-3 text-slate-500 text-xs mt-2"><strong class="text-slate-600">Indikator:</strong> ${q.indicator}</div>
+                    <div class="mb-5 text-lg question-text font-medium text-slate-800">${q.question}</div>
+                    <div id="options-${index}" class="space-y-3">
+                `;
+
+                switch (q.type) {
+                    case 'mcq':
+                        contentHTML += q.shuffledOptions.map((opt, i) => `
+                            <button data-question-index="${index}" data-option-value="${opt.replace(/"/g, '&quot;')}" class="option-button w-full text-left p-4 rounded-lg flex items-center group">
+                                <span class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 font-bold mr-3 group-hover:bg-green-100 group-hover:text-green-700 transition-colors text-sm">${String.fromCharCode(65 + i)}</span>
+                                <span class="text-slate-700 font-medium">${opt}</span>
+                            </button>
+                        `).join('');
+                        break;
+                    case 'mcma':
+                        contentHTML += `<p class="text-sm text-green-600 italic mb-2 flex items-center"><svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Pilih lebih dari satu jawaban benar.</p>`;
+                        contentHTML += q.shuffledOptions.map((opt) => `
+                            <label class="option-button flex items-center w-full text-left p-4 rounded-lg cursor-pointer">
+                                <input type="checkbox" data-question-index="${index}" data-option-value="${opt.replace(/"/g, '&quot;')}" class="mcma-checkbox mr-4 h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500">
+                                <span class="text-slate-700 font-medium">${opt}</span>
+                            </label>
+                        `).join('');
+                        break;
+                    case 'category':
+                        contentHTML += `<p class="text-sm text-green-600 italic mb-2">Tentukan Benar atau Salah untuk setiap pernyataan.</p>`;
+                        contentHTML += `<div class="space-y-3">` + q.statements.map((stmt, i) => `
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-100">
+                                <div class="flex-1 mb-2 sm:mb-0 sm:mr-4 text-slate-700 font-medium">${stmt.text}</div>
+                                <div class="flex-shrink-0 flex gap-2 w-full sm:w-auto">
+                                    <button data-question-index="${index}" data-statement-index="${i}" data-value="true" class="category-button flex-1 sm:flex-none px-4 py-2 rounded-md font-bold text-sm">Benar</button>
+                                    <button data-question-index="${index}" data-statement-index="${i}" data-value="false" class="category-button flex-1 sm:flex-none px-4 py-2 rounded-md font-bold text-sm">Salah</button>
+                                </div>
+                            </div>
+                        `).join('') + `</div>`;
+                        break;
+                }
+
+                contentHTML += `</div><div id="explanation-${index}" class="mt-4 hidden"></div>`;
+                questionCard.innerHTML = contentHTML;
+                questionContainer.appendChild(questionCard);
+            });
+            
+            const finalButtonContainer = document.createElement('div');
+            finalButtonContainer.id = 'final-submit-container';
+            finalButtonContainer.className = 'card p-6 text-center bg-green-50 border border-green-200';
+            finalButtonContainer.innerHTML = `
+                <h3 class="text-lg font-bold text-slate-800 mb-2">Konfirmasi Selesai</h3>
+                <p class="text-slate-600 mb-4 text-sm">Pastikan semua soal telah terjawab sebelum mengoreksi.</p>
+                <button id="koreksi-button" class="bg-green-600 px-8 py-3 rounded-lg hover:bg-green-700 text-white shadow-lg transition-all text-lg font-bold flex items-center justify-center mx-auto gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    Selesai & Koreksi
+                </button>`;
+            questionContainer.appendChild(finalButtonContainer);
+            
+            addEventListeners();
+        };
+
+        const getQuestionType = (type) => {
+            switch(type) {
+                case 'mcq': return 'Pilihan Ganda';
+                case 'mcma': return 'Pilihan Ganda Kompleks';
+                case 'category': return 'Benar / Salah';
+                default: return '';
+            }
+        };
+        
+        const addEventListeners = () => {
+            document.querySelectorAll('.option-button:not(label)').forEach(button => button.addEventListener('click', handleMcqAnswer));
+            document.querySelectorAll('.mcma-checkbox').forEach(box => box.addEventListener('change', handleMcmaAnswer));
+            document.querySelectorAll('.category-button').forEach(button => button.addEventListener('click', handleCategoryAnswer));
+            
+            document.getElementById('koreksi-button').addEventListener('click', () => {
+                if(confirm("Yakin ingin mengakhiri ujian? Jawaban akan dikunci.")) {
+                    koreksiSemuaJawaban();
+                }
+            });
+        };
+
+        const handleMcqAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.currentTarget.dataset.questionIndex;
+            const selectedValue = e.currentTarget.dataset.optionValue;
+            userAnswers[questionIndex] = { selected: selectedValue };
+            document.querySelectorAll(`#options-${questionIndex} .option-button`).forEach(btn => btn.classList.remove('selected'));
+            e.currentTarget.classList.add('selected');
+        };
+
+        const handleMcmaAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.target.dataset.questionIndex;
+            const selectedOptions = Array.from(document.querySelectorAll(`#options-${questionIndex} input:checked`)).map(cb => cb.dataset.optionValue);
+            userAnswers[questionIndex] = { selected: selectedOptions };
+            e.target.parentElement.classList.toggle('selected', e.target.checked);
+        };
+
+        const handleCategoryAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.currentTarget.dataset.questionIndex;
+            const statementIndex = e.currentTarget.dataset.statementIndex;
+            const value = e.currentTarget.dataset.value === 'true';
+            
+            if (!userAnswers[questionIndex]) userAnswers[questionIndex] = { selected: {} };
+            if (typeof userAnswers[questionIndex].selected !== 'object') userAnswers[questionIndex].selected = {};
+            
+            userAnswers[questionIndex].selected[statementIndex] = value;
+            
+            const parent = e.currentTarget.parentElement;
+            parent.querySelectorAll('.category-button').forEach(b => b.classList.remove('selected'));
+            e.currentTarget.classList.add('selected');
+        };
+        
+        const koreksiSemuaJawaban = () => {
+            if (isCorrected) return; 
+            clearInterval(timerInterval); 
+            isCorrected = true;
+            
+            window.currentQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                if (!userAnswer) {
+                    userAnswers[index] = { selected: null, correct: false };
+                    return;
+                };
+                let isCorrect = false;
+                
+                if (q.type === 'mcq') {
+                    isCorrect = userAnswer.selected === q.answer;
+                } else if (q.type === 'mcma') {
+                    const answer = q.answer;
+                    const selected = userAnswer.selected || [];
+                    isCorrect = selected.length === answer.length && 
+                                selected.every(opt => answer.includes(opt)) && 
+                                answer.every(ans => selected.includes(ans));
+                } else if (q.type === 'category') {
+                    let allCorrect = true;
+                    if (!userAnswer.selected || Object.keys(userAnswer.selected).length !== q.statements.length) {
+                        allCorrect = false;
+                    } else {
+                        q.statements.forEach((stmt, i) => { 
+                            if (stmt.answer !== userAnswer.selected[i]) allCorrect = false; 
+                        });
+                    }
+                    isCorrect = allCorrect;
+                }
+                userAnswer.correct = isCorrect;
+            });
+            
+            document.getElementById('final-submit-container').classList.add('hidden');
+            updateQuestionStates();
+            updateScore();
+            // kirimJawaban(); // Non-aktifkan simulasi kirim
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            showNotification("Ujian Selesai. Nilai Anda telah dihitung.", "success");
+        };
+
+        const updateQuestionStates = () => {
+            window.currentQuestions.forEach((question, i) => {
+                const explanationDiv = document.getElementById(`explanation-${i}`);
+                if (!explanationDiv) return;
+                
+                explanationDiv.innerHTML = `
+                    <div class="border-t border-slate-200 mt-6 pt-4 bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-800 flex items-center mb-2">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Pembahasan:
+                        </h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">${question.explanation}</p>
+                    </div>`;
+                explanationDiv.classList.remove('hidden');
+                
+                const optionsDiv = document.getElementById(`options-${i}`);
+                optionsDiv.querySelectorAll('button, input').forEach(el => el.disabled = true);
+                
+                const userAnswer = userAnswers[i];
+
+                switch (question.type) {
+                    case 'mcq':
+                        optionsDiv.querySelectorAll('.option-button').forEach((btn) => {
+                            const val = btn.dataset.optionValue;
+                            if (val === question.answer) {
+                                btn.classList.add('correct');
+                                btn.classList.remove('selected');
+                            }
+                            if (userAnswer && val === userAnswer.selected && !userAnswer.correct) {
+                                btn.classList.add('incorrect');
+                            }
+                        });
+                        break;
+                    case 'mcma':
+                        optionsDiv.querySelectorAll('label').forEach(label => {
+                            const cb = label.querySelector('input');
+                            const val = cb.dataset.optionValue;
+                            if (question.answer.includes(val)) label.classList.add('correct');
+                            if (userAnswer && userAnswer.selected?.includes(val) && !question.answer.includes(val)) label.classList.add('incorrect');
+                        });
+                        break;
+                    case 'category':
+                        question.statements.forEach((stmt, idx) => {
+                            const selectedValue = userAnswer && userAnswer.selected ? userAnswer.selected[idx] : undefined;
+                            const correctBtn = optionsDiv.querySelector(`button[data-statement-index='${idx}'][data-value='${stmt.answer}']`);
+                            if(correctBtn) correctBtn.classList.add('correct');
+                            
+                            if (selectedValue !== undefined && selectedValue !== stmt.answer) {
+                                const wrongBtn = optionsDiv.querySelector(`button[data-statement-index='${idx}'][data-value='${selectedValue}']`);
+                                if(wrongBtn) wrongBtn.classList.add('incorrect');
+                            }
+                        });
+                        break;
+                }
+            });
+        };
+
+        const updateScore = () => {
+            const totalQ = window.currentQuestions.length;
+            const correctCount = Object.values(userAnswers).filter(ans => ans && ans.correct).length;
+            
+            document.getElementById('correct-answers').textContent = correctCount;
+            document.getElementById('incorrect-answers').textContent = totalQ - correctCount; 
+            
+            if (scoreChart) {
+                scoreChart.data.datasets[0].data = [correctCount, totalQ - correctCount];
+                scoreChart.update();
+            }
+        };
+
+        const initChart = () => {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            scoreChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah'],
+                    datasets: [{
+                        data: [0, 0],
+                        backgroundColor: ['#16a34a', '#dc2626'],
+                        borderColor: ['#ffffff', '#ffffff'],
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    cutout: '70%', 
+                    plugins: { 
+                        legend: { position: 'bottom', labels: { padding: 20, font: {family: 'Inter'} } }, 
+                        tooltip: { enabled: true } 
+                    } 
+                }
+            });
+        };
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = '';
+            notification.classList.add(type, 'show');
+            setTimeout(() => { notification.classList.remove('show'); }, 4000);
+        }
+
+        const startTimer = (durationInSeconds) => {
+            let timer = durationInSeconds;
+            const timerDesktop = document.getElementById('timer');
+            const timerMobile = document.getElementById('mobile-timer');
+            
+            const updateDisplay = () => {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                const timeString = `${minutes}:${seconds}`;
+                if (timerDesktop) timerDesktop.textContent = timeString;
+                if (timerMobile) timerMobile.textContent = timeString;
+            };
+
+            updateDisplay(); 
+            
+            timerInterval = setInterval(() => {
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    showNotification('Waktu habis! Jawaban otomatis dikunci.', 'error');
+                    koreksiSemuaJawaban();
+                } else {
+                    updateDisplay();
+                }
+            }, 1000);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const startQuizButton = document.getElementById('start-quiz-button');
+            const resetButton = document.getElementById('reset-button');
+            
+            initChart();
+            
+            startQuizButton.addEventListener('click', () => {
+                startQuiz();
+            });
+            
+            resetButton.addEventListener('click', () => {
+                if(confirm("Ulangi latihan dari awal?")) window.location.reload();
+            });
+        });
+    </script>
+   
+</body>
+</html>

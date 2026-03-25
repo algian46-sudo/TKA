@@ -1,0 +1,1006 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kemampuan Akademik: Matematika Fase D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- MathJax untuk render rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Green-50 */
+            color: #14532d; /* Green-900 */
+        }
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+        }
+        .gradient-header {
+            background: linear-gradient(135deg, #15803d 0%, #166534 100%); /* Green-700 to Green-800 */
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid #bbf7d0;
+        }
+        .option-button, .category-button {
+            transition: all 0.2s;
+            border: 2px solid #e5e7eb;
+            background-color: #fff;
+            cursor: pointer;
+        }
+        .option-button:hover:not(:disabled), .category-button:hover:not(:disabled) {
+            border-color: #15803d;
+            background-color: #f0fdf4;
+            transform: translateY(-2px);
+        }
+        /* State Styles managed by JS */
+        .option-button.selected, .category-button.selected {
+            background-color: #15803d;
+            color: white;
+            border-color: #14532d;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
+        }
+        .option-button.selected .w-6 {
+            border-color: white !important;
+        }
+        .option-button.selected .w-3 {
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            background-color: white !important;
+        }
+        
+        /* Correction Styles */
+        .option-button.correct, .category-button.correct {
+            background-color: #16a34a !important; /* Green-600 */
+            color: white !important;
+            border-color: #15803d !important;
+        }
+        .option-button.incorrect, .category-button.incorrect {
+            background-color: #ea580c !important; /* Orange-600 (for wrong answers) */
+            color: white !important;
+            border-color: #c2410c !important;
+        }
+        
+        .stimulus-box {
+            background-color: #fff;
+            border-left: 5px solid #15803d;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #374151;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .level-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+        #notification {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            transition: top 0.5s ease-in-out;
+        }
+        #notification.show { top: 20px; }
+    </style>
+</head>
+
+<body class="min-h-screen pb-12">
+
+    <!-- Notification Toast -->
+    <div id="notification" class="px-6 py-3 rounded-full text-white font-bold shadow-lg"></div>
+
+    <!-- Header Section -->
+    <div class="gradient-header text-white pt-10 pb-24 px-4 shadow-lg mb-[-4rem]">
+        <div class="container mx-auto text-center max-w-4xl">
+            <h1 class="text-3xl md:text-5xl font-bold mb-3">Tryout TKA (Tes Kemampuan Akademik)</h1>
+            <p class="text-green-100 text-lg md:text-xl">Matematika - Kelas IX SMP/MTs</p>
+            <div class="mt-4 flex justify-center gap-2 text-sm font-medium bg-white/20 inline-flex px-4 py-2 rounded-lg backdrop-blur-sm">
+                <span>⏱️ 60 Menit</span>
+                <span>•</span>
+                <span>📝 30 Soal HOTS</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 max-w-6xl">
+        
+        <!-- Identity Page -->
+        <div id="identity-page" class="card p-8 max-w-xl mx-auto relative z-10">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Identitas Peserta</h2>
+                <p class="text-gray-500">Lengkapi data diri Anda</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="nama-siswa" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition" placeholder="Masukkan nama lengkap...">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Asal Sekolah</label>
+                    <input type="text" id="asal-sekolah" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition" placeholder="Contoh: SMP Negeri 1...">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Kelas</label>
+                        <select id="kelas" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+                            <option value="9">Kelas 9</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">No. Absen</label>
+                        <input type="number" id="no-absen" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none" placeholder="00">
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-quiz-button" class="mt-8 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                Mulai Ujian
+            </button>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="hidden relative z-10">
+            <!-- Mobile Sticky Timer -->
+            <div id="mobile-timer-bar" class="lg:hidden fixed top-0 left-0 right-0 bg-white/90 backdrop-blur shadow-md z-40 px-4 py-3 flex justify-between items-center border-b border-green-100">
+                <span class="text-xs font-bold text-gray-500 uppercase">Sisa Waktu</span>
+                <span id="mobile-timer" class="text-xl font-mono font-bold text-green-600">60:00</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-14 lg:pt-0">
+                
+                <!-- Questions Column -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div id="question-container" class="space-y-6">
+                        <!-- Questions will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Sidebar (Timer & Info) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="sticky top-6">
+                        <!-- Timer Card -->
+                        <div id="timer-card" class="card p-6 mb-6 border-t-4 border-green-500 hidden lg:block">
+                            <div class="text-center">
+                                <p class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-1">Sisa Waktu</p>
+                                <div id="timer" class="text-5xl font-mono font-bold text-gray-800">60:00</div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t text-center text-sm text-gray-500">
+                                Total Soal: <span id="total-questions" class="font-bold text-gray-800">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress / Score Card -->
+                        <div id="score-card" class="card p-8 border-t-4 border-green-600 hidden shadow-xl">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Hasil Ujian</h3>
+                            
+                            <div class="relative w-48 h-48 mx-auto mb-8">
+                                <canvas id="scoreChart"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                    <span class="text-xs font-semibold text-slate-400 uppercase">Skor Akhir</span>
+                                    <span id="final-score" class="text-5xl font-extrabold text-slate-800">0</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div class="bg-green-50 p-4 rounded-xl border border-green-100 flex flex-col items-center">
+                                    <span class="text-sm text-green-600 font-medium mb-1">Benar</span>
+                                    <span id="correct-answers" class="text-3xl font-bold text-green-700">0</span>
+                                </div>
+                                <div class="bg-red-50 p-4 rounded-xl border border-red-100 flex flex-col items-center">
+                                    <span class="text-sm text-red-600 font-medium mb-1">Salah/Lewat</span>
+                                    <span id="incorrect-answers" class="text-3xl font-bold text-red-700">0</span>
+                                </div>
+                            </div>
+
+                            <button id="reset-button" class="w-full py-4 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all shadow-lg flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                Ulangi Ujian
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Database Soal Matematika Kelas IX (30 Soal) ---
+        // Materi: Bilangan, Aljabar, Geometri & Pengukuran (Kisi-kisi Lengkap)
+        
+        const questionBank = [
+            // === 10 Soal Pilihan Ganda (MCQ) ===
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menghitung operasi campuran bilangan bulat dan pecahan.',
+                question: 'Hasil dari \\( 2\\frac{1}{2} : \\frac{1}{4} + 0,25 \\times \\frac{4}{5} \\) adalah ...',
+                options: [
+                    '10,2',
+                    '10,4',
+                    '10,5',
+                    '10,8'
+                ],
+                answer: '10,2',
+                explanation: '\\( 2\\frac{1}{2} : \\frac{1}{4} = \\frac{5}{2} \\times \\frac{4}{1} = 10 \\). Lalu \\( 0,25 \\times \\frac{4}{5} = \\frac{1}{4} \\times \\frac{4}{5} = \\frac{1}{5} = 0,2 \\). Jadi \\( 10 + 0,2 = 10,2 \\).'
+            },
+            {
+                type: 'mcq', level: 4, // C4 Analyzing
+                indicator: 'Menyelesaikan masalah perbandingan berbalik nilai.',
+                question: 'Sebuah proyek pembangunan direncanakan selesai dalam waktu 30 hari oleh 15 pekerja. Agar proyek tersebut dapat selesai dalam waktu 25 hari, berapa tambahan pekerja yang diperlukan?',
+                options: [
+                    '3 pekerja',
+                    '5 pekerja',
+                    '15 pekerja',
+                    '18 pekerja'
+                ],
+                answer: '3 pekerja',
+                explanation: 'Perbandingan berbalik nilai: \\( 30 \\times 15 = 25 \\times x \\). \\( 450 = 25x \\) maka \\( x = 18 \\) pekerja. Tambahan = \\( 18 - 15 = 3 \\) pekerja.'
+            },
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menyederhanakan operasi bentuk akar.',
+                question: 'Bentuk sederhana dari \\( \\sqrt{48} + 2\\sqrt{27} - \\sqrt{147} \\) adalah ...',
+                options: [
+                    '\\( 3\\sqrt{3} \\)',
+                    '\\( 4\\sqrt{3} \\)',
+                    '\\( 5\\sqrt{3} \\)',
+                    '\\( 6\\sqrt{3} \\)'
+                ],
+                answer: '\\( 3\\sqrt{3} \\)',
+                explanation: '\\( \\sqrt{48}=4\\sqrt{3} \\), \\( 2\\sqrt{27}=2(3\\sqrt{3})=6\\sqrt{3} \\), \\( \\sqrt{147}=7\\sqrt{3} \\). Hasil: \\( 4\\sqrt{3} + 6\\sqrt{3} - 7\\sqrt{3} = 3\\sqrt{3} \\).'
+            },
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menyelesaikan model matematika dari persamaan linear satu variabel.',
+                question: 'Sebuah taman berbentuk persegi panjang dengan panjang \\( (2x - 5) \\) meter dan lebar \\( (x + 2) \\) meter. Jika keliling taman tersebut 54 meter, maka luas taman adalah ...',
+                options: [
+                    '160 m²',
+                    '176 m²',
+                    '180 m²',
+                    '200 m²'
+                ],
+                answer: '176 m²',
+                explanation: 'K = 2(p+l) \\( \\rightarrow 54 = 2((2x-5) + (x+2)) \\) \\( \\rightarrow 27 = 3x - 3 \\) \\( \\rightarrow 30 = 3x \\), maka \\( x = 10 \\). p = 15, l = 12. Luas = 15 x 12 = 180 m².'
+            },
+            {
+                type: 'mcq', level: 4, // C4 Analyzing
+                indicator: 'Menyelesaikan masalah kontekstual berkaitan dengan SPLDV.',
+                question: 'Di toko "Berkah", harga 2 baju dan 1 celana adalah Rp300.000,00, sedangkan harga 1 baju dan 3 celana adalah Rp525.000,00. Berapakah harga 1 baju dan 1 celana?',
+                options: [
+                    'Rp175.000,00',
+                    'Rp200.000,00',
+                    'Rp225.000,00',
+                    'Rp250.000,00'
+                ],
+                answer: 'Rp225.000,00',
+                explanation: 'Misal b = baju, c = celana. \\( 2b+c=300 \\) dan \\( b+3c=525 \\). Eliminasi substitusi ketemu b = 75, c = 150. b + c = 75 + 150 = 225 (dalam ribuan).'
+            },
+            {
+                type: 'mcq', level: 4, // C4 Analyzing
+                indicator: 'Menentukan suku ke-n dari barisan aritmetika.',
+                question: 'Dalam sebuah gedung pertunjukan, baris terdepan terdapat 20 kursi, baris di belakangnya selalu bertambah 4 kursi. Banyak kursi pada baris ke-15 adalah ...',
+                options: [
+                    '72 kursi',
+                    '76 kursi',
+                    '80 kursi',
+                    '84 kursi'
+                ],
+                answer: '76 kursi',
+                explanation: 'Barisan aritmetika: a = 20, b = 4. \\( U_{15} = a + 14b = 20 + 14(4) = 20 + 56 = 76 \\).'
+            },
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menggunakan Teorema Pythagoras dalam masalah nyata.',
+                question: 'Sebuah tangga dengan panjang 10 meter disandarkan pada dinding. Jika jarak kaki tangga ke dinding adalah 6 meter, tinggi dinding yang dicapai oleh ujung atas tangga adalah ...',
+                options: [
+                    '7 meter',
+                    '8 meter',
+                    '9 meter',
+                    '10 meter'
+                ],
+                answer: '8 meter',
+                explanation: 'Pythagoras: \\( t = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8 \\) meter.'
+            },
+            {
+                type: 'mcq', level: 4, // C4 Analyzing
+                indicator: 'Menghitung panjang sisi pada dua bangun yang sebangun.',
+                question: 'Sebuah foto berukuran 30 cm x 40 cm ditempel pada sebuah karton. Di sebelah kiri, kanan, dan atas foto terdapat sisa karton selebar 3 cm. Jika foto dan karton sebangun, lebar sisa karton di bawah foto adalah ...',
+                options: [
+                    '3 cm',
+                    '4 cm',
+                    '5 cm',
+                    '6 cm'
+                ],
+                answer: '5 cm',
+                explanation: 'Lebar foto/Lebar karton = Tinggi foto/Tinggi karton. \\( 30/36 = 40/(43+x) \\). \\( 5/6 = 40/(43+x) \\). \\( 215 + 5x = 240 \\). \\( 5x = 25 \\), \\( x = 5 \\).'
+            },
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menghitung luas gabungan bangun datar (Persegi dan Setengah Lingkaran).',
+                question: 'Sebuah bangun datar terdiri dari persegi dengan sisi 14 cm dan setengah lingkaran yang menempel pada salah satu sisinya. Luas total bangun gabungan tersebut adalah ...',
+                options: [
+                    '196 cm²',
+                    '273 cm²',
+                    '350 cm²',
+                    '296 cm²'
+                ],
+                answer: '273 cm²',
+                explanation: 'Luas Persegi = \\( 14 \\times 14 = 196 \\). Luas 1/2 Lingkaran (r=7) = \\( \\frac{1}{2} \\times \\frac{22}{7} \\times 7 \\times 7 = 77 \\). Total = 196 + 77 = 273 cm².'
+            },
+            {
+                type: 'mcq', level: 3, // C3 Applying
+                indicator: 'Menentukan bayangan titik akibat transformasi refleksi dan translasi.',
+                question: 'Titik A(3, -2) direfleksikan terhadap sumbu X, kemudian ditranslasikan oleh vektor \\( T(-2, 5) \\). Koordinat bayangan akhir titik A adalah ...',
+                options: [
+                    '(1, 7)',
+                    '(1, 3)',
+                    '(5, 7)',
+                    '(-1, 3)'
+                ],
+                answer: '(1, 7)',
+                explanation: 'Refleksi sumbu X: A(3, -2) -> A\'(3, 2). Translasi (-2, 5): A\'(3-2, 2+5) -> A\'\'(1, 7).'
+            },
+
+            // === 10 Soal Pilihan Ganda Kompleks (MCMA) ===
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Menganalisis sifat-sifat operasi bilangan berpangkat.',
+                question: 'Manakah pernyataan yang BENAR mengenai sifat operasi bilangan berpangkat? (Pilih lebih dari satu)',
+                options: [
+                    '\\( a^m \\times a^n = a^{m+n} \\)',
+                    '\\( (a^m)^n = a^{m+n} \\)',
+                    '\\( a^0 = 1 \\) untuk \\( a \\neq 0 \\)',
+                    '\\( a^{-n} = -a^n \\)'
+                ],
+                answer: ['\\( a^m \\times a^n = a^{m+n} \\)', '\\( a^0 = 1 \\) untuk \\( a \\neq 0 \\)'],
+                explanation: 'Pernyataan (2) salah harusnya dikali, pernyataan (4) salah harusnya 1/a^n.'
+            },
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Memecahkan masalah yang berkaitan dengan skala dan rasio.',
+                question: 'Jarak kota A ke kota B pada peta berskala 1 : 500.000 adalah 8 cm. Pernyataan yang benar adalah ... (Pilih lebih dari satu)',
+                options: [
+                    'Jarak sebenarnya adalah 40 km.',
+                    'Jika skala diperbesar menjadi 1 : 250.000, jarak peta menjadi 16 cm.',
+                    'Jarak sebenarnya adalah 400 km.',
+                    '1 cm di peta mewakili 5 km jarak sebenarnya.'
+                ],
+                answer: ['Jarak sebenarnya adalah 40 km.', 'Jika skala diperbesar menjadi 1 : 250.000, jarak peta menjadi 16 cm.', '1 cm di peta mewakili 5 km jarak sebenarnya.'],
+                explanation: 'Jarak = 8 x 500.000 = 4.000.000 cm = 40 km. Skala 1:250k lebih detail (2x zoom), jadi jarak 16 cm.'
+            },
+            {
+                type: 'mcma', level: 3, // C3 Applying
+                indicator: 'Menentukan himpunan penyelesaian pertidaksamaan linear satu variabel.',
+                question: 'Diketahui pertidaksamaan \\( 2x - 3 \\leq 7 \\) dengan \\( x \\) bilangan cacah. Anggota himpunan penyelesaiannya adalah ... (Pilih lebih dari satu)',
+                options: [
+                    '0',
+                    '3',
+                    '5',
+                    '6'
+                ],
+                answer: ['0', '3', '5'],
+                explanation: '\\( 2x \\leq 10 \\) -> \\( x \\leq 5 \\). Bilangan cacah: {0, 1, 2, 3, 4, 5}. 6 tidak termasuk.'
+            },
+            {
+                type: 'mcma', level: 3, // C3 Applying
+                indicator: 'Mengidentifikasi konsep relasi dan fungsi.',
+                question: 'Diketahui himpunan pasangan berurutan: {(1, a), (2, b), (3, a), (4, c)}. Pernyataan yang benar adalah ... (Pilih lebih dari satu)',
+                options: [
+                    'Relasi tersebut merupakan fungsi.',
+                    'Domainnya adalah {1, 2, 3, 4}.',
+                    'Range-nya adalah {a, b, c}.',
+                    'Merupakan korespondensi satu-satu.'
+                ],
+                answer: ['Relasi tersebut merupakan fungsi.', 'Domainnya adalah {1, 2, 3, 4}.', 'Range-nya adalah {a, b, c}.'],
+                explanation: 'Fungsi karena domain tidak berulang. Bukan korespondensi satu-satu karena "a" muncul dua kali di range.'
+            },
+            {
+                type: 'mcma', level: 3, // C3 Applying
+                indicator: 'Menyederhanakan bentuk aljabar.',
+                question: 'Bentuk sederhana dari \\( 2(x+3) - 3(x-1) \\) memuat suku-suku ... (Pilih lebih dari satu)',
+                options: [
+                    '\\( -x \\)',
+                    '\\( 5 \\)',
+                    '\\( 9 \\)',
+                    '\\( -x + 9 \\)'
+                ],
+                answer: ['\\( -x \\)', '\\( 9 \\)', '\\( -x + 9 \\)'],
+                explanation: '\\( 2x + 6 - 3x + 3 = -x + 9 \\). Memuat suku -x dan konstanta 9.'
+            },
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Menganalisis hubungan antar sudut pada dua garis sejajar yang dipotong transversal.',
+                question: 'Jika dua garis sejajar dipotong oleh garis lurus, maka pasangan sudut berikut yang sama besar adalah ... (Pilih lebih dari satu)',
+                options: [
+                    'Sudut-sudut sehadap.',
+                    'Sudut-sudut dalam berseberangan.',
+                    'Sudut-sudut luar sepihak.',
+                    'Sudut-sudut bertolak belakang.'
+                ],
+                answer: ['Sudut-sudut sehadap.', 'Sudut-sudut dalam berseberangan.', 'Sudut-sudut bertolak belakang.'],
+                explanation: 'Luar sepihak jumlahnya 180 derajat, tidak sama besar.'
+            },
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Mengidentifikasi jaring-jaring bangun ruang sisi datar.',
+                question: 'Manakah di antara gambar/deskripsi berikut yang merupakan ciri jaring-jaring kubus? (Pilih lebih dari satu)',
+                options: [
+                    'Terdiri dari 6 persegi yang kongruen.',
+                    'Pola 1-4-1 (satu baris 4 sisi, 1 atas, 1 bawah).',
+                    'Memiliki 4 sisi persegi panjang.',
+                    'Jika dilipat, tidak ada sisi yang saling tumpang tindih.'
+                ],
+                answer: ['Terdiri dari 6 persegi yang kongruen.', 'Pola 1-4-1 (satu baris 4 sisi, 1 atas, 1 bawah).', 'Jika dilipat, tidak ada sisi yang saling tumpang tindih.'],
+                explanation: 'Kubus sisinya persegi semua, tidak ada persegi panjang.'
+            },
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Mengidentifikasi unsur-unsur lingkaran.',
+                question: 'Bagian-bagian dari lingkaran meliputi ... (Pilih lebih dari satu)',
+                options: [
+                    'Juring (daerah yang dibatasi dua jari-jari dan busur).',
+                    'Tembereng (daerah yang dibatasi tali busur dan busur).',
+                    'Apotema (garis tegak lurus dari pusat ke tali busur).',
+                    'Diagonal ruang.'
+                ],
+                answer: ['Juring (daerah yang dibatasi dua jari-jari dan busur).', 'Tembereng (daerah yang dibatasi tali busur dan busur).', 'Apotema (garis tegak lurus dari pusat ke tali busur).'],
+                explanation: 'Diagonal ruang adalah unsur bangun ruang, bukan lingkaran (bangun datar).'
+            },
+            {
+                type: 'mcma', level: 4, // C4 Analyzing
+                indicator: 'Menghitung jumlah suku deret geometri.',
+                question: 'Diketahui deret geometri: 2 + 4 + 8 + ... Pernyataan yang benar untuk 5 suku pertamanya adalah ... (Pilih lebih dari satu)',
+                options: [
+                    'Rasio deret adalah 2.',
+                    'Suku ke-5 adalah 32.',
+                    'Jumlah 5 suku pertama adalah 62.',
+                    'Merupakan deret aritmetika.'
+                ],
+                answer: ['Rasio deret adalah 2.', 'Suku ke-5 adalah 32.', 'Jumlah 5 suku pertama adalah 62.'],
+                explanation: 'r = 4/2 = 2. U5 = 2(2^4) = 32. S5 = 2(32-1)/(2-1) = 62. Ini deret geometri.'
+            },
+            {
+                type: 'mcma', level: 5, // C5 Evaluating
+                indicator: 'Mengevaluasi sifat transformasi geometri.',
+                question: 'Pernyataan berikut yang benar mengenai transformasi geometri adalah ... (Pilih lebih dari satu)',
+                options: [
+                    'Refleksi (pencerminan) tidak mengubah ukuran bangun.',
+                    'Dilatasi dengan faktor skala k > 1 akan memperbesar bangun.',
+                    'Rotasi mengubah bentuk bangun.',
+                    'Translasi hanya menggeser posisi bangun.'
+                ],
+                answer: ['Refleksi (pencerminan) tidak mengubah ukuran bangun.', 'Dilatasi dengan faktor skala k > 1 akan memperbesar bangun.', 'Translasi hanya menggeser posisi bangun.'],
+                explanation: 'Rotasi hanya memutar posisi, tidak mengubah bentuk atau ukuran bangun.'
+            },
+
+            // === 10 Soal Kategori (Benar/Salah) ===
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Mengklasifikasikan bilangan real.',
+                question: 'Tentukan Benar atau Salah mengenai klasifikasi bilangan.',
+                statements: [
+                    { text: 'Bilangan \\( \\pi \\) (pi) adalah bilangan rasional.', answer: false },
+                    { text: 'Akar kuadrat dari 2 (\\( \\sqrt{2} \\)) adalah bilangan irasional.', answer: true },
+                    { text: 'Semua bilangan bulat adalah bilangan real.', answer: true },
+                    { text: '0,333... adalah bilangan irasional.', answer: false }
+                ],
+                explanation: 'Pi dan akar 2 irasional. 0,333... = 1/3 (rasional). Bilangan bulat himpunan bagian real.'
+            },
+            {
+                type: 'category', level: 3, // C3 Applying
+                indicator: 'Mengestimasi hasil perpangkatan.',
+                question: 'Benar atau Salah estimasi hasil berikut.',
+                statements: [
+                    { text: '\\( 2^3 = 6 \\)', answer: false },
+                    { text: '\\( (-3)^2 = 9 \\)', answer: true },
+                    { text: '\\( 5^0 = 0 \\)', answer: false },
+                    { text: '\\( 10^{-1} = 0,1 \\)', answer: true }
+                ],
+                explanation: '\\( 2^3=8 \\). \\( 5^0=1 \\).'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Memahami konsep faktorisasi prima, KPK, dan FPB.',
+                question: 'Tentukan kebenaran pernyataan tentang faktor bilangan.',
+                statements: [
+                    { text: 'Faktor prima dari 12 adalah 2 dan 3.', answer: true },
+                    { text: 'KPK dari 4 dan 6 adalah 24.', answer: false },
+                    { text: 'FPB dari 12 dan 18 adalah 6.', answer: true },
+                    { text: 'Bilangan prima adalah bilangan yang hanya memiliki 1 faktor.', answer: false }
+                ],
+                explanation: 'KPK 4 dan 6 adalah 12. Bilangan prima punya tepat 2 faktor (1 dan dirinya).'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Memahami konsep SPLDV.',
+                question: 'Konsep Sistem Persamaan Linear Dua Variabel.',
+                statements: [
+                    { text: '\\( 2x + 3y = 6 \\) adalah persamaan linear dua variabel.', answer: true },
+                    { text: 'Penyelesaian SPLDV adalah titik potong dua garis.', answer: true },
+                    { text: '\\( x^2 + y = 5 \\) termasuk persamaan linear.', answer: false },
+                    { text: 'Metode eliminasi digunakan untuk menghilangkan salah satu variabel.', answer: true }
+                ],
+                explanation: 'x kuadrat itu kuadratik, bukan linear.'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Sifat-sifat operasi aljabar.',
+                question: 'Sifat operasi hitung bentuk aljabar.',
+                statements: [
+                    { text: 'Sifat komutatif berlaku pada pengurangan (a - b = b - a).', answer: false },
+                    { text: 'Sifat distributif: a(b + c) = ab + ac.', answer: true },
+                    { text: 'Suku sejenis adalah suku yang memiliki variabel dan pangkat sama.', answer: true },
+                    { text: '\\( 2x \\) dan \\( 2y \\) adalah suku sejenis.', answer: false }
+                ],
+                explanation: 'Komutatif tidak berlaku di pengurangan. 2x dan 2y beda variabel.'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Memahami syarat kekongruenan bangun datar.',
+                question: 'Syarat dua bangun datar kongruen.',
+                statements: [
+                    { text: 'Dua bangun kongruen pasti sebangun.', answer: true },
+                    { text: 'Dua bangun sebangun pasti kongruen.', answer: false },
+                    { text: 'Kongruen berarti bentuk dan ukurannya sama persis.', answer: true },
+                    { text: 'Dua segitiga sama sisi pasti kongruen.', answer: false }
+                ],
+                explanation: 'Sebangun belum tentu kongruen (bisa beda ukuran). Segitiga sama sisi bisa beda ukuran (kecil vs besar).'
+            },
+            {
+                type: 'category', level: 3, // C3 Applying
+                indicator: 'Memeriksa kebenaran Triple Pythagoras.',
+                question: 'Cek kebenaran kelompok angka sebagai Triple Pythagoras.',
+                statements: [
+                    { text: '3, 4, 5 adalah Triple Pythagoras.', answer: true },
+                    { text: '6, 8, 12 adalah Triple Pythagoras.', answer: false },
+                    { text: '5, 12, 13 adalah Triple Pythagoras.', answer: true },
+                    { text: '8, 15, 17 adalah Triple Pythagoras.', answer: true }
+                ],
+                explanation: '6, 8, 10 yang benar. 6^2+8^2 = 100 != 12^2 (144).'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Memahami sifat bangun ruang sisi datar.',
+                question: 'Sifat-sifat bangun ruang.',
+                statements: [
+                    { text: 'Prisma segitiga memiliki 5 sisi.', answer: true },
+                    { text: 'Limas segi empat memiliki 8 titik sudut.', answer: false },
+                    { text: 'Balok memiliki 12 rusuk.', answer: true },
+                    { text: 'Tabung adalah bangun ruang sisi datar.', answer: false }
+                ],
+                explanation: 'Limas segi empat punya 5 titik sudut. Tabung sisi lengkung.'
+            },
+            {
+                type: 'category', level: 3, // C3 Applying
+                indicator: 'Rumus keliling dan luas lingkaran.',
+                question: 'Pernyataan tentang lingkaran.',
+                statements: [
+                    { text: 'Luas lingkaran dirumuskan \\( \\pi r^2 \\).', answer: true },
+                    { text: 'Keliling lingkaran dirumuskan \\( \\pi d \\).', answer: true },
+                    { text: 'Nilai \\( \\pi \\) selalu tepat 3,14.', answer: false },
+                    { text: 'Diameter adalah dua kali jari-jari.', answer: true }
+                ],
+                explanation: 'Pi adalah bilangan irasional, 3,14 hanya pendekatan.'
+            },
+            {
+                type: 'category', level: 2, // C2 Understanding
+                indicator: 'Membedakan barisan dan deret.',
+                question: 'Konsep Barisan dan Deret Bilangan.',
+                statements: [
+                    { text: 'Barisan adalah urutan bilangan dengan pola tertentu.', answer: true },
+                    { text: 'Deret adalah jumlah dari suku-suku suatu barisan.', answer: true },
+                    { text: 'Fibonacci adalah contoh barisan aritmetika.', answer: false },
+                    { text: 'Rasio digunakan dalam barisan geometri.', answer: true }
+                ],
+                explanation: 'Fibonacci polanya jumlah 2 suku sebelumnya, bukan beda tetap (aritmetika).'
+            }
+        ];
+
+        // --- LOGIKA PROGRAM UTAMA (Sama Persis dengan Template) ---
+        let questions = []; 
+        let userAnswers = {};
+        let scoreChart;
+        let isCorrected = false; 
+        let timerInterval;
+        const API_URL = '';
+
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            const identityPage = document.getElementById('identity-page');
+            const quizPage = document.getElementById('quiz-page');
+            const namaSiswa = document.getElementById('nama-siswa').value.trim();
+            const asalSekolah = document.getElementById('asal-sekolah').value.trim();
+            const kelas = document.getElementById('kelas').value.trim();
+            const noAbsen = document.getElementById('no-absen').value.trim();
+
+            if (!namaSiswa || !asalSekolah || !kelas || !noAbsen) {
+                showNotification('Semua data diri wajib diisi!', 'error');
+                return;
+            }
+            
+            questions = shuffleArray([...questionBank]);
+            
+            identityPage.classList.add('hidden');
+            quizPage.classList.remove('hidden');
+            renderQuestions();
+            startTimer(60 * 60); 
+            initChart();
+        }
+        
+        const renderQuestions = () => {
+            const questionContainer = document.getElementById('question-container');
+            document.getElementById('total-questions').textContent = questions.length;
+            questionContainer.innerHTML = '';
+            
+            userAnswers = {};
+            isCorrected = false;
+            
+            questions.forEach((q, index) => {
+                // Shuffle options for MCQ and MCMA if not already shuffled
+                if (!q.shuffledOptions && (q.type === 'mcq' || q.type === 'mcma')) {
+                    q.shuffledOptions = shuffleArray([...q.options]);
+                } 
+
+                const questionCard = document.createElement('div');
+                questionCard.className = 'card p-6';
+                let levelText;
+                if (q.level <= 3) levelText = "Pemahaman & Aplikasi (L1-L2)";
+                else levelText = "Penalaran (L3)";
+
+                let contentHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">Soal ${index + 1}</h3>
+                            <p class="text-xs text-slate-500 font-medium">${getQuestionType(q.type)}</p>
+                        </div>
+                        <span class="text-sm font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">${levelText}</span>
+                    </div>
+                    ${q.stimulus ? `<div class="stimulus-box">${q.stimulus}</div>` : ''}
+                    <div class="mb-3 text-slate-500 text-sm italic">Indikator: ${q.indicator}</div>
+                    <div class="mb-5 text-lg question-text text-gray-800 leading-relaxed font-medium">${q.question}</div>
+                    <div id="options-${index}" class="space-y-3">
+                `;
+
+                switch (q.type) {
+                    case 'mcq':
+                        contentHTML += q.shuffledOptions.map((opt, i) => `
+                            <button data-question-index="${index}" data-option-value="${opt.replace(/"/g, '&quot;')}" class="option-button w-full text-left px-6 py-4 rounded-lg flex items-center group">
+                                <div class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center mr-4 group-hover:border-green-500 transition-colors">
+                                    <div class="w-3 h-3 rounded-full bg-green-500 opacity-0 transform scale-0 transition-all"></div>
+                                </div>
+                                <span class="text-lg text-slate-700">${opt}</span>
+                            </button>
+                        `).join('');
+                        break;
+                    case 'mcma':
+                        contentHTML += `<p class="text-sm text-green-600 font-semibold mb-3">Pilih semua jawaban yang benar:</p>`;
+                        contentHTML += q.shuffledOptions.map((opt) => `
+                            <label class="option-button flex items-center w-full text-left px-6 py-4 rounded-lg cursor-pointer group">
+                                <input type="checkbox" data-question-index="${index}" data-option-value="${opt.replace(/"/g, '&quot;')}" class="mcma-checkbox mr-4 h-5 w-5 rounded border-gray-300 text-green-600 focus:ring-green-500">
+                                <span class="text-lg text-slate-700">${opt}</span>
+                            </label>
+                        `).join('');
+                        break;
+                    case 'category':
+                        contentHTML += `<p class="text-sm text-green-600 font-semibold mb-3">Tentukan Benar atau Salah:</p>`;
+                        contentHTML += `<div class="space-y-4">` + q.statements.map((stmt, i) => `
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-slate-50 rounded-lg border border-gray-200">
+                                <div class="flex-1 mb-3 sm:mb-0 sm:mr-4 text-slate-700 font-medium">${stmt.text}</div>
+                                <div class="flex-shrink-0 flex gap-2">
+                                    <button data-question-index="${index}" data-statement-index="${i}" data-value="true" class="category-button px-6 py-2 rounded-md font-bold text-gray-500 hover:text-green-600">Benar</button>
+                                    <button data-question-index="${index}" data-statement-index="${i}" data-value="false" class="category-button px-6 py-2 rounded-md font-bold text-gray-500 hover:text-green-600">Salah</button>
+                                </div>
+                            </div>
+                        `).join('') + `</div>`;
+                        break;
+                }
+
+                contentHTML += `</div><div id="explanation-${index}" class="hidden mt-6 bg-green-50 border border-green-200 rounded-lg p-4 animate-fade-in"></div>`;
+                questionCard.innerHTML = contentHTML;
+                questionContainer.appendChild(questionCard);
+            });
+            
+            const finalButtonContainer = document.createElement('div');
+            finalButtonContainer.id = 'final-submit-container';
+            finalButtonContainer.className = 'card p-6 text-center';
+            finalButtonContainer.innerHTML = `<button id="koreksi-button" class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 text-lg font-bold shadow-lg transition-transform transform hover:-translate-y-1">Selesai & Koreksi Jawaban</button>`;
+            questionContainer.appendChild(finalButtonContainer);
+            
+            // Re-render MathJax
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+
+            addEventListeners();
+        };
+
+        const getQuestionType = (type) => {
+            switch(type) {
+                case 'mcq': return 'Pilihan Ganda';
+                case 'mcma': return 'Pilihan Ganda Kompleks';
+                case 'category': return 'Benar / Salah';
+                default: return '';
+            }
+        };
+        
+        const addEventListeners = () => {
+            document.querySelectorAll('.option-button:not(label)').forEach(button => button.addEventListener('click', handleMcqAnswer));
+            document.querySelectorAll('.mcma-checkbox').forEach(box => box.addEventListener('change', handleMcmaAnswer));
+            document.querySelectorAll('.category-button').forEach(button => button.addEventListener('click', handleCategoryAnswer));
+            document.getElementById('koreksi-button').addEventListener('click', koreksiSemuaJawaban);
+            document.getElementById('reset-button').addEventListener('click', () => window.location.reload());
+        };
+
+        const handleMcqAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.currentTarget.dataset.questionIndex;
+            const selectedValue = e.currentTarget.dataset.optionValue;
+            userAnswers[questionIndex] = { selected: selectedValue };
+            document.querySelectorAll(`#options-${questionIndex} .option-button`).forEach(btn => btn.classList.remove('selected'));
+            e.currentTarget.classList.add('selected');
+        };
+
+        const handleMcmaAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.target.dataset.questionIndex;
+            const selectedOptions = Array.from(document.querySelectorAll(`#options-${questionIndex} input:checked`)).map(cb => cb.dataset.optionValue);
+            userAnswers[questionIndex] = { selected: selectedOptions };
+            e.target.parentElement.classList.toggle('selected', e.target.checked);
+        };
+
+        const handleCategoryAnswer = (e) => {
+            if (isCorrected) return;
+            const questionIndex = e.currentTarget.dataset.questionIndex;
+            const statementIndex = e.currentTarget.dataset.statementIndex;
+            const value = e.currentTarget.dataset.value === 'true';
+            if (!userAnswers[questionIndex]) userAnswers[questionIndex] = { selected: {} };
+            userAnswers[questionIndex].selected[statementIndex] = value;
+            const parent = e.currentTarget.parentElement;
+            parent.querySelector('.selected')?.classList.remove('selected');
+            e.currentTarget.classList.add('selected');
+        };
+        
+        const koreksiSemuaJawaban = () => {
+            if (isCorrected) return; 
+            clearInterval(timerInterval); 
+            isCorrected = true;
+            questions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                if (!userAnswer) {
+                    userAnswers[index] = { selected: null, correct: false };
+                    return;
+                };
+                let isCorrect = false;
+                if (q.type === 'mcq') isCorrect = userAnswer.selected === q.answer;
+                else if (q.type === 'mcma') {
+                    const answer = q.answer;
+                    const selected = userAnswer.selected || [];
+                    isCorrect = selected.length === answer.length && selected.every(opt => answer.includes(opt));
+                } else if (q.type === 'category') {
+                    let allCorrect = true;
+                    if (!userAnswer.selected || Object.keys(userAnswer.selected).length !== q.statements.length) allCorrect = false;
+                    else {
+                        q.statements.forEach((stmt, i) => { if (stmt.answer !== userAnswer.selected[i]) allCorrect = false; });
+                    }
+                    isCorrect = allCorrect;
+                }
+                userAnswer.correct = isCorrect;
+            });
+            
+            document.getElementById('final-submit-container').classList.add('hidden');
+            document.getElementById('timer-card').classList.add('hidden');
+            document.getElementById('mobile-timer-bar').classList.add('hidden');
+            
+            document.getElementById('score-card').classList.remove('hidden');
+            document.getElementById('reset-button').classList.remove('hidden');
+            
+            updateQuestionStates();
+            updateScore();
+            kirimJawaban();
+            showNotification('Ujian selesai! Skor Anda telah dihitung.', 'success');
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const updateQuestionStates = () => {
+            for (let i = 0; i < questions.length; i++) {
+                const question = questions[i];
+                const explanationDiv = document.getElementById(`explanation-${i}`);
+                if (!explanationDiv) continue;
+                explanationDiv.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">💡</span>
+                        <div>
+                            <h4 class="font-bold text-green-800 mb-1">Pembahasan:</h4>
+                            <p class="text-green-700 text-sm leading-relaxed">${question.explanation}</p>
+                        </div>
+                    </div>`;
+                explanationDiv.classList.remove('hidden');
+                
+                document.querySelectorAll(`#options-${i} button, #options-${i} input`).forEach(el => el.disabled = true);
+                
+                switch (question.type) {
+                    case 'mcq':
+                        document.querySelectorAll(`#options-${i} .option-button`).forEach((btn) => {
+                            if (btn.dataset.optionValue === question.answer) btn.classList.add('correct');
+                            if (userAnswers[i] && btn.dataset.optionValue === userAnswers[i].selected && !userAnswers[i].correct) btn.classList.add('incorrect');
+                        });
+                        break;
+                    case 'mcma':
+                        document.querySelectorAll(`#options-${i} label`).forEach(label => {
+                            const cb = label.querySelector('input');
+                            if (question.answer.includes(cb.dataset.optionValue)) label.classList.add('correct');
+                            if (userAnswers[i] && userAnswers[i].selected?.includes(cb.dataset.optionValue) && !question.answer.includes(cb.dataset.optionValue)) label.classList.add('incorrect');
+                        });
+                        break;
+                    case 'category':
+                        question.statements.forEach((stmt, idx) => {
+                            const selectedValue = userAnswers[i] && userAnswers[i].selected ? userAnswers[i].selected[idx] : undefined;
+                            document.querySelectorAll(`#options-${i} [data-statement-index='${idx}']`).forEach(b => {
+                                const btnValue = b.dataset.value === 'true';
+                                if (btnValue === stmt.answer) b.classList.add('correct');
+                                if (btnValue === selectedValue && selectedValue !== stmt.answer) b.classList.add('incorrect');
+                            });
+                        });
+                        break;
+                }
+            }
+        };
+
+        const updateScore = () => {
+            const answeredCount = Object.keys(userAnswers).filter(k => userAnswers[k] && userAnswers[k].selected !== null && (Array.isArray(userAnswers[k].selected) ? userAnswers[k].selected.length > 0 : Object.keys(userAnswers[k].selected).length > 0)).length;
+            const correctCount = Object.values(userAnswers).filter(ans => ans && ans.correct).length;
+            const totalIncorrect = questions.length - correctCount;
+            const incorrectAnswered = answeredCount - correctCount;
+            const unanswered = questions.length - answeredCount;
+
+            document.getElementById('correct-answers').textContent = correctCount;
+            document.getElementById('incorrect-answers').textContent = totalIncorrect;
+            
+            if (scoreChart) {
+                scoreChart.data.datasets[0].data = [correctCount, incorrectAnswered, unanswered];
+                scoreChart.update();
+            }
+            
+            const finalScore = Math.round((correctCount / questions.length) * 100);
+            document.getElementById('final-score').textContent = finalScore;
+        };
+
+        const initChart = () => {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            scoreChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum Dijawab'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#16a34a', '#dc2626', '#94a3b8'],
+                        borderWidth: 0
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false, 
+                    cutout: '75%', 
+                    plugins: { legend: { display: false } } 
+                }
+            });
+        };
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `px-6 py-3 rounded-full text-white font-bold shadow-lg ${type === 'error' ? 'bg-red-500' : 'bg-green-600'}`;
+            notification.classList.add('show');
+            setTimeout(() => { notification.classList.remove('show'); }, 3000);
+        }
+
+        async function kirimJawaban() {
+            const namaSiswa = document.getElementById('nama-siswa').value.trim();
+            const asalSekolah = document.getElementById('asal-sekolah').value.trim();
+            const kelas = document.getElementById('kelas').value.trim();
+            const noAbsen = document.getElementById('no-absen').value.trim();
+            
+            if (!namaSiswa || !asalSekolah || !kelas || !noAbsen) return;
+
+            const correctCount = Object.values(userAnswers).filter(ans => ans && ans.correct).length;
+            const totalQuestions = questions.length;
+            const finalScore = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+            
+            const semuaJawaban = questions.map((q, index) => {
+                const userAnswerData = userAnswers[index];
+                let formattedAnswer = 'Tidak dijawab';
+                if (userAnswerData && userAnswerData.selected !== null && userAnswerData.selected !== undefined) {
+                    if (Array.isArray(userAnswerData.selected)) formattedAnswer = userAnswerData.selected.join(', ') || 'Tidak memilih';
+                    else if (typeof userAnswerData.selected === 'object') formattedAnswer = Object.entries(userAnswerData.selected).map(([k, v]) => `St${parseInt(k)+1}:${v}`).join('; ');
+                    else formattedAnswer = userAnswerData.selected;
+                }
+                return { soal: `Soal ${index + 1}`, jawaban: formattedAnswer, benar: userAnswerData ? userAnswerData.correct : false };
+            });
+            
+            const dataToSend = { 
+                student_name: namaSiswa, 
+                asal_sekolah: asalSekolah, 
+                kelas: kelas, 
+                nomor_absen: noAbsen, 
+                quiz_name: 'PRECISION MAT SMP', 
+                score: finalScore, 
+                answers: semuaJawaban 
+            };
+            
+            try {
+                // Endpoint untuk pengiriman data
+                const response = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dataToSend) });
+            } catch (error) { 
+                console.log('Mode Offline');
+            }
+        }
+
+        const startTimer = (durationInSeconds) => {
+            let timer = durationInSeconds;
+            const timerDesktop = document.getElementById('timer');
+            const timerMobile = document.getElementById('mobile-timer');
+            
+            const renderTime = () => {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                const timeString = `${minutes}:${seconds}`;
+                if (timerDesktop) timerDesktop.textContent = timeString;
+                if (timerMobile) timerMobile.textContent = timeString;
+            };
+            renderTime();
+
+            timerInterval = setInterval(() => {
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    showNotification('Waktu habis! Jawabanmu dikirim secara otomatis.', 'error');
+                    koreksiSemuaJawaban();
+                } else {
+                    renderTime();
+                }
+            }, 1000);
+        };
+
+        // --- SCRIPT INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('start-quiz-button').addEventListener('click', startQuiz);
+        });
+    </script>
+</body>
+</html>

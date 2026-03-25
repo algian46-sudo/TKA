@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Fungsi Komposisi dan Representasinya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Fungsi Komposisi dan Representasinya</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar dan Fungsi</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait konsep, sifat, dan representasi (aljabar, grafik) dari fungsi komposisi.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Fungsi Komposisi</h2>
+            <p>Halo! Jika "fungsi" adalah sebuah "mesin" yang mengubah input (<code>x</code>) menjadi output (<code>y</code>), maka <strong>Fungsi Komposisi</strong> adalah dua (atau lebih) "mesin" yang dihubungkan secara berantai.</p>
+            <p>Bayangkan alur produksi di pabrik: </p>
+            <ol>
+                <li>Input (misal: <code>x</code> = Kapas) dimasukkan ke Mesin G (Pemintal).</li>
+                <li>Output dari Mesin G (<code>g(x)</code> = Benang) menjadi input baru untuk Mesin F (Penenun).</li>
+                <li>Output dari Mesin F (<code>f(g(x))</code> = Kain) adalah hasil akhirnya.</li>
+            </ol>
+            <p>Proses penggabungan dua fungsi secara berurutan inilah yang disebut <strong>Komposisi Fungsi</strong>.</p>
+            
+            <h3>Notasi dan Definisi (Konsep Kunci)</h3>
+            <p>Komposisi fungsi <code>f</code> dan <code>g</code> ditulis sebagai <strong><code>(f o g)(x)</code></strong>, yang dibaca "f bundaran g x" atau "f komposisi g x".</p>
+            <p>Definisinya adalah:
+            <br><strong><code>(f o g)(x) = f(g(x))</code></strong></p>
+            <p>Artinya: Fungsi <code>g(x)</code> dikerjakan terlebih dahulu, kemudian hasilnya (outputnya) dimasukkan sebagai input ke dalam fungsi <code>f(x)</code>.</p>
+            
+            <div class="text-example">
+                <p><strong>Peringatan Penting: Urutan itu Penting!</strong>
+                <br><code>(f o g)(x)</code> (Kerjakan g dulu, baru f) <strong>TIDAK SAMA</strong> dengan <code>(g o f)(x)</code> (Kerjakan f dulu, baru g).
+                <br>Fungsi komposisi <strong>tidak bersifat komutatif</strong>.</p>
+            </div>
+            
+            <h2>B. Mengaplikasikan: Menemukan Rumus Fungsi Komposisi</h2>
+            <p>Menemukan rumus aljabar untuk fungsi komposisi sangatlah mudah. Ini adalah tentang "memasukkan" satu fungsi ke dalam fungsi lainnya.</p>
+
+            <p>Misalkan kita punya dua "mesin":
+            <br><code>f(x) = 2x + 3</code> (Mesin f: mengalikan input dengan 2, lalu tambah 3)
+            <br><code>g(x) = x - 1</code>  (Mesin g: mengurangi input dengan 1)</p>
+
+            <h3>Contoh 1: Mencari <code>(f o g)(x)</code></h3>
+            <p><code>(f o g)(x) = f(g(x))</code></p>
+            <ol>
+                <li>Artinya: Ganti setiap <code>x</code> di dalam fungsi <code>f</code> dengan *seluruh* fungsi <code>g(x)</code>.
+                <br><code>f(x) = 2x + 3</code>
+                <br><code>f(g(x)) = 2( g(x) ) + 3</code></li>
+                <li>Masukkan rumus <code>g(x)</code>, yaitu <code>(x - 1)</code>:
+                <br><code>= 2(x - 1) + 3</code></li>
+                <li>Sederhanakan (Aljabar):
+                <br><code>= (2x - 2) + 3</code>
+                <br><code>= 2x + 1</code></li>
+                <li><strong>Jadi, <code>(f o g)(x) = 2x + 1</code>.</strong></li>
+            </ol>
+
+            <h3>Contoh 2: Mencari <code>(g o f)(x)</code></h3>
+            <p><code>(g o f)(x) = g(f(x))</code></p>
+            <ol>
+                <li>Artinya: Ganti setiap <code>x</code> di dalam fungsi <code>g</code> dengan *seluruh* fungsi <code>f(x)</code>.
+                <br><code>g(x) = x - 1</code>
+                <br><code>g(f(x)) = ( f(x) ) - 1</code></li>
+                <li>Masukkan rumus <code>f(x)</code>, yaitu <code>(2x + 3)</code>:
+                <br><code>= (2x + 3) - 1</code></li>
+                <li>Sederhanakan (Aljabar):
+                <br><code>= 2x + 2</code></li>
+                <li><strong>Jadi, <code>(g o f)(x) = 2x + 2</code>.</strong></li>
+            </ol>
+            <p><strong>Pembuktian:</strong> Seperti yang kita lihat, <code>2x + 1</code> (hasil f o g) <strong>tidak sama dengan</strong> <code>2x + 2</code> (hasil g o f).</p>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Fungsi komposisi sangat berguna untuk memodelkan situasi nyata yang memiliki beberapa tahapan proses.</p>
+
+            <h3>1. Mencari Nilai Komposisi <code>(f o g)(a)</code></h3>
+            <p>Jika kita ingin mencari nilai <code>(f o g)(5)</code> dari fungsi di Contoh 1, ada dua cara:</p>
+            <ul>
+                <li><strong>Cara 1 (Pakai Rumus):</strong>
+                <br>Kita sudah punya rumus <code>(f o g)(x) = 2x + 1</code>.
+                <br>Tinggal masukkan <code>x = 5</code>:
+                <br><code>(f o g)(5) = 2(5) + 1 = 10 + 1 = 11</code>.</li>
+                
+                <li><strong>Cara 2 (Satu per Satu / Konsep Awal):</strong>
+                <br><code>(f o g)(5) = f(g(5))</code>. Kerjakan dari dalam (<code>g(5)</code>) dulu.
+                <br><code>g(x) = x - 1</code> &rarr; <code>g(5) = 5 - 1 = 4</code>.
+                <br>Sekarang masukkan hasil itu (<code>4</code>) ke dalam <code>f</code>:
+                <br><code>f(x) = 2x + 3</code> &rarr; <code>f(4) = 2(4) + 3 = 8 + 3 = 11</code>.</li>
+            </ul>
+            <p>Hasilnya sama! Cara 2 seringkali lebih cepat jika Anda hanya perlu mencari nilai, bukan rumus.</p>
+
+            <h3>Studi Kasus 2: Diskon Bertingkat (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Sebuah toko pakaian sedang promo.  Ada diskon 20%, diikuti potongan kasir Rp 25.000.
+                <br>a) Buatlah model matematika (fungsi) untuk kedua diskon tersebut.
+                <br>b) Jika harga baju (<code>x</code>) adalah Rp 300.000, berapa harga bayarnya?
+                <br>c) Manakah yang lebih murah bagi pembeli: didiskon 20% dulu baru dipotong 25rb, ATAU dipotong 25rb dulu baru didiskon 20%?</p>
+
+                <p><strong>Penalaran (a): Model Matematika</strong></p>
+                <ul>
+                    <li>Harga awal = <code>x</code></li>
+                    <li>Fungsi Diskon 20% (kita sebut <code>D(x)</code>):
+                    <br><code>D(x) = x - (20% dari x) = x - 0.2x = 0.8x</code></li>
+                    <li>Fungsi Potongan Kasir (kita sebut <code>P(x)</code>):
+                    <br><code>P(x) = x - 25000</code></li>
+                </ul>
+
+                <p><strong>Penalaran (b): Harga Bayar (Diskon 20% DULU, baru Potong)</strong></p>
+                <p>Ini adalah komposisi <code>(P o D)(x) = P(D(x))</code>.
+                <br>Kita hitung satu per satu (Cara 2) dengan <code>x = 300.000</code>:</p>
+                <ol>
+                    <li>Kerjakan <code>D(x)</code> dulu:
+                    <br><code>D(300.000) = 0.8 × 300.000 = 240.000</code></li>
+                    <li>Hasilnya (240.000) masukkan ke <code>P(x)</code>:
+                    <br><code>P(240.000) = 240.000 - 25.000 = 215.000</code></li>
+                </ol>
+                <p><strong>Jawaban (b):</strong> Harga bayarnya adalah Rp 215.000.</p>
+
+                <p><strong>Penalaran (c): Membandingkan Urutan (HOTS)</strong></p>
+                <p>Kita sudah punya Skenario 1 (<code>P o D</code>) = Rp 215.000.
+                <br>Bagaimana jika dibalik? Potong 25rb DULU, baru Diskon 20%?
+                <br>Ini adalah komposisi <code>(D o P)(x) = D(P(x))</code>.</p>
+                <ol>
+                    <li>Kerjakan <code>P(x)</code> dulu:
+                    <br><code>P(300.000) = 300.000 - 25.000 = 275.000</code></li>
+                    <li>Hasilnya (275.000) masukkan ke <code>D(x)</code>:
+                    <br><code>D(275.000) = 0.8 × 275.000 = 220.000</code></li>
+                </ol>
+                <p><strong>Kesimpulan Penalaran:</strong>
+                <br>Harga bayar Skenario 1 (<code>P o D</code>) = Rp 215.000.
+                <br>Harga bayar Skenario 2 (<code>D o P</code>) = Rp 220.000.
+                <br>Ternyata, <strong>lebih murah jika didiskon 20% terlebih dahulu</strong>. Ini membuktikan bahwa dalam kehidupan nyata, urutan komposisi (<code>f o g</code> vs <code>g o f</code>) sangat berpengaruh!</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Sistem Persamaan Linear Dua Variabel (SPLDV)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Sistem Persamaan Linear Dua Variabel (SPLDV)</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Sistem persamaan linear multivariabel (dua variabel).</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar SPLDV</h2>
+            <p>Halo, anak-anak! Kita sering menghadapi masalah sehari-hari yang melibatkan lebih dari satu barang. Misalnya, kita membeli buku dan pensil, tapi kita tidak tahu harga satuannya. Aljabar membantu kita memecahkan teka-teki ini!</p>
+            
+            <h3>1. Apa itu Persamaan Linear Dua Variabel (PLDV)?</h3>
+            <p>Ini adalah sebuah persamaan yang memiliki <strong>dua variabel</strong> (dua hal yang belum diketahui, biasanya <code>x</code> dan <code>y</code>) dan pangkat tertingginya adalah <strong>satu</strong> (linear). </p>
+            <p>Bentuk umumnya: <code>ax + by = c</code></p>
+            <p><i>Contoh: Ibu membeli 2 apel (<code>x</code>) dan 3 jeruk (<code>y</code>) seharga Rp 12.000.
+            <br>Kalimat matematikanya: <code>2x + 3y = 12000</code>.</i></p>
+            <p>Satu persamaan ini punya banyak sekali kemungkinan jawaban (<code>x</code> bisa 3000, <code>y</code> 2000; atau <code>x</code> 1500, <code>y</code> 3000, dst.)</p>
+            
+            <h3>2. Apa itu SISTEM Persamaan Linear Dua Variabel (SPLDV)?</h3>
+            <p>Sebuah "Sistem" berarti ada <strong>lebih dari satu persamaan</strong> (biasanya dua) yang saling terkait dan harus diselesaikan bersama-sama. Tujuannya adalah mencari satu pasang nilai (<code>x</code>, <code>y</code>) yang benar untuk *kedua* persamaan tersebut.</p>
+            <p><i>Contoh:
+            <br>Persamaan 1 (Ibu): <code>2x + 3y = 12000</code>
+            <br>Persamaan 2 (Bibi): <code>1x + 3y = 9000</code> (Beli 1 apel dan 3 jeruk)</i></p>
+            <p>Dengan dua persamaan ini, kita bisa menemukan SATU jawaban pasti untuk harga apel (<code>x</code>) dan harga jeruk (<code>y</code>).</p>
+            
+            <h2>B. Mengaplikasikan: Metode Penyelesaian SPLDV</h2>
+            <p>Untuk memecahkan teka-teki SPLDV, kita punya 3 metode utama. Metode yang paling sering dan paling cepat digunakan adalah <strong>Metode Campuran</strong>.</p>
+
+            <h3>1. Metode Substitusi (Mengganti)</h3>
+            <p>Metode ini dilakukan dengan mengubah satu persamaan menjadi bentuk <code>x = ...</code> atau <code>y = ...</code>, lalu memasukkannya ke persamaan lain.</p>
+            <p><strong>Contoh:</strong>
+            <br><code>x + y = 5</code>  (Persamaan 1)
+            <br><code>2x + y = 8</code> (Persamaan 2)</p>
+            <ol>
+                <li>Ubah Persamaan 1: <code>x + y = 5</code> &rarr; <code>y = 5 - x</code></li>
+                <li>Substitusi (ganti) nilai <code>y</code> di Persamaan 2:
+                <br><code>2x + (5 - x) = 8</code></li>
+                <li>Selesaikan:
+                <br><code>x + 5 = 8</code>
+                <br><code>x = 8 - 5</code>
+                <br><code>x = 3</code></li>
+                <li>Masukkan <code>x = 3</code> kembali ke <code>y = 5 - x</code>:
+                <br><code>y = 5 - 3</code>
+                <br><code>y = 2</code></li>
+                <li>Jadi, solusinya adalah <code>(x, y) = (3, 2)</code>.</li>
+            </ol>
+            
+            <h3>2. Metode Eliminasi (Menghilangkan)</h3>
+            <p>Metode ini dilakukan dengan "menghilangkan" salah satu variabel (<code>x</code> atau <code>y</code>) dengan cara menjumlahkan atau mengurangi kedua persamaan.</p>
+            <p><strong>Contoh (soal yang sama):</strong>
+            <br><code>2x + y = 8</code>
+            <br><code>x + y = 5</code></p>
+            <ol>
+                <li>Variabel <code>y</code> sudah sama (koefisiennya 1). Kita bisa langsung hilangkan dengan dikurangi:
+                <br><code>(2x + y) - (x + y) = 8 - 5</code>
+                <br><code>2x - x + y - y = 3</code>
+                <br><code>x = 3</code></li>
+                <li>Sekarang kita eliminasi <code>x</code>. Kita samakan dulu koefisien <code>x</code>:
+                <br><code>2x + y = 8</code> (dikali 1) &rarr; <code>2x + y = 8</code>
+                <br><code>x + y = 5</code>  (dikali 2) &rarr; <code>2x + 2y = 10</code></li>
+                <li>Kurangkan kedua persamaan baru itu:
+                <br><code>(2x + 2y) - (2x + y) = 10 - 8</code>
+                <br><code>y = 2</code></li>
+                <li>Jadi, solusinya adalah <code>(x, y) = (3, 2)</code>.</li>
+            </ol>
+
+            <h3>3. Metode Campuran (Eliminasi + Substitusi) - PALING EFISIEN</h3>
+            <p>Ini adalah cara tercepat. Kita gunakan Eliminasi untuk mencari 1 variabel, lalu gunakan Substitusi untuk mencari variabel ke-2.</p>
+            <p><strong>Contoh (soal yang sama):</strong>
+            <br><code>2x + y = 8</code>
+            <br><code>x + y = 5</code></p>
+            <ol>
+                <li><strong>Langkah 1 (Eliminasi):</strong> Kurangkan kedua persamaan untuk menghilangkan <code>y</code>.
+                <br><code>(2x + y) - (x + y) = 8 - 5</code>
+                <br><code>x = 3</code> (Cepat!)</li>
+                <li><strong>Langkah 2 (Substitusi):</strong> Masukkan nilai <code>x = 3</code> ke salah satu persamaan (pilih yang gampang, misal Persamaan 2).
+                <br><code>x + y = 5</code>
+                <br><code>(3) + y = 5</code>
+                <br><code>y = 5 - 3</code>
+                <br><code>y = 2</code></li>
+                <li>Selesai! Solusinya <code>(x, y) = (3, 2)</code>.</li>
+            </ol>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Inilah inti dari SPLDV: mengubah soal cerita menjadi model matematika dan memecahkannya.</p>
+
+            <h3>Studi Kasus 1: Soal Belanja</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Harga 3 buku tulis dan 2 pensil adalah Rp 11.500. Harga 2 buku tulis dan 1 pensil adalah Rp 7.250. Berapa harga 5 buku tulis dan 3 pensil?</p>
+                <p><strong>Penalaran (Langkah 1: Membuat Model Matematika):</strong></p>
+                <ul>
+                    <li>Misalkan: <code>Buku = x</code> dan <code>Pensil = y</code></li>
+                    <li>Persamaan 1: <code>3x + 2y = 11500</code></li>
+                    <li>Persamaan 2: <code>2x + y = 7250</code></li>
+                </ul>
+                <p><strong>Penalaran (Langkah 2: Menyelesaikan Sistem - Metode Campuran):</strong></p>
+                <ol>
+                    <li>Kita ingin mengeliminasi <code>y</code>. Samakan koefisien <code>y</code>.
+                    <br><code>3x + 2y = 11500</code> (dikali 1) &rarr; <code>3x + 2y = 11500</code>
+                    <br><code>2x + y = 7250</code>   (dikali 2) &rarr; <code>4x + 2y = 14500</code></li>
+                    <li>Eliminasi <code>y</code> (kurangkan yang besar dengan yang kecil):
+                    <br><code>(4x + 2y) - (3x + 2y) = 14500 - 11500</code>
+                    <br><code>x = 3000</code>. (Harga buku Rp 3.000)</li>
+                    <li>Substitusi <code>x = 3000</code> ke Persamaan 2 (yang mudah):
+                    <br><code>2x + y = 7250</code>
+                    <br><code>2(3000) + y = 7250</code>
+                    <br><code>6000 + y = 7250</code>
+                    <br><code>y = 1250</code>. (Harga pensil Rp 1.250)</li>
+                </ol>
+                <p><strong>Penalaran (Langkah 3: Menjawab Pertanyaan):</strong></p>
+                <p>Yang ditanya adalah harga 5 buku dan 3 pensil (<code>5x + 3y</code>):
+                <br><code>5(3000) + 3(1250) = 15000 + 3750 = 18750</code>.</p>
+                <p><strong>Jawaban:</strong> Harga 5 buku dan 3 pensil adalah Rp 18.750.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Soal Usia (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Dua tahun yang lalu, umur seorang Ayah 6 kali umur anaknya. 18 tahun kemudian, umur Ayah akan menjadi 2 kali umur anaknya. Berapa umur Ayah dan Anak sekarang?</p>
+                <p><strong>Penalaran (Langkah 1: Membuat Model Matematika):</strong></p>
+                <ul>
+                    <li>Misalkan: Umur Ayah sekarang = <code>A</code>. Umur Anak sekarang = <code>B</code>.</li>
+                    <li>Kondisi 1 (2 tahun lalu):
+                    <br>Umur Ayah: <code>A - 2</code>
+                    <br>Umur Anak: <code>B - 2</code>
+                    <br>Persamaan 1: <code>(A - 2) = 6 × (B - 2)</code> &rarr; <code>A - 2 = 6B - 12</code> &rarr; <code>A - 6B = -10</code></li>
+                    <li>Kondisi 2 (18 tahun lagi):
+                    <br>Umur Ayah: <code>A + 18</code>
+                    <br>Umur Anak: <code>B + 18</code>
+                    <br>Persamaan 2: <code>(A + 18) = 2 × (B + 18)</code> &rarr; <code>A + 18 = 2B + 36</code> &rarr; <code>A - 2B = 18</code></li>
+                </ul>
+                <p><strong>Penalaran (Langkah 2: Menyelesaikan Sistem):</strong></p>
+                <p>Kita punya dua persamaan:
+                <br>1) <code>A - 6B = -10</code>
+                <br>2) <code>A - 2B = 18</code></p>
+                <ol>
+                    <li>Eliminasi <code>A</code> (karena sudah sama). Kurangkan Persamaan 2 dengan Persamaan 1:
+                    <br><code>(A - 2B) - (A - 6B) = 18 - (-10)</code>
+                    <br><code>A - 2B - A + 6B = 18 + 10</code>
+                    <br><code>4B = 28</code>
+                    <br><code>B = 7</code>. (Umur Anak sekarang 7 tahun)</li>
+                    <li>Substitusi <code>B = 7</code> ke Persamaan 2:
+                    <br><code>A - 2B = 18</code>
+                    <br><code>A - 2(7) = 18</code>
+                    <br><code>A - 14 = 18</code>
+                    <br><code>A = 32</code>. (Umur Ayah sekarang 32 tahun)</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Umur Ayah sekarang 32 tahun dan umur Anak sekarang 7 tahun.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul diubah menjadi Matematika -->
+    <title>Persiapan TKA Matematika</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="container mx-auto max-w-5xl p-8 bg-white rounded-2xl shadow-lg text-center">
+
+        <!-- Back Button (href diubah menjadi placeholder) -->
+        <div class="w-full flex justify-start mb-6">
+            <a href="portaltkasmp.html" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                Kembali
+            </a>
+        </div>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                
+                <!-- Kartu 1: Modul (Materi) - Diubah menjadi bg-blue-50 -->
+                <a href="portalmaterimtk.html" class="group block p-8 bg-blue-50 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 border border-blue-200 text-left">
+                    <div class="flex items-center justify-center h-16 w-16 bg-blue-100 text-blue-600 rounded-full mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <!-- Ikon Buku -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Modul (Materi)</h2>
+                    <p class="text-slate-600">Pelajari rangkuman rumus, konsep, dan bab Matematika.</p>
+                </a>
+
+                <!-- Kartu 2: Latihan Soal (Kuis) - Diubah menjadi bg-green-50 -->
+                <a href="portallatihanmtk.html" class="group block p-8 bg-green-50 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 border border-green-200 text-left">
+                    <div class="flex items-center justify-center h-16 w-16 bg-green-100 text-green-600 rounded-full mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <!-- Ikon Pensil/Latihan -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Latihan Soal (Kuis)</h2>
+                    <p class="text-slate-600">Uji pemahamanmu per bab materi (misal: Aljabar, Kalkulus).</p>
+                </a>
+
+                <!-- Kartu 3: Tryout (Simulasi TKA) - Diubah menjadi bg-amber-50 -->
+                <a href="portaltomtk.html" class="group block p-8 bg-amber-50 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 border border-amber-200 text-left">
+                    <div class="flex items-center justify-center h-16 w-16 bg-amber-100 text-amber-600 rounded-full mb-6 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <!-- Ikon Stopwatch -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-2">Tryout (Simulasi)</h2>
+                    <p class="text-slate-600">Simulasikan ujian TKA penuh dengan batas waktu.</p>
+                </a>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-sm text-slate-500">
+            <p>© 2026 SMP NEGERI 8 CIKARANG UTARA</p>
+             </footer>
+
+    </div>
+
+</body>
+</html>

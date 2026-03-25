@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Program Linear (Pengenalan)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Program Linear Dua Variabel</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika (Wajib)</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar dan Fungsi</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan nyata terkait program linear dua variabel menggunakan metode grafik dan uji titik pojok.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Program Linear</h2>
+            <p>Selamat pagi! Pernahkah kalian berpikir bagaimana seorang manajer pabrik memutuskan berapa banyak barang A dan barang B yang harus dibuat agar keuntungannya maksimal, padahal bahan baku dan jam kerja terbatas?  Atau bagaimana sebuah perusahaan pengiriman mengatur rute agar biayanya minimal?</p>
+            <p>Masalah seperti ini disebut <strong>masalah optimasi</strong> (mencari nilai terbaik, yaitu maksimum atau minimum). Nah, <strong>Program Linear</strong> adalah salah satu alat matematika paling ampuh untuk memecahkan masalah optimasi ini dengan menggunakan sistem pertidaksamaan linear.</p>
+
+            <h3>Konsep Kunci yang Wajib Dikuasai</h3>
+            <ol class="list-decimal">
+                <li><strong>Model Matematika:</strong> Ini adalah langkah "menerjemahkan" soal cerita (masalah nyata) ke dalam bahasa matematika (variabel dan pertidaksamaan).</li>
+                <li><strong>Variabel (<code>x</code> dan <code>y</code>):</strong> Mewakili dua hal yang ingin kita cari jumlahnya (misal: <code>x</code> = jumlah barang A, <code>y</code> = jumlah barang B).</li>
+                <li><strong>Pertidaksamaan Linear (Kendala/Batas):</strong> Ini adalah batasan yang kita miliki, seperti stok bahan baku, modal, atau waktu. Menggunakan tanda <code>≤</code> (kurang dari atau sama dengan) atau <code>≥</code> (lebih dari atau sama dengan).
+                <br><i>Contoh: Stok terigu 1000g. Jika barang A butuh 10g dan B butuh 20g, kendalanya: <code>10x + 20y ≤ 1000</code>.</i></li>
+                <li><strong>Daerah Himpunan Penyelesaian (DHP):</strong> Ini adalah "wilayah aman" pada grafik yang memenuhi *semua* pertidaksamaan (kendala) yang ada.</li>
+                <li><strong>Fungsi Tujuan (Objektif):</strong> Ini adalah fungsi yang ingin kita optimalkan (maksimalkan atau minimalkan).
+                <br><i>Contoh: Jika untung barang A = 5000 dan B = 3000, fungsi tujuannya: <code>f(x, y) = 5000x + 3000y</code>.</i></li>
+            </ol>
+
+            <h2>B. Mengaplikasikan: Langkah-Langkah Penyelesaian</h2>
+            <p>Untuk menyelesaikan masalah program linear, kita akan menggunakan <strong>Metode Uji Titik Pojok (Ekstrem)</strong>. Ada 4 langkah utama:</p>
+
+            <h3>Langkah 1: Membuat Model Matematika</h3>
+            <p>Identifikasi variabel (x, y), fungsi tujuan (f(x,y)), dan semua kendala (pertidaksamaan). Paling mudah menggunakan tabel.</p>
+
+            <h3>Langkah 2: Menggambar Grafik Daerah Himpunan Penyelesaian (DHP)</h3>
+            <ol>
+                <li>Ubah semua pertidaksamaan menjadi persamaan (ganti <code>≤</code> dengan <code>=</code>) untuk menggambar garisnya.</li>
+                <li>Cari 2 titik potong untuk setiap garis (titik potong sumbu-x saat <code>y=0</code>, dan sumbu-y saat <code>x=0</code>).</li>
+                <li>Gambarkan semua garis pada satu grafik Kartesius.</li>
+                <li>Lakukan <strong>Uji Titik</strong> (biasanya titik <code>(0,0)</code>) untuk menentukan DHP. Masukkan (0,0) ke pertidaksamaan:
+                    <ul>
+                        <li>Jika benar (misal <code>0 ≤ 100</code>), maka DHP adalah daerah yang *mengandung* (0,0).</li>
+                        <li>Jika salah (misal <code>0 ≥ 100</code>), maka DHP adalah daerah yang *tidak mengandung* (0,0).</li>
+                    </ul>
+                </li>
+                <li>Arsir daerah yang <strong>SALAH</strong> (ini cara termudah!) sehingga DHP adalah daerah yang bersih/tidak diarsir.</li>
+            </ol>
+            
+            <h3>Langkah 3: Menemukan Titik Pojok (Ekstrem)</h3>
+            <p>Titik pojok adalah titik-titik yang membatasi DHP Anda. </p>
+            <ul>
+                <li>Catat semua koordinat titik pojok (vertex) dari DHP.</li>
+                <li>Jika ada titik pojok yang merupakan perpotongan dua garis, gunakan metode <strong>Eliminasi & Substitusi</strong> (materi SPLDV) untuk menemukan koordinat pastinya.</li>
+            </ul>
+
+            <h3>Langkah 4: Uji Titik Pojok ke Fungsi Tujuan</h3>
+            <p>Masukkan semua koordinat titik pojok yang Anda temukan di Langkah 3 ke dalam Fungsi Tujuan <code>f(x, y)</code>.</p>
+            <ul>
+                <li>Untuk mencari nilai <strong>Maksimum</strong>, pilih hasil yang paling besar.</li>
+                <li>Untuk mencari nilai <strong>Minimum</strong>, pilih hasil yang paling kecil.</li>
+            </ul>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Mari kita pecahkan masalah "pabrik" tadi dengan 4 langkah ini.</p>
+
+            <div class="text-example">
+                <p><strong>Soal:</strong> Seorang pengusaha kue memproduksi 2 jenis kue: Kue A dan Kue B. 
+                <br>Kue A (<code>x</code>) perlu 20g terigu dan 10g mentega, memberi untung Rp 3.000.
+                <br>Kue B (<code>y</code>) perlu 10g terigu dan 20g mentega, memberi untung Rp 2.000.
+                <br>Stok bahan yang ada: <strong>4.000g terigu</strong> dan <strong>5.000g mentega</strong>.
+                <br>Berapa keuntungan maksimum yang bisa didapat?</p>
+
+                <p><strong>Penalaran (Langkah 1: Model Matematika):</strong></p>
+                <p>Kita buat tabel bantu:</p>
+                <table class="w-full text-left border-collapse border border-gray-400">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="border border-gray-300 p-2"></th>
+                            <th class="border border-gray-300 p-2">Kue A (x)</th>
+                            <th class="border border-gray-300 p-2">Kue B (y)</th>
+                            <th class="border border-gray-300 p-2">Stok</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border border-gray-300 p-2">Terigu (g)</td>
+                            <td class="border border-gray-300 p-2">20</td>
+                            <td class="border border-gray-300 p-2">10</td>
+                            <td class="border border-gray-300 p-2">4.000</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 p-2">Mentega (g)</td>
+                            <td class="border border-gray-300 p-2">10</td>
+                            <td class="border border-gray-300 p-2">20</td>
+                            <td class="border border-gray-300 p-2">5.000</td>
+                        </tr>
+                         <tr>
+                            <td class="border border-gray-300 p-2">Untung (Rp)</td>
+                            <td class="border border-gray-300 p-2">3.000</td>
+                            <td class="border border-gray-300 p-2">2.000</td>
+                            <td class="border border-gray-300 p-2">Maksimum?</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ul class="mt-4">
+                    <li><strong>Fungsi Tujuan (Untung):</strong> <code>f(x, y) = 3000x + 2000y</code> (Maksimalkan!)</li>
+                    <li><strong>Kendala (Batas):</strong>
+                        <ol>
+                            <li>Terigu: <code>20x + 10y ≤ 4000</code> &rarr; (Sederhanakan / bagi 10) &rarr; <code>2x + y ≤ 400</code></li>
+                            <li>Mentega: <code>10x + 20y ≤ 5000</code> &rarr; (Sederhanakan / bagi 10) &rarr; <code>x + 2y ≤ 500</code></li>
+                            <li>Non-negatif: <code>x ≥ 0</code> (Tidak mungkin buat kue minus)</li>
+                            <li>Non-negatif: <code>y ≥ 0</code></li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 2: Menggambar Grafik DHP):</strong></p>
+                <ul>
+                    <li>Garis 1: <code>2x + y = 400</code>
+                        <ul>
+                            <li>Jika x=0, y=400 &rarr; (0, 400)</li>
+                            <li>Jika y=0, 2x=400 &rarr; x=200 &rarr; (200, 0)</li>
+                        </ul>
+                    </li>
+                     <li>Garis 2: <code>x + 2y = 500</code>
+                        <ul>
+                            <li>Jika x=0, 2y=500 &rarr; y=250 &rarr; (0, 250)</li>
+                            <li>Jika y=0, x=500 &rarr; (500, 0)</li>
+                        </ul>
+                    </li>
+                    <li>(DHP akan berada di kuadran 1, di bawah kedua garis tersebut).</li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 3: Menemukan Titik Pojok):</strong></p>
+                <p>DHP akan memiliki 4 titik pojok:</p>
+                <ul>
+                    <li><strong>Titik A</strong> (Asal): <code>(0, 0)</code></li>
+                    <li><strong>Titik B</strong> (Sumbu-x, Garis 1): <code>(200, 0)</code></li>
+                    <li><strong>Titik C</strong> (Sumbu-y, Garis 2): <code>(0, 250)</code></li>
+                    <li><strong>Titik D</strong> (Potongan Garis 1 dan 2): Kita cari dengan eliminasi!
+                        <br><code>2x + y = 400</code>  (dikali 2) &rarr; <code>4x + 2y = 800</code>
+                        <br><code>x + 2y = 500</code>
+                        <br>--------------------- (Dikurangi)
+                        <br><code>3x = 300</code> &rarr; <code>x = 100</code>
+                        <br>Substitusi <code>x=100</code> ke Garis 1: <code>2(100) + y = 400</code> &rarr; <code>200 + y = 400</code> &rarr; <code>y = 200</code>.
+                        <br>Jadi, <strong>Titik D</strong> adalah <code>(100, 200)</code>.
+                    </li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 4: Uji Titik Pojok ke Fungsi Tujuan <code>f(x, y) = 3000x + 2000y</code>):</strong></p>
+                <ul>
+                    <li>Titik A (0, 0) &rarr; <code>f(0, 0) = 3000(0) + 2000(0) = 0</code></li>
+                    <li>Titik B (200, 0) &rarr; <code>f(200, 0) = 3000(200) + 2000(0) = 600.000</code></li>
+                    <li>Titik C (0, 250) &rarr; <code>f(0, 250) = 3000(0) + 2000(250) = 500.000</code></li>
+                    <li><strong>Titik D (100, 200) &rarr; <code>f(100, 200) = 3000(100) + 2000(200) = 300.000 + 400.000 = 700.000</code> (Maksimum!)</strong></li>
+                </ul>
+
+                <p><strong>Kesimpulan (Jawaban):</strong>
+                <br>Untuk mendapatkan keuntungan maksimum, pengusaha tersebut harus membuat <strong>100 Kue A</strong> dan <strong>200 Kue B</strong>. Keuntungan maksimum yang didapat adalah <strong>Rp 700.000</strong>.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

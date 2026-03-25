@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Kesebangunan dan Kekongruenan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Kesebangunan dan Kekongruenan</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Kesebangunan atau kekongruenan bangun datar.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Kesebangunan & Kekongruenan</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan mempelajari dua konsep kunci dalam geometri: "Sama Persis" (Kongruen) dan "Serupa" (Sebangun). Memahami ini akan membantu kita mengerti skala, peta, desain, dan banyak lagi.</p>
+
+            <h3>1. Apa itu Kekongruenan (Kongruen)?</h3>
+            <p><strong>Kekongruenan (Kongruen)</strong> berarti dua bangun datar memiliki <strong>bentuk dan ukuran yang sama persis</strong>. Jika satu bangun digeser, diputar, atau dibalik, ia bisa menutupi bangun kedua dengan sempurna.</p>
+            <ul>
+                <li><strong>Notasi:</strong> Menggunakan simbol \(\cong\). (Contoh: \(\triangle ABC \cong \triangle PQR\))</li>
+                <li><strong>Syarat Utama (Umum):</strong>
+                    <ol>
+                        <li>Sisi-sisi yang bersesuaian <strong>sama panjang</strong>.</li>
+                        <li>Sudut-sudut yang bersesuaian <strong>sama besar</strong>.</li>
+                    </ol>
+                </li>
+                <li><strong>Contoh Nyata:</strong> Dua lembar kertas A4, dua ubin keramik 40x40 dari dus yang sama, dua pasang sepatu (kiri dan kanan, jika dicerminkan).</li>
+            </ul>
+
+            <h3>2. Apa itu Kesebangunan (Sebangun)?</h3>
+            <p><strong>Kesebangunan (Sebangun)</strong> berarti dua bangun datar memiliki <strong>bentuk yang sama</strong>, tetapi <strong>ukurannya boleh berbeda</strong>. Satu bangun adalah versi "perbesaran" (zoom in) atau "perkecilan" (zoom out) dari yang lain.</p>
+            <ul>
+                <li><strong>Notasi:</strong> Menggunakan simbol \(\sim\). (Contoh: \(\triangle ABC \sim \triangle PQR\))</li>
+                <li><strong>Syarat Utama (Umum):</strong>
+                    <ol>
+                        <li>Sudut-sudut yang bersesuaian <strong>sama besar</strong>.</li>
+                        <li>Sisi-sisi yang bersesuaian memiliki <strong>perbandingan (rasio) yang sama</strong>. Rasio ini disebut <strong>Faktor Skala (\(k\))</strong>.</li>
+                    </ol>
+                </li>
+                <li><strong>Contoh Nyata:</strong> Pas foto 2x3 dan 4x6, miniatur mobil dengan mobil aslinya, peta sebuah kota dengan kota aslinya.</li>
+            </ul>
+
+            <h3>3. Fokus Khusus: Syarat pada Segitiga</h3>
+            <p>Segitiga adalah bangun yang istimewa. Kita tidak perlu mengecek semua 6 syarat (3 sisi dan 3 sudut). Kita bisa menggunakan "jalan pintas":</p>
+            <p><strong>Syarat Kekongruenan Segitiga (Pilih salah satu):</strong></p>
+            <ul>
+                <li><strong>Sisi-Sisi-Sisi (SSS):</strong> Ketiga sisi yang bersesuaian sama panjang.</li>
+                <li><strong>Sisi-Sudut-Sisi (SAS):</strong> Dua sisi yang bersesuaian sama panjang, dan <strong>sudut yang diapitnya</strong> sama besar.</li>
+                <li><strong>Sudut-Sisi-Sudut (ASA):</strong> Dua sudut yang bersesuaian sama besar, dan <strong>sisi yang menghubungkannya</strong> sama panjang.</li>
+                <li><strong>Sudut-Sudut-Sisi (AAS):</strong> Dua sudut yang bersesuaian sama besar, dan satu sisi (yang tidak diapit) sama panjang.</li>
+            </ul>
+            <p><strong>Syarat Kesebangunan Segitiga (Pilih salah satu):</strong></p>
+            <ul>
+                <li><strong>Sudut-Sudut (AA):</strong> (Paling sering dipakai!) Jika dua sudut yang bersesuaian sudah sama besar, sudut ketiga pasti sama.</li>
+                <li><strong>Sisi-Sisi-Sisi (SSS):</strong> Perbandingan ketiga sisi yang bersesuaian sama. (Misal: \(\frac{a}{p} = \frac{b}{q} = \frac{c}{r} = k\))</li>
+                <li><strong>Sisi-Sudut-Sisi (SAS):</strong> Perbandingan dua sisi yang bersesuaian sama, dan <strong>sudut yang diapitnya</strong> sama besar.</li>
+            </ul>
+
+            <h2>B. Mengaplikasikan: Perhitungan Dasar</h2>
+
+            <h3>Contoh 1: Menggunakan Kekongruenan</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Diketahui \(\triangle ABC \cong \triangle PQR\). Jika \(AB = 10\) cm, \(\angle B = 65^\circ\), dan \(\angle C = 35^\circ\). Sisi \(QR = 12\) cm dan \(\angle P = 80^\circ\). Tentukan: \(\angle R\) dan sisi \(AC\).</p>
+                <p><strong>Penalaran:</strong></p>
+                <ol>
+                    <li>Cari dulu semua sudut di \(\triangle ABC\). Jumlah sudut segitiga = \(180^\circ\).
+                    <br>\(\angle A = 180^\circ - \angle B - \angle C = 180^\circ - 65^\circ - 35^\circ = 80^\circ\).</li>
+                    <li>Gunakan sifat kongruen (\(\cong\)). Sudut dan sisi yang bersesuaian sama besar/panjang.
+                    <br>Kita pasangkan:
+                    <ul>
+                        <li>\(\angle A = 80^\circ\) &harr; \(\angle P = 80^\circ\)</li>
+                        <li>\(\angle B = 65^\circ\) &harr; \(\angle Q = 65^\circ\) (belum diketahui, tapi pasti)</li>
+                        <li>\(\angle C = 35^\circ\) &harr; \(\angle R = 35^\circ\)</li>
+                    </ul>
+                    </li>
+                    <li>Sisi juga harus bersesuaian:
+                    <ul>
+                        <li>\(AB\) (di depan \(\angle C\)) &harr; \(PQ\) (di depan \(\angle R\)). Jadi \(PQ = AB = 10\) cm.</li>
+                        <li>\(BC\) (di depan \(\angle A\)) &harr; \(QR\) (di depan \(\angle P\)). Jadi \(BC = QR = 12\) cm.</li>
+                        <li>\(AC\) (di depan \(\angle B\)) &harr; \(PR\) (di depan \(\angle Q\)).</li>
+                    </ul>
+                    </li>
+                </ol>
+                <p><strong>Jawaban:</strong> \(\angle R = \angle C = 35^\circ\). Sisi \(AC\) bersesuaian dengan \(PR\), tapi panjangnya belum diketahui dari data. (Soal ini menjebak, kita hanya bisa menentukan \(PQ\) dan \(BC\)).</p>
+                <p><em>Revisi soal: Jika \(\angle Q = 65^\circ\) dan \(PR = 15\) cm. Tentukan \(\angle A\) dan \(AC\).</em>
+                <br><strong>Jawaban Revisi:</strong> \(\angle A = 180 - 65 - 35 = 80^\circ\). Sisi \(AC\) bersesuaian dengan \(PR\), maka \(AC = PR = 15\) cm.</p>
+            </div>
+
+            <h3>Contoh 2: Menggunakan Kesebangunan (Rasio)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Diketahui \(\triangle XYZ \sim \triangle DEF\). Sisi \(XY = 6\) cm, \(YZ = 8\) cm. Sisi \(DE = 9\) cm dan \(DF = 15\) cm. \(DE\) bersesuaian dengan \(XY\). Tentukan panjang \(EF\).</p>
+                <p><strong>Penalaran:</strong></p>
+                <ol>
+                    <li>Tulis pasangan sisi yang bersesuaian:
+                    <br>\(XY\) &harr; \(DE\)
+                    <br>\(YZ\) &harr; \(EF\)
+                    <br>\(XZ\) &harr; \(DF\)
+                    </li>
+                    <li>Buat perbandingan rasio (faktor skala):
+                    <br>\[ \frac{XY}{DE} = \frac{YZ}{EF} = \frac{XZ}{DF} \]
+                    </li>
+                    <li>Masukkan angka yang diketahui:
+                    <br>\[ \frac{6}{9} = \frac{8}{EF} = \frac{XZ}{15} \]
+                    </li>
+                    <li>Ambil bagian yang kita perlukan untuk mencari \(EF\):
+                    <br>\[ \frac{6}{9} = \frac{8}{EF} \]
+                    <br>Sederhanakan: \(\frac{2}{3} = \frac{8}{EF}\)</li>
+                    <li>Kali silang: \(2 \times EF = 3 \times 8\)
+                    <br>\(2 \times EF = 24\) &rarr; \(EF = 12\) cm.</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Panjang \(EF\) adalah 12 cm. (Faktor skalanya adalah \(3/2\) atau 1.5).</p>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah HOTS</h2>
+            <p>Di sinilah kita menggunakan kesebangunan untuk memecahkan masalah di dunia nyata.</p>
+
+            <h3>Studi Kasus 1: Mengukur Tinggi Pohon/Tiang Bendera</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Budi (tinggi 160 cm atau 1.6 m) berdiri 4 meter dari sebuah tiang bendera. Bayangan Budi yang disebabkan oleh sinar matahari adalah 2 meter. Berapa tinggi tiang bendera jika bayangan tiang dan Budi tumpang tindih?</p>
+                <p><em>(Catatan: Soal ini menggunakan dua segitiga sebangun yang saling tumpang tindih)</em></p>
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <ul>
+                    <li>Ada dua segitiga siku-siku sebangun (karena sudut dari matahari sama - Syarat AA).</li>
+                    <li>Segitiga Kecil (Budi): alas = \(2\) m, tinggi = \(1.6\) m.</li>
+                    <li>Segitiga Besar (Tiang): alas = (jarak Budi ke tiang + bayangan Budi) = \(4 + 2 = 6\) m. Tinggi = \(T\) (tinggi tiang).</li>
+                </ul>
+                <p><strong>Aplikasi (Perbandingan):</strong></p>
+                <p>\[ \frac{\text{Tinggi Budi}}{\text{Alas Budi}} = \frac{\text{Tinggi Tiang}}{\text{Alas Tiang}} \]</p>
+                <p>\[ \frac{1.6}{2} = \frac{T}{6} \]</p>
+                <p>\[ 0.8 = \frac{T}{6} \]</p>
+                <p>\[ T = 0.8 \times 6 = 4.8 \text{ meter} \]</p>
+                <p><strong>Jawaban:</strong> Tinggi tiang bendera adalah 4.8 meter.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Foto dan Bingkai (Masalah "Border")</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Sebuah foto berukuran 20 cm (lebar) x 30 cm (panjang) diletakkan pada selembar karton. Di sisi kiri, kanan, dan atas foto diberi sisa karton (border) selebar 3 cm. Jika foto dan karton luar sebangun, berapa lebar border di bagian bawah foto?</p>
+                
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <ul>
+                    <li><strong>Foto (Bangun Dalam):</strong>
+                    <br>\(l_f = 20\) cm, \(p_f = 30\) cm.</li>
+                    <li><strong>Karton (Bangun Luar):</strong>
+                    <br>\(l_k = (\text{border kiri}) + (\text{lebar foto}) + (\text{border kanan}) = 3 + 20 + 3 = 26\) cm.
+                    <br>\(p_k = (\text{border atas}) + (\text{panjang foto}) + (\text{border bawah}) = 3 + 30 + x = 33 + x\) cm. (x = border bawah)</li>
+                </ul>
+                <p><strong>Aplikasi (Syarat Kesebangunan - Rasio):</strong></p>
+                <p>Rasio sisi-sisi bersesuaian harus sama.</p>
+                <p>\[ \frac{\text{Lebar Foto}}{\text{Lebar Karton}} = \frac{\text{Panjang Foto}}{\text{Panjang Karton}} \]</p>
+                <p>\[ \frac{20}{26} = \frac{30}{33 + x} \]</p>
+                <p>Sederhanakan \(\frac{20}{26}\) menjadi \(\frac{10}{13}\):</p>
+                <p>\[ \frac{10}{13} = \frac{30}{33 + x} \]</p>
+                <p>Kali silang:</p>
+                <p>\(10 \times (33 + x) = 30 \times 13\)
+                <br>\(330 + 10x = 390\)
+                <br>\(10x = 390 - 330\)
+                <br>\(10x = 60\) &rarr; \(x = 6\) cm.</p>
+                
+                <p><strong>Jawaban:</strong> Lebar border di bagian bawah adalah 6 cm.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Keliling dan Luas Bangun Datar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Keliling dan Luas Bangun Datar</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Keliling dan luas bangun datar.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Keliling vs. Luas</h2>
+            <p>Halo, anak-anak hebat! Saat kita melihat sebuah bangun datar, misalnya lapangan sepak bola, ada dua hal utama yang bisa kita ukur. Kita harus bisa membedakan keduanya dengan jelas.</p>
+            
+            <h3>Konsep Kunci 1: Keliling (Perimeter)</h3>
+            <p><strong>Keliling</strong> adalah total panjang <strong>garis terluar</strong> yang mengelilingi sebuah bangun.  </p>
+            <ul>
+                <li><strong>Analogi:</strong> Keliling adalah seperti panjang pagar yang kita butuhkan untuk mengelilingi seluruh kebun.</li>
+                <li><strong>Cara Hitung:</strong> Menjumlahkan panjang *setiap sisi* luarnya.</li>
+                <li><strong>Satuan:</strong> Satuan panjang (misal: cm, m, km).</li>
+            </ul>
+
+            <h3>Konsep Kunci 2: Luas (Area)</h3>
+            <p><strong>Luas</strong> adalah besarnya <strong>daerah di bagian dalam</strong> sebuah bangun.  </p>
+            <ul>
+                <li><strong>Analogi:</strong> Luas adalah seperti banyaknya rumput yang kita butuhkan untuk menutupi seluruh permukaan kebun.</li>
+                <li><strong>Cara Hitung:</strong> Mengukur berapa banyak "kotak satuan" (1x1) yang bisa muat di dalamnya.</li>
+                <li><strong>Satuan:</strong> Satuan persegi (misal: cm², m², hektar).</li>
+            </ul>
+
+            <div class="bg-blue-50 border border-blue-200 text-blue-800 p-4 rounded-lg mt-4">
+                <strong>Poin Penting:</strong> Jangan tertukar! <strong>Keliling</strong> adalah ukuran "panjang" (satu dimensi, seperti tali), sedangkan <strong>Luas</strong> adalah ukuran "permukaan" (dua dimensi, seperti karpet).
+            </div>
+
+            <h2>B. Mengaplikasikan: Rumus-Rumus Bangun Datar</h2>
+            <p>Untuk menghitung keliling dan luas, kita tidak perlu menghitung kotak satu per satu. Kita bisa menggunakan rumus cepat!</p>
+
+            <h3>1. Persegi (Square)</h3>
+            <p>Sifat: Keempat sisinya (<code>s</code>) sama panjang.</p>
+            <ul>
+                <li><strong>Keliling (K):</strong> <code>K = s + s + s + s</code> atau <code>K = 4 × s</code></li>
+                <li><strong>Luas (L):</strong> <code>L = s × s</code> atau <code>L = s²</code></li>
+            </ul>
+            <p><i>Contoh: Persegi dengan sisi 5 cm.
+            <br>K = 4 × 5 = 20 cm.
+            <br>L = 5 × 5 = 25 cm².</i></p>
+
+            <h3>2. Persegi Panjang (Rectangle)</h3>
+            <p>Sifat: Memiliki sisi panjang (<code>p</code>) dan sisi lebar (<code>l</code>).</p>
+            <ul>
+                <li><strong>Keliling (K):</strong> <code>K = p + l + p + l</code> atau <code>K = 2 × (p + l)</code></li>
+                <li><strong>Luas (L):</strong> <code>L = p × l</code></li>
+            </ul>
+            <p><i>Contoh: Persegi panjang dengan p = 8 m, l = 5 m.
+            <br>K = 2 × (8 + 5) = 2 × 13 = 26 m.
+            <br>L = 8 × 5 = 40 m².</i></p>
+
+            <h3>3. Segitiga (Triangle)</h3>
+            <p>Sifat: Memiliki 3 sisi (misal <code>a</code>, <code>b</code>, <code>c</code>) dan pasangan alas (<code>a</code>) dan tinggi (<code>t</code>).</p>
+            <ul>
+                <li><strong>Keliling (K):</strong> <code>K = a + b + c</code> (Jumlahkan panjang ketiga sisinya).</li>
+                <li><strong>Luas (L):</strong> <code>L = (alas × tinggi) / 2</code> atau <code>L = ½ × a × t</code></li>
+            </ul>
+            <p><strong>Peringatan Penting (Luas Segitiga):</strong> "Tinggi" (<code>t</code>) adalah garis yang <strong>tegak lurus (siku-siku 90°)</strong> dengan "Alas" (<code>a</code>). [Image of triangle height and base] Tingginya *bukan* sisi miring!</p>
+            
+            <h3>4. Lingkaran (Circle)</h3>
+            <p>Sifat: Memiliki jari-jari (<code>r</code>) atau diameter (<code>d</code>). Ingat: <code>d = 2 × r</code>. Kita juga butuh konstanta $\pi$ (Pi), yang nilainya $\frac{22}{7}$ (untuk kelipatan 7) atau $3.14$.</p>
+            <ul>
+                <li><strong>Keliling (K):</strong> <code>K = π × d</code> atau <code>K = 2 × π × r</code></li>
+                <li><strong>Luas (L):</strong> <code>L = π × r × r</code> atau <code>L = π × r²</code></li>
+            </ul>
+            <p><i>Contoh: Lingkaran dengan jari-jari 7 cm.
+            <br>K = 2 × ($\frac{22}{7}$) × 7 = 44 cm.
+            <br>L = ($\frac{22}{7}$) × 7² = ($\frac{22}{7}$) × 49 = 22 × 7 = 154 cm².</i></p>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus HOTS)</h2>
+            <p>Di Kelas VI, kita tidak hanya menghafal rumus, tetapi menggunakannya untuk memecahkan masalah yang lebih rumit.</p>
+
+            <h3>Studi Kasus 1: Penerapan Terbalik (Mencari Sisi dari Luas)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah taman berbentuk persegi memiliki <strong>Luas</strong> 100 m².  Ayah ingin memasang pagar di sekeliling taman itu. Berapa meter panjang pagar yang dibutuhkan Ayah?</p>
+                <p><strong>Penalaran (Langkah 1: Identifikasi):</strong>
+                <br>Yang ditanya adalah panjang pagar, artinya kita mencari <strong>Keliling</strong>.
+                <br>Untuk mencari Keliling (<code>K = 4 × s</code>), kita butuh tahu panjang sisi (<code>s</code>).
+                <br>Yang diketahui adalah <strong>Luas</strong> (<code>L = 100 m²</code>).</p>
+                
+                <p><strong>Penalaran (Langkah 2: Proses Terbalik):</strong>
+                <br>Kita harus mencari <code>s</code> dari <code>L</code>.
+                <br>Rumus: <code>L = s²</code>
+                <br><code>100 = s²</code>
+                <br>Angka berapa yang jika dikali dirinya sendiri hasilnya 100?
+                <br><code>s = $\sqrt{100}$ = 10</code> meter.</p>
+                
+                <p><strong>Penalaran (Langkah 3: Jawab Pertanyaan):</strong>
+                <br>Sekarang kita bisa hitung Keliling.
+                <br><code>K = 4 × s = 4 × 10 = 40</code> meter.</p>
+                <p><strong>Jawaban:</strong> Panjang pagar yang dibutuhkan Ayah adalah 40 meter.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Luas Bangun Gabungan (Composite Shape)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Hitunglah luas total bangun di bawah ini! (Bangun tersebut terdiri dari persegi panjang di bawah dan segitiga di atasnya).</p>
+                <!--  -->
+                <p class="text-gray-600 italic text-center">[Gambar bangun berbentuk rumah. Bagian bawah persegi panjang (alas 10 cm, tinggi 6 cm). Bagian atas segitiga (alasnya 10 cm, tinggi segitiganya 4 cm).]</p>
+                
+                <p><strong>Penalaran (Langkah 1: Memecah Bangun):</strong>
+                <br>Kita tidak punya rumus untuk "bangun rumah". Tapi kita bisa memecahnya menjadi 2 bangun yang kita kenal:</p>
+                <ul>
+                    <li><strong>Bangun I:</strong> Persegi Panjang (bawah)</li>
+                    <li><strong>Bangun II:</strong> Segitiga (atas)</li>
+                </ul>
+
+                <p><strong>Penalaran (Langkah 2: Hitung Satu per Satu):</strong>
+                <br><strong>Luas I (Persegi Panjang):</strong>
+                <br><code>p = 10</code> cm, <code>l = 6</code> cm
+                <br><code>L₁ = p × l = 10 × 6 = 60 cm²</code>.
+                <br><strong>Luas II (Segitiga):</strong>
+                <br><code>alas (a) = 10</code> cm (sama dengan sisi atas persegi panjang)
+                <br><code>tinggi (t) = 4</code> cm
+                <br><code>L₂ = (a × t) / 2 = (10 × 4) / 2 = 40 / 2 = 20 cm²</code>.</p>
+                
+                <p><strong>Penalaran (Langkah 3: Gabungkan Hasil):</strong>
+                <br>Luas Total = Luas I + Luas II
+                <br><code>L_total = 60 cm² + 20 cm² = 80 cm²</code>.</p>
+                <p><strong>Jawaban:</strong> Luas total bangun tersebut adalah 80 cm².</p>
+            </div>
+
+            <h3>Studi Kasus 3: Luas yang Diarsir (Pengurangan)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Pak Eko memiliki halaman persegi panjang (panjang 20 m, lebar 10 m).  Tepat di tengah halaman, ia membuat kolam ikan berbentuk lingkaran dengan jari-jari 3,5 m. Berapa luas halaman yang masih ditanami rumput (daerah di luar kolam)? (Gunakan $\pi = \frac{22}{7}$)</p>
+
+                <p><strong>Penalaran (Langkah 1: Strategi):</strong>
+                <br>Luas rumput adalah sisa dari luas total halaman dikurangi luas kolam.
+                <br>Strategi: <strong>Luas Rumput = Luas Halaman - Luas Kolam</strong>.</p>
+                
+                <p><strong>Penalaran (Langkah 2: Hitung Satu per Satu):</strong>
+                <br><strong>Luas Halaman (Persegi Panjang):</strong>
+                <br><code>p = 20</code> m, <code>l = 10</code> m
+                <br><code>L_halaman = p × l = 20 × 10 = 200 m²</code>.
+                <br><strong>Luas Kolam (Lingkaran):</strong>
+                <br>$r = 3.5$ m (Kita ubah jadi pecahan: $\frac{7}{2}$ m)
+                <br>$L_{kolam} = \pi \times r^2 = (\frac{22}{7}) \times (\frac{7}{2}) \times (\frac{7}{2})$
+                <br>$L_{kolam} = (\frac{22}{1}) \times (\frac{1}{2}) \times (\frac{7}{2}) = 11 \times (\frac{7}{2}) = \frac{77}{2} = 38.5 \text{ m²}$.</p>
+
+                <p><strong>Penalaran (Langkah 3: Kurangkan):</strong>
+                <br><code>Luas Rumput = 200 m² - 38.5 m² = 161.5 m²</code>.</p>
+                <p><strong>Jawaban:</strong> Luas halaman yang masih ditanami rumput adalah 161.5 m².</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

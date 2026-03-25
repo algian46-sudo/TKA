@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Hubungan Objek Geometri dan Pengukuran Sudut</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Hubungan Objek Geometri dan Pengukuran Sudut</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait hubungan objek geometri (titik, garis, bidang) pada bangun datar dan bangun ruang, serta penggunaan alat ukur sudut.</p>
+            </div>
+
+            <h2>A. Memahami: Objek Dasar Geometri</h2>
+            <p>Halo, anak-anak! Hari ini kita akan menjadi arsitek. Sebelum membangun gedung (bangun ruang) atau menggambar denah (bangun datar), seorang arsitek harus paham bahan dasarnya. Dalam geometri, bahan dasar itu ada tiga:</p>
+            
+            <ol class="list-decimal">
+                <li><strong>Titik (Point):</strong> Ini adalah "lokasi" yang tidak punya ukuran. Kita menggambarnya sebagai noktah dan memberinya nama dengan huruf kapital. Contoh: Titik <code>A</code>, Titik <code>B</code>.
+                <br><i>Pada bangun datar/ruang, ini kita sebut <strong>Titik Sudut</strong>.</i></li>
+                
+                <li><strong>Garis (Line):</strong> Ini adalah kumpulan titik-titik yang lurus dan memanjang tak terhingga di kedua arah.
+                <br><i>Pada bangun datar/ruang, kita lebih sering bekerja dengan <strong>Ruas Garis</strong>, yaitu bagian dari garis yang dibatasi oleh dua titik. Ini kita sebut <strong>Sisi</strong> (pada persegi) atau <strong>Rusuk</strong> (pada kubus).</i></li>
+                
+                <li><strong>Bidang (Plane):</strong> Ini adalah permukaan datar yang rata dan meluas tak terhingga ke segala arah (seperti selembar kertas super besar).
+                <br><i>Pada bangun ruang, ini kita sebut <strong>Sisi</strong> atau <strong>Bidang</strong> (seperti dinding, lantai, atau atap kubus).</i></li>
+            </ol>
+            
+            <p> Sebuah kubus adalah contoh sempurna:
+            <br><code>A, B, C, D, E, F, G, H</code> adalah <strong>Titik Sudut</strong>.
+            <br><code>AB, BC, CG, EH</code>, dll. adalah <strong>Rusuk</strong> (Ruas Garis).
+            <br><code>ABCD, EFGH, BCGF</code>, dll. adalah <strong>Sisi</strong> (Bidang).</p>
+
+            <h2>B. Mengaplikasikan: Hubungan Antar Objek & Mengukur Sudut</h2>
+            <p>Sekarang, mari kita lihat bagaimana objek-objek ini berhubungan satu sama lain, terutama di dalam bangun ruang seperti kubus.</p>
+
+            <h3>1. Hubungan Antar Garis (Rusuk)</h3>
+            <p>Dua garis (rusuk) di dalam sebuah bangun ruang bisa memiliki 3 jenis hubungan:</p>
+            <ul>
+                <li><strong>Sejajar (Parallel):</strong> Dua garis yang jika diperpanjang tidak akan pernah berpotongan dan berada di satu bidang.
+                <br><i>Contoh: Rusuk <code>AB</code> <strong>sejajar</strong> dengan <code>DC</code>, <code>EF</code>, dan <code>HG</code>.</i> </li>
+                
+                <li><strong>Berpotongan (Intersecting):</strong> Dua garis yang bertemu di satu titik.
+                <br><i>Contoh: Rusuk <code>AB</code> <strong>berpotongan</strong> dengan <code>BC</code> (di titik B) dan <code>AE</code> (di titik A).</i></li>
+
+                <li><strong>Bersilangan (Skew):</strong> Ini spesial! Dua garis yang <strong>tidak sejajar</strong>, tapi juga <strong>tidak berpotongan</strong> (karena berada di bidang yang berbeda).
+                <br><i>Contoh: Rusuk <code>AB</code> (di lantai) <strong>bersilangan</strong> dengan <code>CG</code> (tiang belakang). Mereka tidak akan pernah bertemu, tetapi juga tidak sejajar.</i> </li>
+            </ul>
+
+            <h3>2. Hubungan Garis dan Bidang</h3>
+            <ul>
+                <li><strong>Terletak pada Bidang:</strong> Garis itu "menempel" di bidang.
+                <br><i>Contoh: Rusuk <code>AB</code> terletak pada bidang <code>ABCD</code> (lantai).</i></li>
+                <li><strong>Sejajar dengan Bidang:</strong> Garis itu sejajar dengan bidang.
+                <br><i>Contoh: Rusuk <code>AB</code> (di lantai) sejajar dengan bidang <code>EFGH</code> (atap).</i></li>
+                <li><strong>Menembus/Memotong Bidang:</strong> Garis itu "menusuk" bidang di satu titik.
+                <br><i>Contoh: Rusuk <code>AE</code> (tiang) menembus bidang <code>ABCD</code> (lantai) di titik A.</i></li>
+            </ul>
+
+            <h3>3. Konsep Kunci Sudut dan Alat Ukurnya</h3>
+            <p>Sudut terbentuk ketika dua garis berpotongan di satu titik. Untuk mengukur "seberapa besar bukaan" sudut itu, kita menggunakan satuan <strong>derajat (°)</strong> dan alat yang disebut <strong>Busur Derajat (Protractor)</strong>.</p>
+            
+            <p><strong>Jenis-Jenis Sudut yang Wajib Diingat:</strong></p>
+            <ul>
+                <li><strong>Sudut Lancip:</strong> Kurang dari 90° (misal 30°, 75°).</li>
+                <li><strong>Sudut Siku-siku:</strong> Tepat 90°.</li>
+                <li><strong>Sudut Tumpul:</strong> Lebih dari 90° tapi kurang dari 180° (misal 110°, 150°).</li>
+                <li><strong>Sudut Lurus:</strong> Tepat 180°.</li>
+                <li><strong>Sudut Refleks:</strong> Lebih dari 180° (misal 210°).</li>
+            </ul>
+
+            <p><strong>Cara Menggunakan Busur Derajat:</strong> </p>
+            <ol class="list-decimal">
+                <li><strong>Langkah 1:</strong> Letakkan <strong>titik pusat busur</strong> (lubang di tengah) tepat di <strong>titik sudut</strong> yang ingin diukur.</li>
+                <li><strong>Langkah 2:</strong> Impitkan <strong>garis dasar busur</strong> (garis yang menunjukkan angka 0°) dengan salah satu kaki sudut.</li>
+                <li><strong>Langkah 3:</strong> Lihat kaki sudut yang lain. Angka yang ditunjuk oleh garis itu adalah besar sudutnya. (Hati-hati! Gunakan skala 0 yang dalam atau yang luar, tergantung kaki sudut awalmu).</li>
+            </ol>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Mari kita gunakan pemahaman kita untuk memecahkan masalah.</p>
+
+            <h3>Studi Kasus 1: Menganalisis Bangun Ruang (HOTS Geometri)</h3>
+            <div class="text-example">
+                <p>Perhatikan kembali gambar kubus <code>ABCD.EFGH</code>.</p>
+                <p><strong>Tantangan 1:</strong> Sebutkan rusuk-rusuk yang <strong>bersilangan</strong> dengan rusuk <code>BF</code> (tiang depan kanan)!</p>
+                <p><strong>Penalaran:</strong>
+                <br>Saya cari rusuk yang tidak sejajar (<code>BF</code> sejajar <code>AE</code>, <code>CG</code>, <code>DH</code>) dan tidak berpotongan (<code>BF</code> berpotongan <code>AB</code>, <code>BC</code>, <code>EF</code>, <code>FG</code>).
+                <br><strong>Jawaban:</strong> Yang bersilangan adalah rusuk-rusuk "belakang" dan "samping kiri" yang tidak menyentuhnya, yaitu <code>AD</code>, <code>DC</code>, <code>EH</code>, dan <code>HG</code>.</p>
+                
+                <p><strong>Tantangan 2:</strong> Apa hubungan antara garis <code>AC</code> (diagonal lantai) dengan bidang <code>EFGH</code> (atap)?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Garis <code>AC</code> ada di lantai. Bidang <code>EFGH</code> adalah atap. Keduanya seperti lantai dan langit-langit, tidak akan pernah bertemu.
+                <br><strong>Jawaban:</strong> Keduanya <strong>sejajar</strong>.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Menghitung Sudut Jarum Jam (HOTS Pengukuran)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Pukul 02.00, berapakah besar sudut terkecil yang dibentuk oleh jarum jam panjang dan jarum jam pendek?</p>
+                
+                <p><strong>Penalaran (Langkah 1: Pahami Konsep):</strong>
+                <br>Satu putaran penuh jam (lingkaran) adalah 360°.
+                <br>Ada 12 angka di jam.
+                <br>Jarak antara setiap angka (misal dari 12 ke 1, atau 1 ke 2) adalah: <code>360° / 12 = 30°</code>.</p>
+                
+                <p><strong>Penalaran (Langkah 2: Analisis Posisi):</strong>
+                <br>Pukul 02.00:
+                <br>- Jarum panjang (menit) menunjuk tepat ke angka 12.
+                <br>- Jarum pendek (jam) menunjuk tepat ke angka 2.</p>
+                
+                <p><strong>Penalaran (Langkah 3: Hitung Jarak):</strong>
+                <br>Jarak dari angka 12 ke angka 2 adalah 2 "lompatan" (12 ke 1, lalu 1 ke 2).
+                <br>Besar sudut = 2 lompatan × 30° per lompatan.</p>
+                
+                <p><strong>Jawaban:</strong> <code>2 × 30° = 60°</code>.
+                <br>(Ini adalah sudut lancip, karena kurang dari 90°).</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

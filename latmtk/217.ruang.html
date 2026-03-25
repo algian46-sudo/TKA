@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Jaring-jaring Bangun Ruang (Matematika Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Menggunakan MathJax untuk render rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Matematika</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Jaring-jaring</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA Matematika. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Jaring-jaring adalah gabungan bangun datar yang menyusun bangun ruang. Bayangkan melipat jaring-jaring tersebut untuk mengetahui apakah bangun ruang tertutup sempurna.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Matematika Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Jaring-jaring Bangun Ruang") ---
+        const questions = [
+            // Soal 1: C3 - Pilihan Ganda (Identifikasi Jaring-jaring)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Sebuah jaring-jaring terdiri dari sebuah persegi dan empat buah segitiga sama kaki yang kongruen. Jika jaring-jaring tersebut dilipat, bangun ruang yang terbentuk adalah...",
+                indicator: "Melakukan identifikasi terhadap bangun ruang (limas segi empat) berdasarkan deskripsi jaring-jaringnya.",
+                options: [
+                    "Prisma segi empat",
+                    "Limas segi empat",
+                    "Limas segitiga",
+                    "Prisma segitiga",
+                    "Kubus"
+                ],
+                answer: 1, // B
+                explanation: "Alas berbentuk persegi dan sisi tegak berbentuk segitiga yang bertemu di satu titik puncak merupakan ciri dari **Limas Segi Empat**."
+            },
+            
+            // Soal 2: C4 - Pilihan Ganda (Aplikasi: Luas Jaring-jaring)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Andi ingin membuat kotak kado berbentuk kubus dari kertas karton. Jika panjang rusuk kubus yang diinginkan adalah 12 cm, berapakah luas minimal kertas karton yang dibutuhkan untuk membuat jaring-jaring kotak tersebut?",
+                indicator: "Memodelkan permasalahan kontekstual (luas bahan) dengan menghitung luas permukaan kubus dari jaring-jaringnya.",
+                options: [
+                    "144 cm²",
+                    "576 cm²",
+                    "720 cm²",
+                    "864 cm²",
+                    "1.728 cm²"
+                ],
+                answer: 3, // D
+                explanation: "Jaring-jaring kubus terdiri dari 6 persegi. <br> Luas 1 persegi = \\(12 \\times 12 = 144\\) cm². <br> Total luas = \\(6 \\times 144 = 864\\) cm²."
+            },
+
+            // Soal 3: C3 - Kategori Benar/Salah (Pengetahuan: Sifat Jaring-jaring)
+            {
+                type: 'category',
+                level: 'C3',
+                question: "Tentukan kebenaran pernyataan berikut mengenai jaring-jaring bangun ruang sisi lengkung:",
+                indicator: "Mengelompokkan sifat-sifat jaring-jaring tabung dan kerucut.",
+                statements: [
+                    { text: "Jaring-jaring tabung terdiri dari dua lingkaran dan satu persegi panjang.", isTrue: true },
+                    { text: "Jaring-jaring kerucut terdiri dari satu lingkaran (alas) dan satu segitiga.", isTrue: false },
+                    { text: "Selimut kerucut pada jaring-jaring berbentuk juring lingkaran.", isTrue: true }
+                ],
+                explanation: "Pernyataan 2 **Salah**. Sisi tegak kerucut (selimut) jika dibuka berbentuk **juring lingkaran**, bukan segitiga."
+            },
+
+            // Soal 4: C4 - Pilihan Ganda Kompleks (Aplikasi: Analisis Jaring-jaring Kubus)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Diberikan jaring-jaring kubus dengan sisi-sisi yang diberi nomor 1 sampai 6. Jika sisi nomor 3 adalah alas kubus, manakah pernyataan yang **benar** mengenai posisi sisi lainnya setelah dilipat? (Pilih jawaban yang benar)",
+                indicator: "Menganalisis hubungan posisi antar sisi (alas-tutup, sisi samping) pada jaring-jaring kubus.",
+                options: [
+                    "Sisi nomor 1 akan menjadi tutup kubus (jika pola 1-4-1 vertikal).",
+                    "Sisi yang berhadapan dengan nomor 3 tidak mungkin bersisisan langsung dengan nomor 3.",
+                    "Sisi nomor 2, 4, 5, dan 6 akan menjadi sisi-sisi tegak.",
+                    "Sisi nomor 6 pasti menjadi tutup kubus.",
+                    "Posisi tutup tergantung pada pola jaring-jaringnya."
+                ],
+                answers: [1, 4], // B, E (Generic logic without specific image)
+                explanation: "Tanpa gambar spesifik, pernyataan pasti adalah: **Sisi berhadapan tidak menempel** (B) dan **Posisi tutup bergantung pola** (E). Opsi lain bergantung gambar."
+            },
+
+            // Soal 5: C5 - Pilihan Ganda (Evaluasi: Validitas Jaring-jaring)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Siswa diminta menggambar jaring-jaring limas segitiga. Budi menggambar sebuah segitiga besar di tengah, dikelilingi oleh tiga segitiga kecil yang menempel pada setiap sisinya. Evaluasilah gambar Budi!",
+                indicator: "Mengevaluasi apakah sebuah pola jaring-jaring dapat membentuk bangun ruang tertentu (limas segitiga) dengan benar.",
+                options: [
+                    "Gambar Budi salah, karena limas segitiga hanya punya 3 sisi.",
+                    "Gambar Budi benar, itu adalah pola jaring-jaring limas segitiga beraturan.",
+                    "Gambar Budi salah, seharusnya segitiga-segitiga itu membentuk persegi panjang.",
+                    "Gambar Budi benar, tetapi hanya jika segitiga tengahnya siku-siku.",
+                    "Gambar Budi salah, itu adalah jaring-jaring prisma."
+                ],
+                answer: 1, // B
+                explanation: "Pola 1 segitiga pusat dikelilingi 3 segitiga di sisi-sisinya adalah bentuk standar jaring-jaring **limas segitiga** (total 4 sisi)."
+            },
+
+            // Soal 6: C6 - Pilihan Ganda (Penalaran: Visualisasi Spasial)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Sebuah kubus memiliki huruf yang berbeda pada setiap sisinya: A, B, C, D, E, F. Pada jaring-jaringnya, sisi A berada di tengah. Sisi B ada di atas A, C di bawah A, D di kiri A, dan E di kanan A. Dimanakah posisi sisi F pada kubus yang sudah jadi?",
+                indicator: "Menarik kesimpulan tentang posisi sisi tertentu (seberang/opposite) berdasarkan susunan jaring-jaring.",
+                options: [
+                    "Berhadapan dengan sisi A",
+                    "Berhadapan dengan sisi B",
+                    "Berhadapan dengan sisi D",
+                    "Bersebelahan dengan sisi A",
+                    "Menjadi tutup jika A adalah alas"
+                ],
+                answer: 0, // A
+                explanation: "Pola tanda tambah (+): A di pusat dikelilingi B, C, D, E. Maka B, C, D, E akan menjadi sisi tegak selimut. Sisi F (yang tersisa/ekor) akan menutup sisi yang terbuka, yaitu **berhadapan dengan A**."
+            },
+
+            // Soal 7: C4 - Pilihan Ganda (Aplikasi: Hubungan Jari-jari dan Sudut Pusat)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Sebuah kerucut memiliki jari-jari alas \\(r = 7\\) cm dan panjang garis pelukis \\(s = 28\\) cm. Jika kerucut tersebut dibuka menjadi jaring-jaring, berapakah besar sudut pusat juring lingkaran yang membentuk selimut kerucut tersebut?",
+                indicator: "Mengaplikasikan rumus hubungan sudut pusat jaring-jaring kerucut dengan jari-jari dan garis pelukis.",
+                options: [
+                    "\\( 45^\\circ \\)",
+                    "\\( 60^\\circ \\)",
+                    "\\( 90^\\circ \\)",
+                    "\\( 120^\\circ \\)",
+                    "\\( 180^\\circ \\)"
+                ],
+                answer: 2, // C
+                explanation: "Rumus sudut pusat: \\( \\alpha = \\frac{r}{s} \\times 360^\\circ \\). <br> \\( \\alpha = \\frac{7}{28} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ \\)."
+            },
+
+            // Soal 8: C5 - Kategori Benar/Salah (Penalaran: Potong Tabung)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Sebuah tabung kertas digunting secara vertikal lurus pada selimutnya, lalu dibuka. Evaluasi pernyataan berikut:",
+                indicator: "Mengevaluasi bentuk bangun datar yang dihasilkan dari pemotongan bangun ruang dengan cara tertentu.",
+                statements: [
+                    { text: "Bentuk selimut yang dihasilkan adalah persegi panjang.", isTrue: true },
+                    { text: "Panjang persegi panjang tersebut sama dengan keliling lingkaran alas tabung.", isTrue: true },
+                    { text: "Jika digunting miring (diagonal), bentuk selimutnya menjadi jajar genjang.", isTrue: true }
+                ],
+                explanation: "Semua pernyataan **Benar**. Guntingan lurus menghasilkan persegi panjang. Guntingan miring menghasilkan jajar genjang pada bidang datar."
+            },
+
+            // Soal 9: C4 - Pilihan Ganda Kompleks (Identifikasi Elemen Prisma)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Perhatikan jaring-jaring prisma segi-6 beraturan. Manakah komponen yang **pasti** ada dalam jaring-jaring tersebut? (Pilih jawaban yang benar)",
+                indicator: "Mengidentifikasi elemen-elemen penyusun (sisi alas, tutup, tegak) pada jaring-jaring prisma segi-n.",
+                options: [
+                    "Dua buah bangun segi enam yang kongruen (alas dan tutup).",
+                    "Enam buah persegi panjang (sisi tegak).",
+                    "Sebuah lingkaran besar.",
+                    "Empat buah segitiga sama sisi.",
+                    "Total terdapat 8 bidang sisi."
+                ],
+                answers: [0, 1, 4], // A, B, E
+                explanation: "Prisma segi-6 punya 2 sisi segi-6 (A Benar) dan 6 sisi tegak persegi panjang (B Benar). Total sisi = 2+6=8 (E Benar)."
+            },
+
+            // Soal 10: C6 - Pilihan Ganda (Penalaran: Efisiensi Bahan)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Seorang pengrajin ingin membuat tabung tanpa tutup dari pelat seng. Ia memiliki pelat berbentuk persegi panjang berukuran \\(100 \\text{ cm} \\times 50 \\text{ cm}\\). Ia ingin membuat tabung dengan jari-jari 14 cm dan tinggi 20 cm. Apakah pelat tersebut cukup untuk membuat bagian selimutnya saja? (Gunakan \\(\\pi = \\frac{22}{7}\\))",
+                indicator: "Menarik kesimpulan valid tentang kecukupan bahan dengan membandingkan luas/dimensi jaring-jaring dengan bahan yang tersedia.",
+                options: [
+                    "Cukup, karena luas selimut lebih kecil dari luas pelat.",
+                    "Tidak cukup, karena panjang selimut melebihi ukuran pelat.",
+                    "Cukup, sisa pelatnya sangat banyak.",
+                    "Tidak cukup, tingginya kurang.",
+                    "Cukup, bisa dibuat dua selimut."
+                ],
+                answer: 0, // A
+                explanation: "Selimut tabung adalah persegi panjang. <br> Panjang = Keliling alas = \\(2 \\pi r = 2 \\times \\frac{22}{7} \\times 14 = 88\\) cm. <br> Lebar/Tinggi = 20 cm. <br> Ukuran selimut: \\(88 \\times 20\\) cm. <br> Pelat tersedia: \\(100 \\times 50\\) cm. <br> Karena \\(88 < 100\\) dan \\(20 < 50\\), maka **Cukup**."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+            
+            // Trigger MathJax typeset after rendering
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+            // Typeset MathJax in feedback explanation
+            if (window.MathJax) {
+                MathJax.typesetPromise([fb]);
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

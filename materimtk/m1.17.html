@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Volume dan Luas Permukaan Bangun Ruang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Volume dan Luas Permukaan Bangun Ruang</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Volume dan luas permukaan bangun ruang.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Kunci Volume dan Luas Permukaan</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan menjelajahi dunia 3D (Tiga Dimensi). Setiap benda di sekitar kita, dari kotak pensil hingga botol minum, memiliki "isi" dan "kulit". Dalam matematika, kita menyebutnya <strong>Volume</strong> dan <strong>Luas Permukaan</strong>.</p>
+
+            <h3>1. Perbedaan Mendasar: Isi vs. Kulit</h3>
+            <ul>
+                <li><strong>Volume (Isi):</strong> Menunjukkan seberapa banyak ruang yang bisa ditempati di dalam bangun tersebut. Pikirkan: "Berapa banyak air yang muat?" atau "Berapa banyak udara di dalamnya?".
+                <br><strong>Satuan:</strong> Kubik (cm³, m³, liter).</li>
+                <li><strong>Luas Permukaan (Kulit):</strong> Adalah jumlah luas dari <em>semua</em> sisi/permukaan yang menyelimuti bangun tersebut. Pikirkan: "Berapa banyak kertas kado yang dibutuhkan?" atau "Berapa luas area yang harus dicat?".
+                <br><strong>Satuan:</strong> Persegi (cm², m²).</li>
+            </ul>
+
+            <h3>2. Konsep Induk (Prisma dan Limas)</h3>
+            <p>Hampir semua bangun ruang bisa dikelompokkan menjadi dua "keluarga" besar, plus satu bangun spesial (Bola).</p>
+            
+            <p><strong>Keluarga PRISMA (Alas dan Atap Sama Persis):</strong></p>
+            <p>Ini termasuk Kubus, Balok, Tabung, dan Prisma (segitiga, segilima, dll). Ciri utamanya: alas dan atapnya identik dan sejajar.</p>
+            <ul>
+                <li><strong>Volume Prisma (Umum):</strong> \(V = \text{Luas Alas} \times \text{Tinggi}\)</li>
+                <li><strong>Luas Permukaan Prisma (Umum):</strong> \(LP = (2 \times \text{Luas Alas}) + (\text{Keliling Alas} \times \text{Tinggi})\)</li>
+            </ul>
+
+            <p><strong>Keluarga LIMAS (Alas dan Puncak):</strong></p>
+            <p>Ini termasuk Limas (alas segitiga, segiempat, dll) dan Kerucut. Ciri utamanya: punya alas dan satu titik puncak.</p>
+            <ul>
+                <li><strong>Volume Limas (Umum):</strong> \(V = \frac{1}{3} \times \text{Luas Alas} \times \text{Tinggi}\)</li>
+                <li><strong>Luas Permukaan Limas (Umum):</strong> \(LP = (\text{Luas Alas}) + (\text{Luas Seluruh Sisi Tegak/Selimut})\)</li>
+            </ul>
+
+            <p><strong>Bangun Spesial: BOLA</strong></p>
+            <ul>
+                <li><strong>Volume Bola:</strong> \(V = \frac{4}{3} \pi r^3\)</li>
+                <li><strong>Luas Permukaan Bola:</strong> \(LP = 4 \pi r^2\)</li>
+            </ul>
+
+            <h2>B. Mengaplikasikan: Rumus pada Bangun Spesifik</h2>
+
+            <h3>Contoh 1: Tabung (Keluarga Prisma)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah kaleng susu berbentuk tabung memiliki jari-jari alas \(r = 7\) cm dan tinggi \(t = 20\) cm. Tentukan volume dan luas permukaannya! (Gunakan \(\pi = \frac{22}{7}\))</p>
+                <p><strong>Aplikasi Rumus:</strong></p>
+                <ol>
+                    <li><strong>Volume (Isi):</strong>
+                    <br>\(V = \text{Luas Alas} \times \text{Tinggi}\)
+                    <br>\(V = (\pi r^2) \times t\)
+                    <br>\(V = (\frac{22}{7} \times 7 \times 7) \times 20 = 154 \times 20 = 3080\) cm³.</li>
+                    <li><strong>Luas Permukaan (Kulit):</strong>
+                    <br>\(LP = (2 \times \text{Luas Alas}) + (\text{Luas Selimut})\)
+                    <br>\(LP = (2 \times \pi r^2) + (2 \pi r t)\)
+                    <br>\(LP = (2 \times 154) + (2 \times \frac{22}{7} \times 7 \times 20)\)
+                    <br>\(LP = 308 + (44 \times 20) = 308 + 880 = 1188\) cm².</li>
+                </ol>
+            </div>
+
+            <h3>Contoh 2: Kerucut (Keluarga Limas)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah topi ulang tahun berbentuk kerucut memiliki jari-jari alas \(r = 6\) cm dan tinggi \(t = 8\) cm. Tentukan volume dan luas permukaannya! (Gunakan \(\pi = 3.14\))</p>
+                <p><strong>Aplikasi Rumus:</strong></p>
+                <ol>
+                    <li><strong>Mencari Garis Pelukis (s):</strong> Kita butuh \(s\) untuk luas selimut. Gunakan Pythagoras:
+                    <br>\(s = \sqrt{r^2 + t^2} = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\) cm.</li>
+                    <li><strong>Volume (Isi):</strong>
+                    <br>\(V = \frac{1}{3} \times \text{Luas Alas} \times \text{Tinggi}\)
+                    <br>\(V = \frac{1}{3} \times (\pi r^2) \times t\)
+                    <br>\(V = \frac{1}{3} \times (3.14 \times 6^2) \times 8 = \frac{1}{3} \times (3.14 \times 36) \times 8\)
+                    <br>\(V = (3.14 \times 12) \times 8 = 37.68 \times 8 = 301.44\) cm³.</li>
+                    <li><strong>Luas Permukaan (Kulit):</strong>
+                    <br>\(LP = (\text{Luas Alas}) + (\text{Luas Selimut})\)
+                    <br>\(LP = (\pi r^2) + (\pi r s)\)
+                    <br>\(LP = (3.14 \times 6^2) + (3.14 \times 6 \times 10)\)
+                    <br>\(LP = (3.14 \times 36) + (3.14 \times 60) = 113.04 + 188.4 = 301.44\) cm².</li>
+                </ol>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah HOTS</h2>
+            <p>Di sinilah letak tantangannya: menggabungkan bangun ruang atau memecahkan masalah dunia nyata.</p>
+
+            <h3>Studi Kasus 1: Bandul (Bangun Gabungan)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Sebuah bandul logam terdiri dari setengah bola dan kerucut yang alasnya berimpit. Diameter bandul 14 cm (\(r=7\) cm) dan tinggi kerucut 24 cm. Tentukan <strong>luas permukaan</strong> bandul tersebut!</p>
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <p>Yang ditanya adalah <strong>luas permukaan</strong>, artinya "kulit luar" bandul. Alas kerucut dan alas setengah bola saling menempel (berimpit), sehingga mereka <strong>TIDAK DIHITUNG</strong> dalam luas permukaan.</p>
+                <p>\[ LP_{\text{total}} = LP_{\text{selimut kerucut}} + LP_{\text{selimut setengah bola}} \]</p>
+                
+                <p><strong>Aplikasi (Perhitungan):</strong></p>
+                <ol>
+                    <li><strong>Cari \(s\) kerucut:</strong> (Tripel Pythagoras 7-24-25)
+                    <br>\(s = \sqrt{r^2 + t^2} = \sqrt{7^2 + 24^2} = \sqrt{49 + 576} = \sqrt{625} = 25\) cm.</li>
+                    <li><strong>Luas Selimut Kerucut:</strong>
+                    <br>\(LP_{\text{selimut}} = \pi r s = (\frac{22}{7} \times 7 \times 25) = 22 \times 25 = 550\) cm².</li>
+                    <li><strong>Luas Selimut Setengah Bola:</strong>
+                    <br>(Luas 1 bola = \(4\pi r^2\), maka setengah bola = \(\frac{1}{2} \times 4\pi r^2 = 2\pi r^2\))
+                    <br>\(LP_{\text{selimut}} = 2 \pi r^2 = 2 \times \frac{22}{7} \times 7 \times 7 = 2 \times 154 = 308\) cm².</li>
+                    <li><strong>Luas Total:</strong>
+                    <br>\(LP_{\text{total}} = 550 + 308 = 858\) cm².</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Luas permukaan bandul tersebut adalah 858 cm².</p>
+            </div>
+
+            <h3>Studi Kasus 2: Tenda (Konteks Tanpa Alas)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Sebuah tenda pramuka berbentuk prisma segitiga. Bagian depan dan belakangnya berbentuk segitiga sama kaki dengan alas 2 m dan tinggi 1.5 m. Panjang tenda adalah 3 m. Jika tenda itu tidak memiliki alas (karena langsung di tanah), berapa meter persegi kain minimum yang dibutuhkan?</p>
+
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <p>Kita mencari Luas Permukaan Prisma <strong>TANPA ALAS</strong>.</p>
+                <p>Kain yang dibutuhkan = (2 \(\times\) Luas Segitiga depan/belakang) + (2 \(\times\) Luas Sisi Miring/selimut).</p>
+
+                <p><strong>Aplikasi (Perhitungan):</strong></p>
+                <ol>
+                    <li><strong>Cari Sisi Miring (\(s_m\)) Segitiga:</strong>
+                    <br>Bagi alas segitiga (2 m) menjadi dua \(\rightarrow\) 1 m.
+                    <br>Gunakan Pythagoras: \(s_m = \sqrt{1^2 + 1.5^2} = \sqrt{1 + 2.25} = \sqrt{3.25} \approx 1.8\) m.</li>
+                    <li><strong>Luas 2 Segitiga (Depan & Belakang):</strong>
+                    <br>\(2 \times (\frac{1}{2} \times \text{alas} \times \text{tinggi}) = 2 \times (\frac{1}{2} \times 2 \times 1.5) = 3\) m².</li>
+                    <li><strong>Luas 2 Sisi Miring (Selimut):</strong>
+                    <br>Bentuknya persegi panjang dengan ukuran \(s_m \times \text{panjang tenda}\).
+                    <br>\(2 \times (s_m \times \text{panjang}) = 2 \times (1.8 \times 3) = 2 \times 5.4 = 10.8\) m².</li>
+                    <li><strong>Total Kain:</strong>
+                    <br>\(LP_{\text{total}} = 3 + 10.8 = 13.8\) m².</li>
+                </ol>
+                
+                <p><strong>Jawaban:</strong> Kain minimum yang dibutuhkan adalah 13.8 m².</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

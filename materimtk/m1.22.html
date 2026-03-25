@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Kaidah Pencacahan (Aturan Perkalian, Permutasi, Kombinasi)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Kaidah Pencacahan (Aturan, Permutasi, Kombinasi)</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika (Lanjut)</p>
+                <p class="mb-1"><strong>Elemen:</strong> Analisis Data dan Peluang</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Aturan pencacahan (aturan penjumlahan, aturan perkalian, permutasi, dan kombinasi).</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Kaidah Pencacahan</h2>
+            <p>Halo! Pernahkah kalian berpikir ada berapa banyak cara menyusun kata sandi? Atau ada berapa banyak kemungkinan susunan tim futsal dari 10 pemain? Mencacah (menghitung) satu per satu akan sangat melelahkan.</p>
+            <p><strong>Kaidah Pencacahan</strong> adalah cabang matematika yang menyediakan "jalan pintas" atau rumus untuk menghitung semua kemungkinan cara yang mungkin terjadi dari suatu peristiwa, tanpa harus mendaftarnya satu per satu.</p>
+            
+            <h3>Konsep Kunci 1: Aturan Penjumlahan (Pilihan "ATAU")</h3>
+            <p>Kita menggunakan aturan penjumlahan ketika kita memiliki beberapa pilihan, tetapi kita <strong>hanya bisa memilih SATU</strong> di antaranya (kejadian saling lepas/eksklusif).</p>
+            <ul>
+                <li><strong>Kata Kunci:</strong> ATAU</li>
+                <li><strong>Contoh:</strong> Di garasi ada 5 motor DAN 3 mobil. Jika kamu ingin pergi ke sekolah, kamu bisa pakai motor ATAU mobil. Kamu tidak bisa memakai keduanya sekaligus.</li>
+                <li><strong>Cara Hitung:</strong> Total cara = 5 + 3 = 8 pilihan kendaraan.</li>
+            </ul>
+
+            <h3>Konsep Kunci 2: Aturan Perkalian (Pilihan "DAN" / Berurutan)</h3>
+            <p>Kita menggunakan aturan perkalian ketika sebuah peristiwa terjadi dalam <strong>beberapa tahapan yang berurutan</strong> (atau harus memenuhi beberapa "slot").</p>
+            <ul>
+                <li><strong>Kata Kunci:</strong> DAN</li>
+                <li><strong>Contoh:</strong> Kamu punya 3 baju DAN 2 celana. Untuk berpakaian, kamu harus memilih 1 baju DAN 1 celana.</li>
+                <li><strong>Cara Hitung (Metode Filling Slots):</strong>
+                <br>Kita siapkan 2 "kotak" (slot): satu untuk baju, satu untuk celana.
+                <br><code>[Slot Baju] × [Slot Celana] = Total Cara</code>
+                <br><code>[ 3 ] × [ 2 ] = 6</code> cara berpakaian.
+                <br><small>(Baju1-Celana1, Baju1-Celana2, Baju2-Celana1, Baju2-Celana2, Baju3-Celana1, Baju3-Celana2)</small>
+                </li>
+            </ul>
+            
+            <h2>B. Mengaplikasikan: Faktorial, Permutasi, dan Kombinasi</h2>
+            <p>Aturan perkalian menjadi dasar untuk dua konsep yang lebih kuat: Permutasi dan Kombinasi. Tapi sebelum itu, kita harus kenal "Faktorial".</p>
+
+            <h3>Prasyarat: Notasi Faktorial (<code>!</code>)</h3>
+            <p>Faktorial adalah "alat" yang sangat penting dalam pencacahan. Ini adalah perkalian mundur dari suatu bilangan asli hingga 1.</p>
+            <p><strong>Definisi:</strong> $n! = n \times (n-1) \times (n-2) \times ... \times 3 \times 2 \times 1$</p>
+            <ul>
+                <li>Contoh: $5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$</li>
+                <li>Contoh: $3! = 3 \times 2 \times 1 = 6$</li>
+                <li><strong>Aturan Khusus:</strong> $1! = 1$ dan $0! = 1$ (Ini adalah kesepakatan matematis).</li>
+            </ul>
+
+            <h3>1. Permutasi (P) - Urutan Itu PENTING</h3>
+            <p><strong>Permutasi</strong> adalah banyaknya cara untuk <strong>menyusun</strong> atau <strong>mengurutkan</strong> <code>k</code> objek dari total <code>n</code> objek yang tersedia, di mana <strong>urutan sangat diperhatikan</strong>.</p>
+            <ul>
+                <li><strong>Kata Kunci:</strong> Menyusun, Mengurutkan, Peringkat, Juara, Jabatan (Ketua, Wakil), Kata Sandi.</li>
+                <li><strong>Analogi:</strong> Dalam permutasi, susunan <code>[A, B]</code> <strong>tidak sama dengan</strong> <code>[B, A]</code>. (Misal: A jadi Ketua & B jadi Wakil, itu beda dengan B jadi Ketua & A jadi Wakil).</li>
+                <li><strong>Rumus:</strong>
+                    $$ P(n, k) = \frac{n!}{(n-k)!} $$
+                </li>
+            </ul>
+            <p><strong>Aplikasi Rumus Permutasi:</strong>
+            <br>Berapa banyak cara memilih <strong>Ketua</strong> dan <strong>Wakil Ketua</strong> dari 5 orang kandidat?
+            <ul>
+                <li>Identifikasi: Kita memilih 2 orang (<code>k=2</code>) dari 5 orang (<code>n=5</code>). Karena jabatannya (Ketua, Wakil) berbeda, maka urutan PENTING. Kita pakai Permutasi.</li>
+                <li>Hitung: $P(5, 2) = \frac{5!}{(5-2)!} = \frac{5!}{3!} = \frac{5 \times 4 \times 3 \times 2 \times 1}{3 \times 2 \times 1}$
+                <br> (Coret $3!$): $= 5 \times 4 = 20$ cara.</li>
+            </ul>
+
+            <h3>2. Kombinasi (C) - Urutan TIDAK Penting</h3>
+            <p><strong>Kombinasi</strong> adalah banyaknya cara untuk <strong>memilih</strong> <code>k</code> objek dari total <code>n</code> objek yang tersedia, di mana <strong>urutan tidak diperhatikan</strong>.</p>
+            <ul>
+                <li><strong>Kata Kunci:</strong> Memilih, Mengambil, Tim, Kelompok, Komite, Jabat Tangan.</li>
+                <li><strong>Analogi:</strong> Dalam kombinasi, memilih <code>[A, B]</code> <strong>sama saja dengan</strong> <code>[B, A]</code>. (Misal: Memilih tim ganda bulu tangkis A dan B, sama saja dengan B dan A).</li>
+                <li><strong>Rumus:</strong>
+                    $$ C(n, k) = \frac{n!}{k! (n-k)!} $$
+                </li>
+            </ul>
+            <p><strong>Aplikasi Rumus Kombinasi:</strong>
+            <br>Berapa banyak cara memilih <strong>tim ganda</strong> (2 orang) dari 5 orang pemain?
+            <ul>
+                <li>Identifikasi: Kita memilih 2 orang (<code>k=2</code>) dari 5 orang (<code>n=5</code>). Karena ini tim (tidak ada jabatan), urutan TIDAK PENTING. Kita pakai Kombinasi.</li>
+                <li>Hitung: $C(5, 2) = \frac{5!}{2! (5-2)!} = \frac{5!}{2! 3!} = \frac{5 \times 4 \times 3!}{ (2 \times 1) \times 3!}$
+                <br> (Coret $3!$): $= \frac{5 \times 4}{2} = \frac{20}{2} = 10$ cara.</li>
+            </ul>
+            
+            <h2>C. Bernalar: Kapan Pakai yang Mana? (Studi Kasus HOTS)</h2>
+            <p>Bagian tersulit dari kaidah pencacahan adalah memutuskan rumus mana yang harus dipakai. Kuncinya adalah bertanya: <strong>"Apakah urutan penting?"</strong></p>
+
+            <h3>Panduan Penalaran:</h3>
+            <ol>
+                <li>Apakah masalah ini tentang "slot" yang diisi (misal plat nomor, password)? $\rightarrow$ Pakai <strong>Aturan Perkalian (Filling Slots)</strong>.</li>
+                <li>Apakah masalah ini tentang memilih sebagian (<code>k</code>) dari total (<code>n</code>)?
+                <ul>
+                    <li>Tanya: Apakah urutan/jabatan/peringkat PENTING?
+                        <ul>
+                            <li><strong>YA:</strong> Pakai <strong>PERMUTASI</strong>.</li>
+                            <li><strong>TIDAK:</strong> Pakai <strong>KOMBINASI</strong>.</li>
+                        </ul>
+                    </li>
+                </ul>
+                </li>
+            </ol>
+            
+            <hr class="my-4">
+
+            <h3>Studi Kasus 1: Menyusun Plat Nomor (Aturan Perkalian)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Disediakan angka {1, 2, 3, 4, 5}. Berapa banyak plat nomor 3 angka yang bisa dibuat jika <strong>angka tidak boleh berulang</strong>?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Ini adalah masalah menyusun 3 angka, jadi kita pakai <strong>Aturan Perkalian (Filling Slots)</strong>. Kita siapkan 3 kotak.</p>
+                <p><code>[Slot Angka 1] × [Slot Angka 2] × [Slot Angka 3]</code></p>
+                <ul>
+                    <li>Slot 1: Bisa diisi 5 angka (1, 2, 3, 4, atau 5). $\rightarrow$ <code>[ 5 ]</code></li>
+                    <li>Slot 2: Karena tidak boleh berulang, 1 angka sudah dipakai di Slot 1. Sisa 4 pilihan angka. $\rightarrow$ <code>[ 4 ]</code></li>
+                    <li>Slot 3: 2 angka sudah dipakai. Sisa 3 pilihan angka. $\rightarrow$ <code>[ 3 ]</code></li>
+                </ul>
+                <p><strong>Jawaban:</strong> Total cara = $5 \times 4 \times 3 = 60$ susunan plat nomor.</p>
+                <p><small>(Catatan: Ini juga bisa diselesaikan dengan $P(5, 3) = 60$)</small></p>
+            </div>
+
+            <h3>Studi Kasus 2: Ranking Lomba (Permutasi)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Ada 8 pelari dalam final lomba lari 100 meter. Berapa banyak susunan peraih medali Emas, Perak, dan Perunggu yang mungkin?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Kita memilih 3 orang (<code>k=3</code>) dari 8 pelari (<code>n=8</code>).
+                <br>Tanya: Apakah urutan penting? <strong>YA</strong>. (Si A dapat Emas, si B Perak $\neq$ Si B dapat Emas, si A Perak).
+                <br>Karena urutan penting, kita pakai <strong>Permutasi</strong>.</p>
+                <p><strong>Jawaban:</strong>
+                <br> $P(8, 3) = \frac{8!}{(8-3)!} = \frac{8!}{5!} = 8 \times 7 \times 6 = 336$ susunan medali.</p>
+            </div>
+            
+            <h3>Studi Kasus 3: Memilih Tim (Kombinasi)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Dalam sebuah rapat OSIS yang dihadiri 10 orang, mereka semua saling berjabat tangan satu kali. Berapa total jabat tangan yang terjadi?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Jabat tangan selalu terjadi antara 2 orang. Jadi, masalah ini adalah "memilih 2 orang" (<code>k=2</code>) dari 10 orang (<code>n=10</code>).
+                <br>Tanya: Apakah urutan penting? <strong>TIDAK</strong>. (Ani jabat tangan Budi sama saja dengan Budi jabat tangan Ani, dihitung 1 kali).
+                <br>Karena urutan tidak penting, kita pakai <strong>Kombinasi</strong>.</p>
+                <p><strong>Jawaban:</strong>
+                <br> $C(10, 2) = \frac{10!}{2! (10-2)!} = \frac{10!}{2! 8!} = \frac{10 \times 9}{2 \times 1} = \frac{90}{2} = 45$ jabat tangan.</p>
+            </div>
+
+        </article>
+    </div>
+</body>
+</html>

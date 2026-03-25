@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Ukuran Pemusatan dan Penyebaran Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Ukuran Pemusatan dan Penyebaran Data</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Analisis Data dan Peluang</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Ukuran pemusatan dan penyebaran data tunggal dan data kelompok.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Statistik Deskriptif</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan menjadi detektif data. Statistika adalah ilmu mengumpulkan, mengolah, menyajikan, dan menganalisis data untuk mengambil kesimpulan.</p>
+            <p>Ada dua "lensa" utama yang kita gunakan untuk "melihat" data:</p>
+            <ul>
+                <li><strong>Ukuran Pemusatan (Central Tendency):</strong> Di mana "pusat" atau "nilai tipikal" dari data? Ini seperti mencari kapten tim. (Mean, Median, Modus).</li>
+                <li><strong>Ukuran Penyebaran (Dispersion):</strong> Seberapa "tersebar" atau "bervariasi" data tersebut? Apakah nilainya mirip semua (konsisten) atau sangat beragam? (Jangkauan, Kuartil, Simpangan Baku).</li>
+            </ul>
+
+            <h3>Data Tunggal vs. Data Kelompok</h3>
+            <p>Kita akan menganalisis dua jenis data:</p>
+            <ul>
+                <li><strong>Data Tunggal:</strong> Data yang disajikan satu per satu.
+                <br><i>Contoh: Nilai ulangan 5 siswa: 70, 80, 60, 80, 90.</i></li>
+                <li><strong>Data Kelompok:</strong> Data dalam jumlah besar yang disajikan dalam interval (kelas) pada tabel frekuensi.
+                <br><i>Contoh: Nilai 50 siswa (misal: 70-79: 15 siswa, 80-89: 25 siswa, dst).</i></li>
+            </ul>
+
+            <h2>B. Mengaplikasikan: Ukuran Pemusatan Data</h2>
+            
+            <h3>1. Mean (Rata-Rata Hitung, \(\bar{x}\))</h3>
+            <p>Adalah "nilai rata-rata" yang didapat dari jumlah semua nilai dibagi banyaknya data. Sangat sensitif terhadap nilai ekstrem (outlier).</p>
+            
+            <p><strong>Data Tunggal:</strong> \(\bar{x} = \frac{\sum x_i}{n} = \frac{x_1 + x_2 + ... + x_n}{n}\)
+            <br><i>Contoh: Data [70, 80, 60, 80, 90] &rarr; \(\bar{x} = \frac{70+80+60+80+90}{5} = \frac{380}{5} = 76\)</i></p>
+
+            <p><strong>Data Kelompok:</strong> Kita gunakan <strong>Nilai Tengah (\(x_i\))</strong> setiap kelas.
+            <br>\[ \bar{x} = \frac{\sum (f_i \cdot x_i)}{\sum f_i} \]
+            (Jumlah dari (frekuensi \(\times\) nilai tengah) dibagi total frekuensi)</p>
+
+            <h3>2. Median (Nilai Tengah, \(Me\))</h3>
+            <p>Adalah "nilai yang tepat di tengah" setelah data <strong>diurutkan</strong>. Tidak sensitif terhadap nilai ekstrem.</p>
+            
+            <p><strong>Data Tunggal:</strong>
+            <br><i>Contoh: Data [60, 70, 80, 80, 90] (sudah urut). \(n=5\) (ganjil).
+            <br>Median adalah data ke-\((\frac{n+1}{2}) = \frac{6}{2} = 3\). Data ke-3 adalah 80.
+            <br>Jika data [60, 70, 80, 90]. \(n=4\) (genap). Median = \(\frac{\text{Data ke-2 + Data ke-3}}{2} = \frac{70+80}{2} = 75\).</i></p>
+
+            <p><strong>Data Kelompok:</strong> (Ini adalah rumus penting)
+            <br>1. Cari <strong>Kelas Median</strong>: Tentukan di mana letak data ke-\((\frac{n}{2})\).
+            <br>2. Gunakan rumus:
+            \[ Me = T_b + \left( \frac{\frac{1}{2}n - F_k}{f_m} \right) p \]
+            Keterangan:
+            <ul>
+                <li>\(T_b\): Tepi Bawah kelas median (Batas bawah - 0.5)</li>
+                <li>\(n\): Total frekuensi</li>
+                <li>\(F_k\): Frekuensi Kumulatif <strong>sebelum</strong> kelas median</li>
+                <li>\(f_m\): Frekuensi kelas median</li>
+                <li>\(p\): Panjang interval kelas</li>
+            </ul>
+            </p>
+
+            <h3>3. Modus (Nilai Paling Sering Muncul, \(Mo\))</h3>
+            <p>Adalah nilai yang frekuensinya paling tinggi.</p>
+
+            <p><strong>Data Tunggal:</strong>
+            <br><i>Contoh: Data [60, 70, 80, 80, 90] &rarr; Modus = 80.</i></p>
+            
+            <p><strong>Data Kelompok:</strong>
+            <br>1. Cari <strong>Kelas Modus</strong>: Kelas dengan frekuensi tertinggi.
+            <br>2. Gunakan rumus:
+            \[ Mo = T_b + \left( \frac{d_1}{d_1 + d_2} \right) p \]
+            Keterangan:
+            <ul>
+                <li>\(T_b\): Tepi Bawah kelas modus</li>
+                <li>\(d_1\): Selisih frekuensi kelas modus dengan kelas <strong>sebelumnya</strong></li>
+                <li>\(d_2\): Selisih frekuensi kelas modus dengan kelas <strong>sesudahnya</strong></li>
+                <li>\(p\): Panjang interval kelas</li>
+            </ul>
+            </p>
+
+            <h2>C. Mengaplikasikan: Ukuran Penyebaran Data</h2>
+            <p>Pemusatan saja tidak cukup. Kita perlu tahu seberapa "menyebar" data tersebut.</p>
+
+            <h3>1. Jangkauan (Range) dan Kuartil</h3>
+            <ul>
+                <li><strong>Jangkauan (Range):</strong> \(J = x_{\text{maks}} - x_{\text{min}}\) (Ukuran paling kasar).</li>
+                <li><strong>Kuartil:</strong> Data yang diurutkan dibagi menjadi 4 bagian sama besar.
+                    <ul>
+                        <li>\(Q_1\) (Kuartil Bawah): Nilai tengah dari separuh data bagian bawah.</li>
+                        <li>\(Q_2\) (Kuartil Tengah): Sama dengan Median.</li>
+                        <li>\(Q_3\) (Kuartil Atas): Nilai tengah dari separuh data bagian atas.</li>
+                    </ul>
+                </li>
+                <li><strong>Jangkauan Interkuartil (IQR):</strong> \(IQR = Q_3 - Q_1\). Ini adalah "range" dari 50% data di tengah, lebih tahan terhadap outlier.</li>
+            </ul>
+
+            <div class="text-example">
+                <p><strong>Contoh Data Tunggal (Kuartil):</strong> Data [2, 4, 5, 5, 6, 7, 8, 9, 10]</p>
+                <ol>
+                    <li>\(Q_2\) (Median): Data ke-5 = 6.</li>
+                    <li>\(Q_1\) (Tengah dari [2, 4, 5, 5]): \(\frac{4+5}{2} = 4.5\).</li>
+                    <li>\(Q_3\) (Tengah dari [7, 8, 9, 10]): \(\frac{8+9}{2} = 8.5\).</li>
+                    <li>IQR = \(8.5 - 4.5 = 4\).</li>
+                </ol>
+                <p><strong>Data Kelompok:</strong> Rumus Kuartil (\(Q_i\)) sangat mirip dengan Median:
+                \[ Q_i = T_b + \left( \frac{\frac{i}{4}n - F_k}{f_{Q_i}} \right) p \quad \text{(untuk i=1, 2, atau 3)} \]</p>
+            </div>
+
+            <h3>2. Simpangan Baku (Standard Deviation, \(S\))</h3>
+            <p>Ini adalah ukuran penyebaran yang paling umum dan paling kuat. Ini mengukur "rata-rata jarak setiap data dari Mean (\(\bar{x}\))".</p>
+            <ul>
+                <li><strong>Simpangan Baku \((S)\) kecil:</strong> Data cenderung berkumpul dekat rata-rata (konsisten).</li>
+                <li><strong>Simpangan Baku \((S)\) besar:</strong> Data cenderung menyebar jauh dari rata-rata (tidak konsisten).</li>
+            </ul>
+            <p><strong>Data Tunggal:</strong> \(S = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n}}\)</p>
+            <p><strong>Data Kelompok:</strong> \(S = \sqrt{\frac{\sum f_i (x_i - \bar{x})^2}{\sum f_i}}\)</p>
+            <p><em>(Catatan: <strong>Ragam (Variance)</strong> adalah \(S^2\), yaitu nilai sebelum diakar).</em></p>
+
+
+            <h2>D. Bernalar: Menyelesaikan Masalah (HOTS)</h2>
+
+            <h3>Studi Kasus 1: Konsistensi Pemain (Simpangan Baku)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Manajer tim basket harus memilih 1 dari 2 pemain (A atau B) untuk dimasukkan ke tim. Rata-rata (Mean) skor mereka dalam 5 pertandingan terakhir sama, yaitu 20 poin.
+                <br>Skor Pemain A: [18, 20, 20, 21, 21]
+                <br>Skor Pemain B: [5, 10, 20, 30, 35]
+                <br>Siapa yang harus dipilih jika manajer mencari pemain yang <strong>konsisten</strong>?</p>
+                
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <p>"Konsisten" berarti penyebarannya rendah. Kita harus membandingkan Simpangan Baku (S).</p>
+                <ul>
+                    <li><strong>Pemain A:</strong> \(\bar{x} = 20\). Datanya sangat dekat dengan 20. Simpangan Bakunya akan sangat kecil.
+                    <br>\( (18-20)^2 = 4, (20-20)^2 = 0, (20-20)^2 = 0, (21-20)^2 = 1, (21-20)^2 = 1 \).
+                    <br>\(S_A = \sqrt{\frac{4+0+0+1+1}{5}} = \sqrt{\frac{6}{5}} \approx 1.1\)</li>
+                    <li><strong>Pemain B:</strong> \(\bar{x} = 20\). Datanya sangat jauh dari 20. Simpangan Bakunya akan besar.
+                    <br>\( (5-20)^2 = 225, (10-20)^2 = 100, (20-20)^2 = 0, (30-20)^2 = 100, (35-20)^2 = 225 \).
+                    <br>\(S_B = \sqrt{\frac{225+100+0+100+225}{5}} = \sqrt{\frac{650}{5}} = \sqrt{130} \approx 11.4\)</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Manajer harus memilih <strong>Pemain A</strong>, karena simpangan bakunya jauh lebih kecil, yang membuktikan ia bermain jauh lebih konsisten.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Menganalisis Distribusi Pendapatan (Histogram)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong>  Diberikan histogram pendapatan penduduk di Desa Sukamakmur. Terlihat bahwa sebagian besar penduduk (frekuensi tinggi) ada di interval kiri (pendapatan rendah), dan ada beberapa orang (frekuensi rendah) di interval kanan (pendapatan sangat tinggi).</p>
+                <p><strong>Pertanyaan Penalaran:</strong> Ukuran pemusatan manakah (Mean atau Median) yang lebih baik untuk menggambarkan "pendapatan khas" penduduk desa?</p>
+                
+                <p><strong>Penalaran (Bentuk Distribusi):</strong></p>
+                <p>Distribusi data ini disebut <strong>"Miring ke Kanan" (Right-Skewed)</strong>.</p>
+                <ol>
+                    <li><strong>Mean (\(\bar{x}\)):</strong> Sangat sensitif terhadap outlier. Pendapatan beberapa "sultan" yang sangat tinggi akan menarik nilai Mean ke kanan (membuatnya lebih tinggi).</li>
+                    <li><strong>Median (\(Me\)):</strong> Hanya peduli pada nilai tengah. Median tidak peduli seberapa kaya 10 orang terkaya, ia hanya peduli di mana letak orang ke-50%.</li>
+                </ol>
+                <p><strong>Jawaban:</strong> <strong>Median</strong> adalah ukuran yang lebih baik. Jika kita menggunakan Mean, kita akan mendapatkan gambaran yang "terlalu optimis" tentang pendapatan penduduk, karena nilainya "terseret" oleh pendapatan ekstrem yang sangat tinggi, padahal kebanyakan penduduk berpenghasilan rendah. Median akan menunjukkan pendapatan penduduk yang "sesungguhnya" di tengah-tengah.</p>
+            </div>
+
+        </article>
+    </div>
+
+
+</body>
+</html>

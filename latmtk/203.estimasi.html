@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Estimasi Bilangan (Matematika Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Menggunakan MathJax untuk render rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Matematika</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Estimasi Hasil</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA Matematika. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Lakukan pembulatan ke angka terdekat yang mudah dihitung (misal: 19,8 menjadi 20) untuk mendapatkan estimasi cepat.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Matematika Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Estimasi/Perkiraan - Bilangan Real") ---
+        const questions = [
+            // Soal 1: C3 - Pilihan Ganda (Pengetahuan: Estimasi Desimal)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Untuk keperluan pesta, Ibu membeli 19,8 kg beras dan 4,1 kg daging sapi. Jika harga beras Rp12.000/kg dan harga daging Rp120.000/kg, estimasi terdekat total belanjaan Ibu adalah...",
+                indicator: "Melakukan perhitungan estimasi operasi aritmatika (perkalian dan penjumlahan) dengan pembulatan bilangan desimal.",
+                options: [
+                    "Rp500.000",
+                    "Rp600.000",
+                    "Rp720.000",
+                    "Rp800.000",
+                    "Rp480.000"
+                ],
+                answer: 2, // C
+                explanation: "Estimasi: Beras \\(\\approx 20 \\text{ kg} \\), Daging \\(\\approx 4 \\text{ kg} \\). <br> Biaya Beras \\(\\approx 20 \\times 12.000 = 240.000 \\). <br> Biaya Daging \\(\\approx 4 \\times 120.000 = 480.000 \\). <br> Total \\(\\approx 240.000 + 480.000 = 720.000 \\)."
+            },
+            
+            // Soal 2: C4 - Pilihan Ganda Kompleks (Aplikasi: Estimasi Akar)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Pak Budi memiliki kebun berbentuk persegi dengan luas \\(85 \\text{ m}^2\\). Ia ingin memagari sekeliling kebunnya. Manakah pernyataan estimasi yang **tepat** mengenai panjang sisi dan keliling pagar kebun tersebut? (Pilih jawaban yang benar)",
+                indicator: "Memodelkan permasalahan kontekstual (keliling persegi) dengan menggunakan estimasi akar kuadrat bilangan irasional.",
+                options: [
+                    "Panjang sisi kebun sedikit lebih dari 9 meter.",
+                    "Panjang sisi kebun sekitar 8,5 meter.",
+                    "Keliling pagar yang dibutuhkan sekitar 36 - 37 meter.",
+                    "Keliling pagar yang dibutuhkan pasti kurang dari 32 meter.",
+                    "Panjang sisi kebun berada di antara \\(\\sqrt{81}\\) dan \\(\\sqrt{100}\\)."
+                ],
+                answers: [0, 2, 4], // A, C, E
+                explanation: "Luas 85. Sisi = \\(\\sqrt{85}\\). Karena \\(\\sqrt{81}=9\\), maka sisi sedikit lebih dari 9 (A benar, E benar). Keliling \\(\\approx 4 \\times 9,2 = 36,8\\) m (C benar)."
+            },
+
+            // Soal 3: C3 - Kategori Benar/Salah (Pengetahuan: Aturan Pembulatan)
+            {
+                type: 'category',
+                level: 'C3',
+                question: "Tentukan kebenaran pernyataan mengenai pembulatan dan estimasi berikut:",
+                indicator: "Mengidentifikasi prinsip pembulatan bilangan desimal dan estimasi hasil operasi hitung.",
+                statements: [
+                    { text: "Bilangan 3,456 jika dibulatkan sampai dua tempat desimal menjadi 3,46.", isTrue: true },
+                    { text: "Hasil taksiran dari \\(203 \\times 4,9\\) kira-kira adalah 10.000.", isTrue: false },
+                    { text: "Nilai \\(\\pi\\) sering diestimasi sebagai 3,14 atau 22/7 untuk mempermudah perhitungan.", isTrue: true }
+                ],
+                explanation: "Pernyataan 2 **Salah** karena \\(200 \\times 5 = 1.000\\), bukan 10.000. Pernyataan 1 dan 3 **Benar**."
+            },
+
+            // Soal 4: C5 - Pilihan Ganda (Evaluasi: Strategi Estimasi)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Andi memperkirakan hasil dari \\( 48 \\% \\text{ dari } 250 \\) dengan cara menghitung \\( 50 \\% \\text{ dari } 250 \\) kemudian dikurangi sedikit. Evaluasi strategi estimasi Andi!",
+                indicator: "Mengevaluasi alternatif strategi (benchmark percentage) dalam pemecahan masalah estimasi persen.",
+                options: [
+                    "Strategi Andi salah total karena mengubah angka soal.",
+                    "Strategi Andi efektif dan masuk akal untuk mendapatkan nilai pendekatan yang cepat.",
+                    "Seharusnya Andi membulatkan 250 menjadi 300.",
+                    "Hasil estimasi Andi akan jauh lebih kecil dari nilai sebenarnya.",
+                    "Strategi ini hanya berlaku untuk bilangan genap."
+                ],
+                answer: 1, // B
+                explanation: "Membulatkan 48% ke 50% (setengah) adalah strategi estimasi yang sangat umum dan efektif untuk perhitungan cepat (mental math)."
+            },
+
+            // Soal 5: C4 - Pilihan Ganda (Aplikasi: Notasi Ilmiah Besar)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Jarak rata-rata bumi ke matahari adalah sekitar \\( 149.600.000 \\text{ km} \\). Jika dituliskan dalam notasi ilmiah dengan pembulatan satu tempat desimal, estimasi jarak tersebut adalah...",
+                indicator: "Menjelaskan representasi bilangan besar dalam notasi ilmiah dengan pembulatan yang sesuai.",
+                options: [
+                    "\\( 1,4 \\times 10^8 \\text{ km} \\)",
+                    "\\( 1,5 \\times 10^7 \\text{ km} \\)",
+                    "\\( 1,5 \\times 10^8 \\text{ km} \\)",
+                    "\\( 15,0 \\times 10^7 \\text{ km} \\)",
+                    "\\( 1,49 \\times 10^8 \\text{ km} \\)"
+                ],
+                answer: 2, // C
+                explanation: "149.600.000 km. Geser koma 8 kali ke kiri: 1,496. Bulatkan 1 desimal: 1,5. Jadi \\( 1,5 \\times 10^8 \\)."
+            },
+
+            // Soal 6: C6 - Pilihan Ganda (Penalaran: Pengambilan Keputusan)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Santi ingin membeli 3 buku tulis (harga Rp9.800/buah), 2 pena (Rp4.900/buah), dan 1 penggaris (Rp2.900/buah). Ia hanya membawa uang Rp50.000. Dengan melakukan estimasi pembulatan ke atas (overestimation) untuk memastikan uang cukup, berapakah perkiraan total belanja Santi?",
+                indicator: "Menarik kesimpulan valid (cukup/tidak uang) menggunakan prosedur estimasi pembulatan ke atas pada masalah keuangan.",
+                options: [
+                    "Rp35.000",
+                    "Rp40.000",
+                    "Rp43.000",
+                    "Rp55.000",
+                    "Rp30.000"
+                ],
+                answer: 2, // C
+                explanation: "Estimasi ke atas: Buku \\(3 \\times 10.000 = 30.000\\). Pena \\(2 \\times 5.000 = 10.000\\). Penggaris \\(1 \\times 3.000 = 3.000\\). Total estimasi aman: \\(30+10+3 = 43.000\\)."
+            },
+
+            // Soal 7: C3 - Pilihan Ganda (Pengetahuan: Estimasi Pangkat)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Perkiraan nilai dari \\( 2^{10} \\) adalah...",
+                indicator: "Melakukan identifikasi terhadap nilai bilangan berpangkat melalui estimasi atau pendekatan ke bilangan bulat terdekat.",
+                options: [
+                    "Sekitar 500",
+                    "Tepat 1000",
+                    "Sedikit lebih dari 1000",
+                    "Sekitar 2000",
+                    "Kurang dari 800"
+                ],
+                answer: 2, // C
+                explanation: "Nilai eksak \\(2^{10} = 1024\\). Dalam dunia komputer (kilo), ini sering diestimasi sebagai 1000, namun secara matematis nilainya **sedikit lebih dari 1000**."
+            },
+
+            // Soal 8: C5 - Kategori Benar/Salah (Penalaran: Perbandingan Eksak vs Estimasi)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Diketahui pecahan \\( \\frac{22}{7} \\) sering digunakan sebagai estimasi \\( \\pi \\). Bandingkan kedua nilai tersebut:",
+                indicator: "Mengaitkan fakta matematika tentang bilangan irasional dengan nilai pendekatan rasionalnya.",
+                statements: [
+                    { text: "Nilai \\( \\frac{22}{7} \\) sama persis dengan nilai \\( \\pi \\).", isTrue: false },
+                    { text: "Nilai \\( \\frac{22}{7} \\) (3,1428...) sedikit lebih besar daripada \\( \\pi \\) (3,1415...).", isTrue: true },
+                    { text: "Untuk perhitungan kasar lingkaran, penggunaan 22/7 atau 3,14 memberikan hasil yang dapat diterima.", isTrue: true }
+                ],
+                explanation: "Pernyataan 1 **Salah**, \\(\\pi\\) adalah irasional, 22/7 adalah rasional. 22/7 adalah pendekatan atas (overestimate)."
+            },
+
+            // Soal 9: C4 - Pilihan Ganda Kompleks (Aplikasi: Estimasi Volume)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Sebuah wadah berbentuk kubus memiliki volume \\( 30.000 \\text{ cm}^3 \\). Tanpa kalkulator, manakah perkiraan panjang rusuk kubus yang paling masuk akal? (Pilih jawaban yang benar)",
+                indicator: "Menjelaskan makna dari estimasi akar pangkat tiga dalam konteks volume bangun ruang.",
+                options: [
+                    "Pasti lebih dari 30 cm.",
+                    "Berada di antara 30 cm dan 40 cm.",
+                    "Sama dengan 100 cm.",
+                    "Sekitar 31 cm.",
+                    "Kurang dari 25 cm."
+                ],
+                answers: [0, 1, 3], // A, B, D
+                explanation: "\\(30^3 = 27.000\\). \\(40^3 = 64.000\\). Karena 30.000 ada di antara 27.000 dan 64.000 (lebih dekat ke 27.000), maka rusuknya **30-an cm** (sekitar 31)."
+            },
+
+            // Soal 10: C6 - Pilihan Ganda (Penalaran: Sintesis Masalah Perjalanan)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Ayah akan menempuh perjalanan sejauh 348 km. Mobil Ayah memiliki kecepatan rata-rata 52 km/jam di jalan tol. Ayah berangkat pukul 07.15 WIB dan harus tiba sebelum pukul 14.00 WIB untuk rapat. Dengan menggunakan estimasi, apakah Ayah akan terlambat?",
+                indicator: "Menarik kesimpulan valid dari estimasi waktu tempuh (jarak dibagi kecepatan) dalam situasi perjalanan yang tidak rutin.",
+                options: [
+                    "Tidak, Ayah akan tiba tepat waktu dengan sisa waktu banyak.",
+                    "Ya, Ayah kemungkinan besar akan terlambat.",
+                    "Tidak, karena 300 bagi 50 hanya 6 jam.",
+                    "Tidak bisa ditentukan tanpa kalkulator.",
+                    "Ya, karena Ayah butuh waktu 10 jam."
+                ],
+                answer: 1, // B
+                explanation: "Estimasi Jarak \\(\\approx 350\\) km. Kecepatan \\(\\approx 50\\) km/jam. Waktu tempuh \\(\\approx 350/50 = 7\\) jam. <br> Berangkat 07.15 + 7 jam = 14.15. <br> Kesimpulan: Ayah kemungkinan besar **terlambat** (lewat pukul 14.00)."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+            
+            // Trigger MathJax typeset after rendering
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+            // Typeset MathJax in feedback explanation
+            if (window.MathJax) {
+                MathJax.typesetPromise([fb]);
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

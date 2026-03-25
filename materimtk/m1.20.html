@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Penyajian Data Statistik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Penyajian Data Statistik</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Fase / Kelas:</strong> D / IX (Sembilan)</p>
+                <p class="mb-1"><strong>Elemen:</strong> Analisis Data dan Peluang</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Penyajian data dalam bentuk diagram batang, diagram garis, diagram lingkaran, grafik, tabel, dan bentuk visual.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Penyajian Data</h2>
+            <p>Halo, anak-anak! Dalam kehidupan sehari-hari, kita dikelilingi oleh <strong>data</strong>. Data adalah kumpulan informasi atau fakta mentah. Misalnya: daftar nilai ulangan teman-temanmu, data tinggi badan, atau hasil survei hobi di kelas.</p>
+            <p>Data mentah itu seperti kamar yang berantakan, sulit untuk dipahami.  <strong>Penyajian Data</strong> adalah cara kita "merapikan" data tersebut ke dalam rak-rak yang teratur (tabel atau diagram) agar mudah dibaca, dipahami, dibandingkan, dan diambil kesimpulannya.</p>
+
+            <h3>Konsep Kunci: Kapan Menggunakan Diagram Apa?</h3>
+            <p>Kita tidak bisa asal pilih. Setiap bentuk visual memiliki kegunaan terbaiknya masing-masing:</p>
+            <ol class="list-decimal">
+                <li><strong>Tabel Frekuensi:</strong> "Ibu" dari semua diagram. Ini adalah langkah awal untuk mengelompokkan data dan menghitung jumlahnya (frekuensi).</li>
+                <li><strong>Diagram Batang (Bar Chart):</strong> Paling baik untuk <strong>membandingkan jumlah</strong> antar kategori yang berbeda.
+                <br><i>Contoh: Membandingkan jumlah panen desa A, desa B, dan desa C.</i></li>
+                <li><strong>Diagram Garis (Line Chart):</strong> Paling baik untuk menunjukkan <strong>perkembangan atau tren</strong> data dari waktu ke waktu.
+                <br><i>Contoh: Melihat naik-turunnya suhu badan pasien setiap jam.</i></li>
+                <li><strong>Diagram Lingkaran (Pie Chart):</strong> Paling baik untuk menunjukkan <strong>proporsi</strong> atau bagian dari keseluruhan (dalam bentuk persen atau derajat).
+                <br><i>Contoh: Menunjukkan persentase hobi yang disukai siswa dalam satu kelas.</i></li>
+            </ol>
+
+            <h2>B. Mengaplikasikan: Cara Membuat dan Membaca Diagram</h2>
+            <p>Mari kita ambil satu set data mentah. Misalkan kita melakukan survei hobi terhadap <strong>40 siswa</strong> Kelas IX A.</p>
+            <p><strong>Data Mentah:</strong> Futsal, Basket, Renang, Futsal, Futsal, Catur, Basket, Renang, Futsal, Basket, (dan seterusnya...)</p>
+
+            <h3>1. Langkah 1: Tabel Frekuensi</h3>
+            <p>Kita hitung (menggunakan <i>tally</i> atau turus) dan masukkan ke tabel.</p>
+            <table class="w-full text-left border-collapse border border-gray-400 my-4">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border border-gray-300 p-2">Hobi</th>
+                        <th class="border border-gray-300 p-2">Frekuensi (Jumlah Siswa)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border border-gray-300 p-2">Futsal</td>
+                        <td class="border border-gray-300 p-2">16</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2">Basket</td>
+                        <td class="border border-gray-300 p-2">10</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2">Renang</td>
+                        <td class="border border-gray-300 p-2">8</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2">Catur</td>
+                        <td class="border border-gray-300 p-2">6</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-gray-300 p-2"><strong>Total</strong></td>
+                        <td class="border border-gray-300 p-2"><strong>40</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>2. Aplikasi: Diagram Batang</h3>
+            <p>Dari tabel di atas, kita buat diagram batang.</p>
+            <ul>
+                <li><strong>Sumbu X (Horizontal):</strong> Kategori (Hobi: Futsal, Basket, Renang, Catur).</li>
+                <li><strong>Sumbu Y (Vertikal):</strong> Frekuensi (Jumlah Siswa).</li>
+                <li>Tinggi setiap batang harus sesuai dengan frekuensinya.</li>
+            </ul>
+            <p class="text-gray-600 italic text-center"></p>
+            <p><strong>Cara Membaca:</strong> Kita bisa langsung melihat bahwa batang "Futsal" adalah yang tertinggi, artinya Futsal adalah hobi paling populer (modus).</p>
+
+            <h3>3. Aplikasi: Diagram Garis</h3>
+            <p><strong>Penting:</strong> Data hobi di atas <strong>TIDAK COCOK</strong> dibuat diagram garis, karena "Futsal ke Basket" tidak memiliki urutan waktu atau kesinambungan.</p>
+            <p>Diagram garis cocok untuk data seperti ini: "Data Jumlah Pengunjung Perpustakaan"</p>
+            <p><code>Senin: 30, Selasa: 45, Rabu: 40, Kamis: 55, Jumat: 50</code></p>
+            <p class="text-gray-600 italic text-center"></p>
+            <p><strong>Cara Membaca:</strong> Kita bisa melihat tren bahwa jumlah pengunjung cenderung naik dari Senin ke Kamis.</p>
+
+            <h3>4. Aplikasi: Diagram Lingkaran</h3>
+            <p>Ini yang paling butuh perhitungan! Kita kembali ke data Tabel Hobi (Total 40 siswa).</p>
+            <p><strong>Konsep Kunci:</strong> Satu lingkaran penuh adalah <strong>$360^\circ$</strong> atau <strong>$100\%$</strong>.</p>
+            <p>Kita harus mengubah frekuensi menjadi derajat (untuk menggambar) atau persen (untuk label).</p>
+            
+            <p><strong>Rumus Derajat:</strong> $\text{Derajat} = \frac{\text{Frekuensi Hobi}}{\text{Total Frekuensi}} \times 360^\circ$</p>
+            <ul>
+                <li>Futsal: $\frac{16}{40} \times 360^\circ = 0.4 \times 360^\circ = 144^\circ$</li>
+                <li>Basket: $\frac{10}{40} \times 360^\circ = 0.25 \times 360^\circ = 90^\circ$</li>
+                <li>Renang: $\frac{8}{40} \times 360^\circ = 0.2 \times 360^\circ = 72^\circ$</li>
+                <li>Catur: $\frac{6}{40} \times 360^\circ = 0.15 \times 360^\circ = 54^\circ$</li>
+                <li>(Cek Total: $144+90+72+54 = 360^\circ$. Benar!)</li>
+            </ul>
+            
+            <p><strong>Rumus Persen:</strong> $\text{Persen} = \frac{\text{Frekuensi Hobi}}{\text{Total Frekuensi}} \times 100\%$</p>
+            <ul>
+                <li>Futsal: $\frac{16}{40} \times 100\% = 40\%$</li>
+                <li>Basket: $\frac{10}{40} \times 100\% = 25\%$</li>
+                <li>Renang: $\frac{8}{40} \times 100\% = 20\%$</li>
+                <li>Catur: $\frac{6}{40} \times 100\% = 15\%$</li>
+                <li>(Cek Total: $40+25+20+15 = 100\%$. Benar!)</li>
+            </ul>
+            <p>Setelah itu, kita gambar lingkaran dan bagi juringnya menggunakan busur derajat sesuai besar sudutnya.</p>
+            <p class="text-gray-600 italic text-center"></p>
+
+            <h2>C. Bernalar: Menafsirkan Data (Studi Kasus HOTS)</h2>
+            <p>Membuat diagram itu mudah, tetapi "membaca" dan "menalarkan" maknanya adalah inti dari statistik.</p>
+
+            <h3>Studi Kasus 1: Menafsirkan Diagram Lingkaran</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Perhatikan diagram lingkaran (dari data di atas). Jika jumlah seluruh siswa adalah 40 orang, berapa selisih jumlah siswa yang hobi Futsal dan Renang?</p>
+                <p><strong>Penalaran (Cara 1: Menggunakan Persen):</strong></p>
+                <ul>
+                    <li>Futsal = 40%, Renang = 20%</li>
+                    <li>Selisih Persen = 40% - 20% = 20%</li>
+                    <li>Selisih Siswa = $20\% \times 40 \text{ siswa} = \frac{20}{100} \times 40 = 8 \text{ siswa}$.</li>
+                </ul>
+                <p><strong>Penalaran (Cara 2: Menggunakan Frekuensi di Tabel):</strong></p>
+                <ul>
+                    <li>Futsal = 16 siswa. Renang = 8 siswa.</li>
+                    <li>Selisih = $16 - 8 = 8 \text{ siswa}$.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Selisihnya adalah 8 siswa.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Memilih Diagram yang Tepat (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Pak Budi ingin menunjukkan data kepada kepala sekolah. Tentukan diagram terbaik untuk setiap data berikut:</p>
+                <ol>
+                    <li>Data A: Perbandingan jumlah siswa laki-laki dan perempuan di kelas 7, 8, dan 9.</li>
+                    <li>Data B: Perkembangan nilai tukar Rupiah terhadap Dolar dari hari Senin sampai Jumat.</li>
+                    <li>Data C: Komposisi agama siswa di sekolah (Islam, Kristen, Katolik, Hindu, Buddha) dalam bentuk persen.</li>
+                </ol>
+                <p><strong>Penalaran dan Jawaban:</strong></p>
+                <ol>
+                    <li><strong>Data A: Diagram Batang.</strong> Tujuannya jelas <strong>membandingkan</strong> jumlah antar kategori (kelas 7, 8, 9).</li>
+                    <li><strong>Data B: Diagram Garis.</strong> Tujuannya melihat <strong>perkembangan/tren</strong> dari <strong>waktu ke waktu</strong> (Senin-Jumat).</li>
+                    <li><strong>Data C: Diagram Lingkaran.</strong> Tujuannya menunjukkan <strong>proporsi/persentase</strong> dari total keseluruhan siswa.</li>
+                </ol>
+            </div>
+            
+            <h3>Studi Kasus 3: Waspada Diagram Menyesatkan (Penalaran Kritis)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Perhatikan dua diagram batang yang membandingkan penjualan Toko A (85 unit) dan Toko B (90 unit).</p>
+                <p class="text-gray-600 italic text-center"></p>
+                <p><strong>Penalaran:</strong></p>
+                <p>Meskipun datanya sama (85 dan 90), Diagram 2 terlihat sangat menyesatkan. Batang Toko B terlihat 5 kali lebih tinggi dari batang Toko A, padahal selisihnya hanya 5 unit.</p>
+                <p><strong>Kesimpulan Penalaran:</strong> Sebagai pembaca data yang kritis, kita harus selalu <strong>memeriksa Sumbu Y (Vertikal)</strong>. Diagram yang baik selalu memulai sumbu Y dari 0 agar perbandingan terlihat adil (proporsional).</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

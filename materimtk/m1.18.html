@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Jarak dalam Ruang (Geometri)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Jarak dalam Ruang (Geometri Ruang)</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Jarak dua objek geometri (titik ke titik, titik ke garis, titik ke bidang) menggunakan model bangun ruang.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Kunci Jarak Geometri</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan masuk ke salah satu topik paling menantang sekaligus memuaskan dalam geometri: Jarak dalam Ruang 3D. Kita akan menggunakan <strong>Model Bangun Ruang</strong> (terutama Kubus dan Limas) sebagai "laboratorium" kita.</p>
+            
+            <h3>1. Apa itu "Jarak" dalam Geometri?</h3>
+            <p>Jarak antara dua objek (titik, garis, atau bidang) adalah <strong>panjang ruas garis terpendek</strong> yang menghubungkan kedua objek tersebut. Kunci terpenting: ruas garis terpendek ini <strong>selalu tegak lurus (proyeksi)</strong> terhadap objek yang dituju (jika objeknya garis atau bidang).</p>
+
+            <h3>2. Model Bangun Ruang Kita: Kubus</h3>
+            <p>Kita akan sering menggunakan Kubus ABCD.EFGH dengan panjang rusuk \(a\) cm. Penting untuk menghafal "alat bantu" (diagonal) agar perhitungan cepat:</p>
+            <ul>
+                <li><strong>Diagonal Sisi (Bidang):</strong> Seperti \(AC\), \(BD\), \(AF\), \(EG\), dll.
+                <br>Panjangnya: \(d_s = \sqrt{a^2 + a^2} = \sqrt{2a^2} = a\sqrt{2}\)</li>
+                <li><strong>Diagonal Ruang:</strong> Seperti \(AG\), \(BH\), \(CE\), \(DF\).
+                <br>Panjangnya: \(d_r = \sqrt{d_s^2 + a^2} = \sqrt{(a\sqrt{2})^2 + a^2} = \sqrt{2a^2 + a^2} = \sqrt{3a^2} = a\sqrt{3}\)</li>
+            </ul>
+
+            <h3>3. Satu-Satunya Alat Utama: Teorema Pythagoras</h3>
+            <p>SEMUA soal jarak dalam ruang adalah soal Teorema Pythagoras. Tantangannya bukan di rumus, tapi dalam <strong>menemukan segitiga siku-siku yang tepat</strong> untuk dihitung.</p>
+
+            <h2>B. Mengaplikasikan: Jenis-Jenis Jarak</h2>
+            <p>Kita akan membedah tiga jenis jarak utama menggunakan Model Kubus ABCD.EFGH (rusuk \(a\)).</p>
+
+            <h3>1. Jarak Titik ke Titik</h3>
+            <p>Ini adalah yang paling dasar. Cukup tarik garis lurus antara dua titik dan hitung panjangnya (biasanya pakai Pythagoras atau rumus diagonal).</p>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Pada kubus rusuk 6 cm, tentukan jarak titik A ke titik G!</p>
+                <p><strong>Aplikasi:</strong> Jarak A ke G adalah Diagonal Ruang.</p>
+                <p><strong>Cara 1 (Rumus Cepat):</strong> \(d_r = a\sqrt{3} = 6\sqrt{3}\) cm.</p>
+                <p><strong>Cara 2 (Pythagoras 2x):</strong>
+                <br>1. Cari \(AC\) (diagonal sisi) pada \(\triangle ABC\): \(AC = \sqrt{AB^2 + BC^2} = \sqrt{6^2 + 6^2} = \sqrt{72} = 6\sqrt{2}\).
+                <br>2. Cari \(AG\) pada \(\triangle ACG\) (siku-siku di C): \(AG = \sqrt{AC^2 + CG^2} = \sqrt{(6\sqrt{2})^2 + 6^2} = \sqrt{72 + 36} = \sqrt{108} = 6\sqrt{3}\) cm.
+                </p>
+            </div>
+
+            <h3>2. Jarak Titik ke Garis</h3>
+            <p>Ini adalah inti dari Geometri Ruang. Untuk mencari jarak titik P ke garis g:</p>
+            <ol>
+                <li>Buat segitiga yang menghubungkan titik P dengan dua titik di garis g (misal A dan B).</li>
+                <li>Proyeksikan titik P ke garis g secara tegak lurus (misal di titik X). Jaraknya adalah \(PX\).</li>
+                <li>Gunakan Pythagoras atau rumus luas segitiga (\(L = \frac{1}{2} \times \text{alas} \times \text{tinggi}\)) untuk mencari \(PX\).</li>
+            </ol>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Pada kubus rusuk 8 cm, tentukan jarak titik H ke garis AC!</p>
+                <p><strong>Aplikasi (Mencari Segitiga Siku-Siku):</strong></p>
+                <ol>
+                    <li>Bentuk segitiga \(\triangle HAC\).</li>
+                    <li>Identifikasi sisi:
+                    <br>\(HA\) = Diagonal sisi = \(8\sqrt{2}\) cm.
+                    <br>\(AC\) = Diagonal sisi = \(8\sqrt{2}\) cm.
+                    <br>\(HC\) = Diagonal sisi = \(8\sqrt{2}\) cm.</li>
+                    <li>Ternyata \(\triangle HAC\) adalah <strong>segitiga sama sisi</strong>.</li>
+                    <li>Jarak H ke AC adalah tinggi segitiga ini. Tarik garis dari H ke tengah-tengah AC (sebut titik O). \(HO\) pasti tegak lurus \(AC\).</li>
+                    <li>Titik O adalah pusat persegi ABCD. Panjang \(AO = \frac{1}{2} AC = \frac{1}{2} (8\sqrt{2}) = 4\sqrt{2}\) cm.</li>
+                    <li>Sekarang gunakan Pythagoras pada \(\triangle HAO\) (siku-siku di O, *bukan* \(\triangle HDO\)... HDO juga bisa!)
+                    <br>Kita pakai \(\triangle HDO\) (siku-siku di D). DO = \(4\sqrt{2}\). HD = 8.
+                    <br>\(HO = \sqrt{HD^2 + DO^2} = \sqrt{8^2 + (4\sqrt{2})^2} = \sqrt{64 + 32} = \sqrt{96} = 4\sqrt{6}\) cm.</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Jarak H ke AC adalah \(4\sqrt{6}\) cm.</p>
+            </div>
+
+            <h2>C. Bernalar: Jarak Titik ke Bidang (HOTS)</h2>
+            <p>Ini adalah tingkat penalaran tertinggi. Untuk mencari jarak Titik P ke Bidang \(\alpha\):</p>
+            <ol>
+                <li>Proyeksikan titik P secara tegak lurus ke bidang \(\alpha\) (misal di titik X). Jaraknya adalah \(PX\).</li>
+                <li>Cara termudah seringkali menggunakan perbandingan <strong>Volume Limas</strong>.</li>
+            </ol>
+
+            <h3>Studi Kasus 1: Model Limas (Jarak Titik Puncak ke Alas)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Diberikan Model Limas T.ABCD, alas berbentuk persegi dengan rusuk 6 cm. Rusuk tegak (misal \(TA\)) adalah 5 cm. Tentukan jarak titik T ke bidang alas ABCD!</p>
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <p>Jarak titik T ke bidang ABCD adalah <strong>tinggi limas</strong> itu sendiri (garis \(TO\), dimana O adalah pusat alas).</p>
+                <p><strong>Aplikasi (Perhitungan):</strong></p>
+                <ol>
+                    <li>Cari diagonal alas \(AC\): \(AC = a\sqrt{2} = 6\sqrt{2}\) cm.</li>
+                    <li>Cari jarak \(AO\): \(AO = \frac{1}{2} AC = 3\sqrt{2}\) cm.</li>
+                    <li>Kita asumsikan limas ini beraturan (Tepat di atas O). Maka \(TA=TB=TC=TD\). (<em>Soal menyebut TA=5, kita asumsikan ini limas beraturan</em>).</li>
+                    <li>Bentuk segitiga \(\triangle TAO\) (siku-siku di O).</li>
+                    <li>\(TA = 5\) (rusuk tegak/hipotenusa). \(AO = 3\sqrt{2}\) (sisi alas). \(TO\) (tinggi/jarak).</li>
+                    <li>\(TO = \sqrt{TA^2 - AO^2} = \sqrt{5^2 - (3\sqrt{2})^2} = \sqrt{25 - 18} = \sqrt{7}\) cm.</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Jarak T ke bidang ABCD adalah \(\sqrt{7}\) cm.</p>
+            </div>
+            
+            <h3>Studi Kasus 2: Jarak Titik ke Bidang Diagonal (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Pada kubus ABCD.EFGH dengan rusuk 9 cm, tentukan jarak titik E ke bidang BDG!</p>
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <p>Jarak ini sangat sulit dihitung langsung. Kita akan menggunakan <strong>Volume Limas</strong> atau <strong>Proyeksi Diagonal Ruang</strong>.</p>
+                <p><strong>Metode Proyeksi (Penalaran Cepat):</strong>
+                <br>1. Tarik diagonal ruang \(CE\). Panjangnya \(a\sqrt{3} = 9\sqrt{3}\).
+                <br>2. Bidang BDG dan bidang AFH adalah dua bidang sejajar yang memotong diagonal ruang \(CE\) secara simetris.
+                <br>3. Diagonal \(CE\) tegak lurus dengan bidang BDG (dan AFH).
+                <br>4. Titik potongnya membagi diagonal \(CE\) menjadi 3 bagian SAMA PANJANG.
+                <br>Jarak (C ke BDG) = \(\frac{1}{3} CE\)
+                <br>Jarak (BDG ke AFH) = \(\frac{1}{3} CE\)
+                <br>Jarak (AFH ke E) = \(\frac{1}{3} CE\)
+                <br>5. Jarak titik E ke bidang BDG = Jarak (E ke AFH) + Jarak (AFH ke BDG).
+                <br>6. Jarak (E ke AFH) = 0 (karena E ada di bidang AFH).
+                <br>7. Jarak (AFH ke BDG) = \(\frac{1}{3} CE = \frac{1}{3} (9\sqrt{3}) = 3\sqrt{3}\).
+                <br><em>(Cara lain: Jarak E ke BDG = Jarak C ke AFH = \( \frac{2}{3} CE = \frac{2}{3}(9\sqrt{3}) = 6\sqrt{3} \) )</em>
+                </p>
+                <p><strong>Validasi (Metode Volume):</strong>
+                <br>Jarak E ke BDG = \(\frac{2}{3} CE\). (Jarak C ke BDG = \(\frac{1}{3} CE\)).
+                <br>Volume (C.BDG) = \(\frac{1}{3} \times L(BCD) \times CG = \frac{1}{3} \times (\frac{1}{2} \cdot 9 \cdot 9) \times 9 = \frac{729}{6} = 121.5\).
+                <br>Luas (BDG) = (Segitiga sama sisi, sisi \(9\sqrt{2}\)) = \(\frac{s^2\sqrt{3}}{4} = \frac{(9\sqrt{2})^2\sqrt{3}}{4} = \frac{(81 \cdot 2)\sqrt{3}}{4} = \frac{162\sqrt{3}}{4} = \frac{81\sqrt{3}}{2}\).
+                <br>Volume = \(\frac{1}{3} \times L(BDG) \times \text{Jarak(C ke BDG)}\)
+                <br>\(121.5 = \frac{1}{3} \times (\frac{81\sqrt{3}}{2}) \times J_c\)
+                <br>\(121.5 = (\frac{27\sqrt{3}}{2}) \times J_c \rightarrow J_c = \frac{121.5 \times 2}{27\sqrt{3}} = \frac{243}{27\sqrt{3}} = \frac{9}{\sqrt{3}} = 3\sqrt{3}\) cm.
+                <br>Jadi Jarak (C ke BDG) = \(3\sqrt{3} = \frac{1}{3} (9\sqrt{3})\).
+                <br>Maka Jarak (E ke BDG) = \(CE - J_c = 9\sqrt{3} - 3\sqrt{3} = 6\sqrt{3}\) cm.
+                </p>
+                <p><strong>Jawaban:</strong> Jarak titik E ke bidang BDG adalah \(6\sqrt{3}\) cm.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

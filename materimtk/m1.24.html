@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Peluang Kejadian Majemuk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Peluang Kejadian Majemuk</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika (Lanjut)</p>
+                <p class="mb-1"><strong>Elemen:</strong> Analisis Data dan Peluang</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait peluang kejadian majemuk (peluang kejadian saling lepas, saling bebas, dan kejadian bersyarat).</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Peluang Majemuk</h2>
+            <p>Halo! Jika peluang dasar (kejadian tunggal) adalah menghitung "peluang terambil 1 kelereng merah", maka <strong>Kejadian Majemuk</strong> adalah gabungan dari dua atau lebih kejadian.</p>
+            <p>Kita akan fokus pada dua kata kunci yang membedakan semua rumus peluang majemuk:</p>
+            <ol>
+                <li><strong>"ATAU" (Gabungan / Union / $\cup$):</strong> Menghitung peluang kejadian A *atau* kejadian B terjadi.
+                <br><i>Contoh: Berapa peluang mendapat angka 5 *atau* angka 6 pada dadu?</i></li>
+                <li><strong>"DAN" (Irisan / Intersection / $\cap$):</strong> Menghitung peluang kejadian A *dan* kejadian B terjadi bersamaan atau berurutan.
+                <br><i>Contoh: Berapa peluang mendapat Angka pada koin *dan* angka Ganjil pada dadu?</i></li>
+            </ol>
+            
+            <p>Selanjutnya, kita harus membedakan sifat dari hubungan tersebut.</p>
+
+            <h3>Konsep Kunci 1: Hubungan "ATAU"</h3>
+            <ul>
+                <li><strong>Saling Lepas (Mutually Exclusive):</strong> Dua kejadian yang <strong>TIDAK BISA</strong> terjadi bersamaan. 
+                <br><i>Contoh: Kejadian 'mendapat angka 5' dan 'mendapat angka 6' saat melempar satu dadu. Mustahil terjadi bersamaan.</i></li>
+                <li><strong>Tidak Saling Lepas (Non-Mutually Exclusive):</strong> Dua kejadian yang <strong>BISA</strong> terjadi bersamaan (memiliki irisan). 
+                <br><i>Contoh: Kejadian 'mendapat kartu As' dan 'mendapat kartu Hati (Heart)'. Keduanya bisa terjadi bersamaan (yaitu kartu As Hati).</i></li>
+            </ul>
+
+            <h3>Konsep Kunci 2: Hubungan "DAN"</h3>
+            <ul>
+                <li><strong>Saling Bebas (Independent):</strong> Kejadian A <strong>tidak memengaruhi</strong> peluang terjadinya kejadian B.
+                <br><i>Contoh: Melempar koin (A) dan melempar dadu (B). Hasil koin tidak mengubah hasil dadu.</i></li>
+                <li><strong>Bersyarat (Dependent):</strong> Kejadian A <strong>memengaruhi</strong> peluang terjadinya kejadian B.
+                <br><i>Contoh: Mengambil 2 bola dari kantong <strong>tanpa pengembalian</strong>. Peluang terambil bola kedua (B) SANGAT dipengaruhi oleh bola apa yang terambil pertama (A).</i></li>
+            </ul>
+            
+            <h2>B. Mengaplikasikan: Rumus-Rumus Peluang Majemuk</h2>
+            <p>Mari kita terjemahkan konsep di atas ke dalam rumus. Ingat $P(A)$ adalah Peluang A, $P(B)$ adalah Peluang B.</p>
+
+            <h3>1. Aturan Penjumlahan (Hubungan "ATAU" / $\cup$)</h3>
+            <p><strong>Jika Saling Lepas (TIDAK BISA bersamaan):</strong>
+            <br>Peluangnya tinggal dijumlah.</p>
+            $$ P(A \cup B) = P(A) + P(B) $$
+            <p><strong>Jika Tidak Saling Lepas (BISA bersamaan):</strong>
+            <br>Kita harus kurangi dengan irisannya agar tidak dihitung dua kali.</p>
+            $$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$
+
+            <h3>2. Aturan Perkalian (Hubungan "DAN" / $\cap$)</h3>
+            <p><strong>Jika Saling Bebas (TIDAK saling memengaruhi):</strong>
+            <br>Peluangnya tinggal dikalikan.</p>
+            $$ P(A \cap B) = P(A) \times P(B) $$
+            
+            <p><strong>Jika Bersyarat (Saling memengaruhi):</strong>
+            <br>Kita mengalikan peluang A dengan peluang B *setelah* A terjadi, $P(B|A)$.</p>
+            $$ P(A \cap B) = P(A) \times P(B|A) $$
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus HOTS)</h2>
+            <p>Kunci dari soal HOTS adalah menentukan dengan tepat: Ini masalah "ATAU" atau "DAN"? Dan apa sifat hubungannya?</p>
+
+            <h3>Studi Kasus 1: Masalah "ATAU" (Saling Lepas vs Tidak Saling Lepas)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Dari satu set kartu bridge (remi) yang berisi 52 kartu, diambil 1 kartu secara acak. Tentukan peluang terambilnya:
+                <br>a) Kartu King <strong>ATAU</strong> kartu Queen?
+                <br>b) Kartu King <strong>ATAU</strong> kartu Hati (Heart)?</p>
+                
+                <p><strong>Penalaran (a): King ATAU Queen</strong>
+                <br>Ini masalah "ATAU". Apakah bisa terjadi bersamaan? Tidak. Satu kartu tidak bisa King dan Queen sekaligus. Maka ini <strong>Saling Lepas</strong>.</p>
+                <ul>
+                    <li>P(King) = 4/52</li>
+                    <li>P(Queen) = 4/52</li>
+                    <li>Gunakan rumus: $P(K \cup Q) = P(K) + P(Q)$</li>
+                    <li>$P(K \cup Q) = \frac{4}{52} + \frac{4}{52} = \frac{8}{52} = \frac{2}{13}$.</li>
+                </ul>
+
+                <p><strong>Penalaran (b): King ATAU Hati</strong>
+                <br>Ini masalah "ATAU". Apakah bisa terjadi bersamaan? Ya, yaitu kartu King Hati. Maka ini <strong>Tidak Saling Lepas</strong>.</p>
+                <ul>
+                    <li>P(King) = 4/52</li>
+                    <li>P(Hati) = 13/52</li>
+                    <li>$P(King \cap Hati)$ (Irisannya, King Hati) = 1/52</li>
+                    <li>Gunakan rumus: $P(K \cup H) = P(K) + P(H) - P(K \cap H)$</li>
+                    <li>$P(K \cup H) = \frac{4}{52} + \frac{13}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13}$.</li>
+                </ul>
+            </div>
+
+            <h3>Studi Kasus 2: Masalah "DAN" (Saling Bebas)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Peluang Budi lulus ujian adalah 0.8. Peluang Cici lulus ujian adalah 0.9. Keduanya belajar untuk ujian yang sama. Berapa peluang Budi lulus <strong>DAN</strong> Cici lulus?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Ini masalah "DAN". Apakah kelulusan Budi memengaruhi kelulusan Cici? Tidak. (Mereka ujian sendiri-sendiri). Maka ini <strong>Saling Bebas</strong>.</p>
+                <ul>
+                    <li>P(Budi) = 0.8</li>
+                    <li>P(Cici) = 0.9</li>
+                    <li>Gunakan rumus: $P(B \cap C) = P(B) \times P(C)$</li>
+                    <li>$P(B \cap C) = 0.8 \times 0.9 = 0.72$.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Peluang keduanya lulus adalah 0.72 atau 72%.</p>
+            </div>
+
+            <h3>Studi Kasus 3: Masalah "DAN" (Bersyarat / HOTS)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah kotak berisi 5 bola Merah dan 3 bola Kuning. Dilakukan pengambilan 2 bola satu per satu <strong>tanpa pengembalian</strong>. Berapa peluang terambil bola pertama Merah <strong>DAN</strong> bola kedua Kuning?</p>
+                <p><strong>Penalaran:</strong>
+                <br>Ini masalah "DAN" berurutan. Apakah pengambilan pertama memengaruhi kedua? Ya, karena <strong>tanpa pengembalian</strong>, jumlah bola di kotak berubah. Maka ini <strong>Bersyarat</strong>.</p>
+                <ul>
+                    <li>Kita gunakan rumus: $P(A \cap B) = P(A) \times P(B|A)$</li>
+                    <li><strong>$P(A)$ (Peluang pertama Merah):</strong>
+                    <br>Total bola awal = 8. Bola Merah = 5.
+                    <br>$P(A) = \frac{5}{8}$.</li>
+                    
+                    <li><strong>$P(B|A)$ (Peluang kedua Kuning, *setelah* 1 Merah diambil):</strong>
+                    <br>Bayangkan 1 Merah sudah diambil. Kotak sekarang berisi: 4 Merah, 3 Kuning.
+                    <br>Total bola sekarang = 7. Bola Kuning = 3.
+                    <br>$P(B|A) = \frac{3}{7}$.</li>
+                    
+                    <li><strong>Hitung:</strong>
+                    <br>$P(A \cap B) = \frac{5}{8} \times \frac{3}{7} = \frac{15}{56}$.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Peluangnya adalah $\frac{15}{56}$.</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

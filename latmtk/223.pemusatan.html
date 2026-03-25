@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Perbandingan Data (Matematika Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Menggunakan MathJax untuk render rumus matematika -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Matematika</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Perbandingan Data</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA Matematika. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Untuk membandingkan data, perhatikan tidak hanya rata-rata (mean), tetapi juga jangkauan (range). Jangkauan yang lebih kecil menunjukkan data yang lebih konsisten/stabil.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Matematika Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Perbandingan Ukuran Pemusatan & Penyebaran") ---
+        const questions = [
+            // Soal 1: C3 - Pilihan Ganda (Pengetahuan: Membandingkan Rata-rata)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Diketahui nilai ulangan Matematika Kelas 9A: 70, 80, 80, 90, 75 (Rata-rata = 79).<br>Nilai ulangan Matematika Kelas 9B: 60, 70, 90, 90, 95 (Rata-rata = 81).<br>Berdasarkan data tersebut, manakah pernyataan yang benar?",
+                indicator: "Melakukan perhitungan dan membandingkan rata-rata (mean) dari dua kelompok data sederhana.",
+                options: [
+                    "Rata-rata nilai Kelas 9A lebih tinggi daripada Kelas 9B.",
+                    "Rata-rata nilai Kelas 9B lebih tinggi 2 poin dari Kelas 9A.",
+                    "Rata-rata kedua kelas sama.",
+                    "Jumlah nilai Kelas 9A lebih besar daripada Kelas 9B.",
+                    "Nilai terendah di Kelas 9A lebih kecil dari Kelas 9B."
+                ],
+                answer: 1, // B
+                explanation: "Rata-rata 9A = 79. Rata-rata 9B = 81. <br> Selisih = 81 - 79 = 2. Kelas 9B lebih tinggi 2 poin."
+            },
+            
+            // Soal 2: C4 - Pilihan Ganda Kompleks (Aplikasi: Konsistensi Data)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Pelatih lari mencatat waktu tempuh (detik) dua atlet dalam 5 kali latihan:<br>Atlet A: 10, 12, 11, 10, 12 (Mean = 11, Range = 2)<br>Atlet B: 9, 13, 10, 14, 9 (Mean = 11, Range = 5)<br>Manakah kesimpulan yang **tepat**? (Pilih jawaban yang benar)",
+                indicator: "Menganalisis jangkauan (range) dua kelompok data untuk menentukan konsistensi performa.",
+                options: [
+                    "Atlet A lebih konsisten prestasinya dibandingkan Atlet B.",
+                    "Atlet B lebih konsisten prestasinya dibandingkan Atlet A.",
+                    "Kedua atlet memiliki kecepatan rata-rata yang sama.",
+                    "Atlet B memiliki potensi lari tercepat (waktu terpendek) dibanding A.",
+                    "Pelatih sebaiknya memilih Atlet B karena lebih stabil."
+                ],
+                answers: [0, 2, 3], // A, C, D
+                explanation: "Konsistensi dilihat dari Range. Range A (2) < Range B (5), jadi A lebih konsisten (A Benar). Mean keduanya 11 (C Benar). B punya waktu 9 (tercepat) dibanding A min 10 (D Benar)."
+            },
+
+            // Soal 3: C5 - Kategori Benar/Salah (Evaluasi: Perbandingan Grafik)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Perhatikan perbandingan diagram batang hasil panen dua desa selama 3 tahun. Desa X: naik stabil (10, 20, 30 ton). Desa Y: fluktuatif (40, 10, 10 ton). Total panen keduanya sama (60 ton). Evaluasi pernyataan berikut:",
+                indicator: "Mengevaluasi performa dua kelompok data berdasarkan tren (grafik) dan total nilai.",
+                statements: [
+                    { text: "Rata-rata hasil panen tahunan kedua desa adalah sama.", isTrue: true },
+                    { text: "Desa X memiliki kinerja pertanian yang lebih baik karena trennya positif.", isTrue: true },
+                    { text: "Desa Y lebih dapat diandalkan untuk pasokan pangan di masa depan.", isTrue: false }
+                ],
+                explanation: "1. Benar (Total sama, rata-rata sama 20). <br> 2. Benar (Tren naik menunjukkan perbaikan). <br> 3. Salah (Tren turun drastis menunjukkan ketidakstabilan)."
+            },
+
+            // Soal 4: C4 - Pilihan Ganda (Aplikasi: Memilih Berdasarkan Median)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Data gaji karyawan (juta rupiah) di dua perusahaan:<br>Perusahaan Maju: 3, 3, 4, 5, 20 (Rata-rata 7, Median 4)<br>Perusahaan Jaya: 5, 5, 6, 6, 7 (Rata-rata 5,8, Median 6)<br>Jika kamu ingin bekerja di tempat yang gaji karyawannya secara umum lebih tinggi dan merata, perusahaan mana yang kamu pilih?",
+                indicator: "Membandingkan dua kelompok data yang memiliki pencilan (outlier) dengan menggunakan median sebagai acuan.",
+                options: [
+                    "Perusahaan Maju, karena rata-ratanya lebih tinggi.",
+                    "Perusahaan Jaya, karena mediannya lebih tinggi dan data lebih merata.",
+                    "Perusahaan Maju, karena ada peluang gaji 20 juta.",
+                    "Keduanya sama saja.",
+                    "Perusahaan Jaya, karena rata-ratanya lebih rendah."
+                ],
+                answer: 1, // B
+                explanation: "Perusahaan Maju memiliki outlier (20) yang membuat rata-rata tinggi tapi semu. Median Jaya (6) > Median Maju (4), dan jangkauan Jaya lebih kecil (merata). Pilihan rasional: **Perusahaan Jaya**."
+            },
+
+            // Soal 5: C6 - Pilihan Ganda (Penalaran: Menyimpulkan Populasi dari Sampel)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Dua kolam ikan memiliki jenis ikan yang sama. Sampel 10 ikan dari Kolam A memiliki rata-rata berat 500g dengan jangkauan 50g. Sampel 10 ikan dari Kolam B memiliki rata-rata berat 400g dengan jangkauan 200g. Kesimpulan valid mengenai kualitas pakan atau kondisi kolam adalah...",
+                indicator: "Menarik kesimpulan generalisasi tentang populasi berdasarkan perbandingan statistik sampel (mean dan range).",
+                options: [
+                    "Kolam B memiliki pakan yang lebih baik karena ada ikan yang sangat besar.",
+                    "Kondisi Kolam A lebih kondusif untuk pertumbuhan ikan yang seragam dan optimal.",
+                    "Tidak ada perbedaan signifikan antara kedua kolam.",
+                    "Ikan di Kolam B pasti sakit semua.",
+                    "Kolam A berisi lebih sedikit ikan."
+                ],
+                answer: 1, // B
+                explanation: "Kolam A memiliki rata-rata lebih tinggi dan jangkauan lebih kecil (seragam), mengindikasikan kondisi pertumbuhan yang **optimal dan merata** (kondusif)."
+            },
+
+            // Soal 6: C5 - Pilihan Ganda (Evaluasi: Interpretasi Pie Chart)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Diagram lingkaran Sekolah A (Total 200 siswa): 50% suka Bakso. <br> Diagram lingkaran Sekolah B (Total 500 siswa): 30% suka Bakso. <br> Budi menyimpulkan bahwa penggemar Bakso di Sekolah A lebih banyak daripada di Sekolah B karena persentasenya lebih besar. Evaluasilah kesimpulan Budi!",
+                indicator: "Mengevaluasi kesalahan interpretasi perbandingan proporsi (persen) vs jumlah absolut pada dua kelompok data dengan populasi berbeda.",
+                options: [
+                    "Kesimpulan Budi benar, 50% jelas lebih besar dari 30%.",
+                    "Kesimpulan Budi salah, seharusnya ia membandingkan sudut pusatnya.",
+                    "Kesimpulan Budi salah, jumlah penggemar di Sekolah B (150) lebih banyak daripada di Sekolah A (100).",
+                    "Kesimpulan Budi benar, karena Sekolah A siswanya lebih sedikit.",
+                    "Tidak dapat disimpulkan tanpa data diagram batang."
+                ],
+                answer: 2, // C
+                explanation: "Sekolah A: 50% x 200 = 100 siswa. <br> Sekolah B: 30% x 500 = 150 siswa. <br> Jumlah di B > A, meskipun persentasenya lebih kecil. Kesimpulan Budi **salah**."
+            },
+
+            // Soal 7: C3 - Pilihan Ganda Kompleks (Pengetahuan: Perbandingan Modus)
+            {
+                type: 'mcma',
+                level: 'C3',
+                question: "Data nilai 3 kelompok belajar:<br>Kelompok 1: 5, 6, 7, 7, 7, 8<br>Kelompok 2: 5, 5, 6, 8, 9, 9<br>Kelompok 3: 6, 6, 6, 9, 9, 10<br>Manakah pernyataan yang **benar** tentang modus data tersebut? (Pilih jawaban yang benar)",
+                indicator: "Mengidentifikasi dan membandingkan modus dari beberapa kelompok data (unimodal vs bimodal).",
+                options: [
+                    "Kelompok 1 memiliki modus tunggal yaitu 7.",
+                    "Kelompok 2 tidak memiliki modus.",
+                    "Kelompok 2 memiliki dua modus (bimodal) yaitu 5 dan 9.",
+                    "Modus Kelompok 3 lebih kecil dari modus Kelompok 1.",
+                    "Semua kelompok memiliki nilai modus yang sama."
+                ],
+                answers: [0, 2, 3], // A, C, D
+                explanation: "Kelompok 1: Modus 7 (muncul 3x) -> A Benar. <br> Kelompok 2: Modus 5 dan 9 (muncul 2x) -> C Benar. <br> Kelompok 3: Modus 6 (muncul 3x). Modus K3 (6) < Modus K1 (7) -> D Benar."
+            },
+            
+            // Soal 8: C4 - Kategori Benar/Salah (Aplikasi: Dampak Penambahan Data)
+            {
+                type: 'category',
+                level: 'C4',
+                question: "Rata-rata nilai Kelas A (10 siswa) adalah 80. Rata-rata nilai Kelas B (10 siswa) adalah 70. <br> Jika seorang siswa dengan nilai 100 pindah dari Kelas A ke Kelas B, tentukan kebenaran prediksi berikut:",
+                indicator: "Menganalisis dampak perpindahan data antar kelompok terhadap perubahan rata-rata masing-masing kelompok.",
+                statements: [
+                    { text: "Rata-rata nilai Kelas A akan turun.", isTrue: true },
+                    { text: "Rata-rata nilai Kelas B akan naik.", isTrue: true },
+                    { text: "Rata-rata nilai Kelas B akan menjadi lebih tinggi daripada rata-rata Kelas A.", isTrue: false }
+                ],
+                explanation: "1. Benar, nilai tinggi (100) keluar dari A (rata-rata 80) -> rata-rata A turun. <br> 2. Benar, nilai tinggi (100) masuk ke B (rata-rata 70) -> rata-rata B naik. <br> 3. Salah. Hitungan: A baru (700/9 &#8776; 77,8), B baru (800/11 &#8776; 72,7). Rata-rata A masih lebih tinggi."
+            },
+
+            // Soal 9: C6 - Pilihan Ganda (Penalaran: Strategi Bisnis)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Toko Sepatu A menjual sepatu dengan ukuran rata-rata 40 dan jangkauan 2 (ukuran 39-41). Toko Sepatu B menjual sepatu dengan ukuran rata-rata 40 dan jangkauan 10 (ukuran 35-45). Jika kamu adalah supplier yang ingin menjual sepatu model *niche* (ukuran sangat kecil atau sangat besar), toko manakah yang lebih potensial menjadi mitramu?",
+                indicator: "Menarik kesimpulan strategis berdasarkan perbandingan penyebaran data (jangkauan) dua kelompok.",
+                options: [
+                    "Toko A, karena rata-ratanya standar.",
+                    "Toko B, karena memiliki variasi ukuran yang lebih luas (jangkauan besar).",
+                    "Kedua toko sama potensialnya.",
+                    "Toko A, karena lebih fokus.",
+                    "Tidak ada toko yang cocok."
+                ],
+                answer: 1, // B
+                explanation: "Toko B memiliki jangkauan luas (35-45), artinya mereka terbiasa atau memiliki stok untuk ukuran ekstrem (*niche*), berbeda dengan Toko A yang hanya main di ukuran standar."
+            },
+
+            // Soal 10: C4 - Pilihan Ganda (Aplikasi: Perbandingan Tabel Distribusi)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Tabel distribusi frekuensi usia pengunjung di dua bioskop:<br>Bioskop X: 10-20th (10%), 20-30th (70%), 30-40th (20%)<br>Bioskop Y: 10-20th (40%), 20-30th (20%), 30-40th (40%)<br>Manakah pernyataan yang paling menggambarkan karakteristik pengunjung kedua bioskop?",
+                indicator: "Menginterpretasikan dan membandingkan distribusi data (konsentrasi vs penyebaran) dari tabel frekuensi dua kelompok.",
+                options: [
+                    "Pengunjung Bioskop X lebih beragam usianya dibandingkan Bioskop Y.",
+                    "Bioskop Y didominasi oleh kelompok usia dewasa muda (20-30th).",
+                    "Bioskop X lebih tersegmen pada usia dewasa muda, sedangkan Bioskop Y lebih merata di usia muda dan tua.",
+                    "Rata-rata usia pengunjung Bioskop Y pasti lebih tinggi.",
+                    "Kedua bioskop memiliki target pasar yang sama persis."
+                ],
+                answer: 2, // C
+                explanation: "Bioskop X terpusat (70%) di 20-30th (Tersegmen). Bioskop Y tersebar di 10-20th dan 30-40th (Merata/Beragam). Pilihan C mendeskripsikan ini dengan tepat."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+            
+            // Trigger MathJax typeset after rendering
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+            // Typeset MathJax in feedback explanation
+            if (window.MathJax) {
+                MathJax.typesetPromise([fb]);
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

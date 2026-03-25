@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Domain, Kodomain, Range, dan Fungsi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Domain, Kodomain, Range, dan Fungsi</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Domain, kodomain, daerah hasil (range), dan representasi fungsi linear, kuadrat, dan rasional dalam berbagai bentuk.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Fungsi</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan belajar tentang "mesin" dalam matematika, yaitu <strong>Fungsi</strong>. Fungsi adalah salah satu konsep paling fundamental yang akan kalian gunakan terus-menerus dalam aljabar, kalkulus, dan sains.</p>
+            
+            <h3>1. Apa itu Relasi dan Fungsi?</h3>
+            <p><strong>Relasi</strong> adalah hubungan apa saja antara dua himpunan. Misalnya, himpunan "Siswa" {Andi, Budi, Citra} dan himpunan "Hobi" {Membaca, Main Bola, Musik}. Relasi "suka" bisa menghubungkan Andi &rarr; Membaca, Budi &rarr; Main Bola, Budi &rarr; Musik, dan Citra &rarr; Membaca.</p>
+            <p><strong>Fungsi</strong> adalah relasi yang <strong>jauh lebih spesifik</strong>. Fungsi adalah aturan yang menghubungkan setiap anggota di himpunan pertama (daerah asal) ke <strong>TEPAT SATU</strong> anggota di himpunan kedua (daerah kawan).</p>
+            <p>Aturan kuncinya: Setiap input (daerah asal) hanya boleh punya <strong>satu output</strong>. Tidak boleh ada input yang "bingung" harus ke mana, dan tidak boleh ada input yang "dicuekin" (tidak punya pasangan).</p>
+
+            <h3>2. Tiga Wilayah Penting: Domain, Kodomain, Range</h3>
+            <p>Setiap fungsi memiliki tiga wilayah yang wajib kalian pahami:</p>
+            
+            <ul class="list-disc ml-6">
+                <li><strong>Domain (Daerah Asal / Input):</strong> Himpunan semua nilai input yang "diizinkan" masuk ke dalam fungsi. Sering dinotasikan \(D_f\). Ini adalah nilai-nilai \(x\).</li>
+                <li><strong>Kodomain (Daerah Kawan):</strong> Himpunan semua nilai output yang "mungkin" dihasilkan oleh fungsi.</li>
+                <li><strong>Range (Daerah Hasil / Output):</strong> Himpunan semua nilai output yang "benar-benar" dihasilkan oleh fungsi. Range adalah <i>subset</i> (bagian) dari Kodomain. Sering dinotasikan \(R_f\). Ini adalah nilai-nilai \(y\) atau \(f(x)\).</li>
+            </ul>
+
+            <h3>3. Representasi Fungsi (Cara Menampilkan Fungsi)</h3>
+            <p>Fungsi bisa disajikan dalam berbagai bentuk, namun semuanya mewakili ide yang sama:</p>
+            <ol class="list-decimal">
+                <li><strong>Diagram Panah:</strong> Seperti contoh relasi di atas, menunjukkan pasangan input-output secara visual.</li>
+                <li><strong>Pasangan Berurutan:</strong> Misal: \(\{(1, 3), (2, 5), (3, 7)\}\). Ini berarti \(f(1)=3\), \(f(2)=5\), dst.</li>
+                <li><strong>Tabel:</strong> Menyajikan input (x) dan output (y) dalam kolom.</li>
+                <li><strong>Grafik:</strong> Visualisasi fungsi pada bidang Kartesius. Ini adalah cara paling ampuh untuk memahami "perilaku" fungsi.</li>
+                <li><strong>Rumus / Persamaan:</strong> Bentuk paling umum, misal \(f(x) = 2x + 1\). Ini adalah "instruksi" mesinnya.</li>
+            </ol>
+
+            <h2>B. Mengaplikasikan: Domain & Range pada Fungsi Spesifik</h2>
+            <p>Tantangan utama biasanya adalah menentukan Domain dan Range "alami" (natural domain) ketika kita hanya diberi rumus fungsinya.</p>
+
+            <h3>1. Fungsi Linear: \(f(x) = mx + c\)</h3>
+            <p>Bentuknya adalah garis lurus. Kita bertanya: "Adakah nilai \(x\) yang dilarang?" dan "Adakah nilai \(y\) yang tidak mungkin tercapai?"</p>
+            <div class="text-example">
+                <p><strong>Contoh:</strong> \(f(x) = 2x - 4\) </p>
+                <ul>
+                    <li><strong>Domain (\(D_f\)):</strong> Kita bisa memasukkan angka apa saja (positif, negatif, nol, pecahan) sebagai \(x\). Tidak ada batasan.
+                    <br><strong>Domain:</strong> \(\{x | x \in \mathbb{R}\}\) (x adalah anggota bilangan Real).</li>
+                    <li><strong>Range (\(R_f\)):</strong> Karena \(x\) bisa apa saja, hasilnya (\(y\)) juga bisa mencakup semua bilangan Real.
+                    <br><strong>Range:</strong> \(\{y | y \in \mathbb{R}\}\) (y adalah anggota bilangan Real).</li>
+                </ul>
+            </div>
+
+            <h3>2. Fungsi Kuadrat: \(f(x) = ax^2 + bx + c\)</h3>
+            <p>Bentuknya adalah parabola (terbuka ke atas jika \(a > 0\), ke bawah jika \(a < 0\)).</p>
+            <div class="text-example">
+                <p><strong>Contoh:</strong> \(g(x) = x^2 - 2x - 3\) </p>
+                <ul>
+                    <li><strong>Domain (\(D_g\)):</strong> Sama seperti linear, kita bisa memasukkan \(x\) apa saja.
+                    <br><strong>Domain:</strong> \(\{x | x \in \mathbb{R}\}\).</li>
+                    <li><strong>Range (\(R_g\)):</strong> Nah, ini berbeda. Parabola ini terbuka ke atas (karena \(a = 1\), positif), jadi pasti ada nilai <strong>minimum</strong> (nilai di titik puncak/vertex).
+                    <br>Titik Puncak \((x_p, y_p)\):
+                    <br>\(x_p = -b / 2a = -(-2) / (2*1) = 1\).
+                    <br>\(y_p = g(1) = (1)^2 - 2(1) - 3 = 1 - 2 - 3 = -4\).
+                    <br>Nilai terendah yang bisa dicapai fungsi ini adalah -4.
+                    <br><strong>Range:</strong> \(\{y | y \ge -4, y \in \mathbb{R}\}\) (y lebih besar atau sama dengan -4).</li>
+                </ul>
+            </div>
+            
+            <h3>3. Fungsi Rasional: \(f(x) = p(x) / q(x)\)</h3>
+            <p>Bentuknya pecahan, dimana pembilang dan penyebutnya adalah polinomial. Aturan paling penting: <strong>PENYEBUT TIDAK BOLEH NOL</strong>.</p>
+            <div class="text-example">
+                <p><strong>Contoh:</strong> \(h(x) = (x + 1) / (x - 3)\)</p>
+                <ul>
+                    <li><strong>Domain (\(D_h\)):</strong> Kita harus melarang \(x\) yang membuat penyebutnya nol.
+                    <br>Syarat: \(x - 3 \neq 0\) &rarr; \(x \neq 3\).
+                    <br>Garis \(x = 3\) ini disebut <strong>Asimtot Tegak</strong>.
+                    <br><strong>Domain:</strong> \(\{x | x \neq 3, x \in \mathbb{R}\}\).</li>
+                    <li><strong>Range (\(R_h\)):</strong> Ini sedikit lebih rumit, tapi terkait dengan <strong>Asimtot Datar</strong>. Untuk bentuk \((ax+b)/(cx+d)\), asimtot datarnya adalah \(y = a/c\).
+                    <br>Pada \(h(x) = (1x + 1) / (1x - 3)\), \(a=1\) dan \(c=1\). Asimtot datarnya \(y = 1/1 = 1\).
+                    <br>Nilai \(y\) tidak akan pernah menyentuh 1.
+                    <br><strong>Range:</strong> \(\{y | y \neq 1, y \in \mathbb{R}\}\).</li>
+                </ul>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah Kontekstual</h2>
+            <p>Domain dan Range menjadi sangat penting saat kita memodelkan dunia nyata, karena dunia nyata punya batasan (misal: jarak tidak bisa negatif, jumlah barang tidak bisa pecahan).</p>
+
+            <h3>Studi Kasus 1: Fungsi Linear (Domain Kontekstual)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Biaya (\(C\)) dalam Rupiah untuk memproduksi \(x\) unit barang adalah \(C(x) = 50.000x + 2.000.000\). Kapasitas produksi pabrik maksimal 500 unit.</p>
+                <p><strong>Penalaran (Domain & Range Kontekstual):</strong></p>
+                <ul>
+                    <li><strong>Domain (Jumlah unit \(x\)):</strong>
+                    <br>Secara rumus, \(x\) bisa angka apa saja. TAPI, secara konteks:
+                    <br>1. Jumlah barang tidak bisa negatif: \(x \ge 0\).
+                    <br>2. Kapasitas maks 500 unit: \(x \le 500\).
+                    <br><strong>Domain Kontekstual:</strong> \(\{x | 0 \le x \le 500, x \in \text{Bil. Bulat}\}\).</li>
+                    <li><strong>Range (Biaya \(C\)):</strong>
+                    <br>Biaya minimum (saat \(x=0\)): \(C(0) = 50.000(0) + 2.000.000 = 2.000.000\) (Biaya tetap).
+                    <br>Biaya maksimum (saat \(x=500\)): \(C(500) = 50.000(500) + 2.000.000 = 25.000.000 + 2.000.000 = 27.000.000\).
+                    <br><strong>Range Kontekstual:</strong> \(\{C | 2.000.000 \le C \le 27.000.000\}\).</li>
+                </ul>
+            </div>
+
+            <h3>Studi Kasus 2: Fungsi Kuadrat (Range Kontekstual)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Ketinggian (\(h\)) sebuah bola yang ditendang setelah \(t\) detik diberikan oleh rumus \(h(t) = -5t^2 + 30t\) (\(h\) dalam meter).</p>
+                <p><strong>Penalaran (Domain & Range Kontekstual):</strong></p>
+                <ul>
+                    <li><strong>Domain (Waktu \(t\)):</strong>
+                    <br>Waktu dimulai dari \(t=0\). Bola akan berhenti saat menyentuh tanah lagi (\(h=0\)).
+                    <br>\[0 = -5t^2 + 30t\]
+                    <br>\[0 = -5t(t - 6)\]
+                    <br>\(t=0\) (awal) atau \(t=6\) (akhir).
+                    <br><strong>Domain Kontekstual:</strong> \(\{t | 0 \le t \le 6, t \in \mathbb{R}\}\) (Waktu berjalan 0 sampai 6 detik).</li>
+                    <li><strong>Range (Ketinggian \(h\)):</strong>
+                    <br>Ketinggian minimum jelas 0 (di tanah).
+                    <br>Ketinggian maksimum terjadi di puncak parabola:
+                    <br>\(t_p = -b / 2a = -30 / (2*(-5)) = -30 / -10 = 3\) detik.
+                    <br>\(h_{\text{maks}} = h(3) = -5(3)^2 + 30(3) = -5(9) + 90 = -45 + 90 = 45\) meter.
+                    <br><strong>Range Kontekstual:</strong> \(\{h | 0 \le h \le 45, h \in \mathbb{R}\}\).</li>
+                </ul>
+            </div>
+
+            <!-- Menghapus duplikat Studi Kasus 2 -->
+
+        </article>
+    </div>
+
+</body>
+</html>

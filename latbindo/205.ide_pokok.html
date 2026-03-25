@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Pemahaman Inferensial (Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Bahasa Indonesia</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Inferensial</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Soal inferensial menuntutmu membaca "di balik baris" (tersirat). Cari petunjuk tersembunyi untuk menyimpulkan sesuatu yang tidak tertulis secara langsung.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Bahasa Indonesia Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Pemahaman Inferensial") ---
+        const questions = [
+            // Soal 1: C3 - Pilihan Ganda (Menyimpulkan Ide Pokok)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Bacalah teks berikut:<br><br>'Setiap pagi, jalanan ibu kota dipadati kendaraan. Bunyi klakson bersahutan memekakkan telinga. Asap knalpot mengepul hitam, menyesakkan dada para pejalan kaki yang berdesakan di trotoar sempit. Wajah-wajah lelah terlihat di balik helm dan kaca mobil, padahal hari baru saja dimulai.'<br><br>Simpulan ide pokok paragraf tersebut adalah...",
+                indicator: "Disajikan sebuah paragraf deskriptif, peserta didik mampu menyimpulkan ide pokok paragraf tersebut dengan tepat.",
+                options: [
+                    "Polusi udara di kota besar sangat berbahaya.",
+                    "Kemacetan dan kekacauan lalu lintas ibu kota di pagi hari.",
+                    "Masyarakat ibu kota kurang disiplin berlalu lintas.",
+                    "Kurangnya fasilitas transportasi umum di ibu kota.",
+                    "Kehidupan masyarakat kota yang penuh tekanan."
+                ],
+                answer: 1, // B
+                explanation: "Teks mendeskripsikan kepadatan, suara bising, asap, dan kelelahan di jalanan pagi hari. Ide pokok yang merangkum semua detail tersebut adalah **situasi kekacauan/kemacetan jalanan ibu kota**."
+            },
+            
+            // Soal 2: C4 - Pilihan Ganda Kompleks (Menyimpulkan Watak Tokoh Tersirat)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Bacalah kutipan cerpen berikut:<br><br>'Rani menatap nanar sisa uang di dompetnya. Hanya cukup untuk ongkos pulang. Di seberang jalan, seorang nenek tua duduk gemetar menjajakan tisu yang belum laku satu pun. Rani menarik napas panjang, lalu melangkah mantap menyeberang jalan. Ia memberikan seluruh sisa uangnya kepada nenek itu, lalu tersenyum dan memilih berjalan kaki sejauh 5 kilometer menuju rumah.'<br><br>Manakah sifat yang menggambarkan tokoh Rani berdasarkan tindakan tersiratnya? (Pilih jawaban yang benar)",
+                indicator: "Disajikan kutipan cerpen, peserta didik mampu menganalisis watak tokoh yang tergambar secara tersirat melalui tindakan.",
+                options: [
+                    "Boros dan tidak bisa mengatur keuangan.",
+                    "Rela berkorban demi orang lain.",
+                    "Memiliki empati dan jiwa sosial yang tinggi.",
+                    "Suka mencari perhatian orang lain.",
+                    "Ceroboh dalam mengambil keputusan."
+                ],
+                answers: [1, 2], // B & C
+                explanation: "Tindakan Rani memberikan uang ongkos terakhirnya dan rela berjalan kaki menunjukkan sifat **rela berkorban** dan **empati** yang tinggi, bukan boros atau ceroboh."
+            },
+
+            // Soal 3: C3 - Kategori Benar/Salah (Menyimpulkan Nilai Moral)
+            {
+                type: 'category',
+                level: 'C3',
+                question: "Bacalah kutipan fabel berikut:<br>'Semut bekerja keras mengumpulkan makanan saat musim panas. Belalang hanya bernyanyi dan mengejek Semut. Saat musim dingin tiba, Belalang kelaparan dan hampir mati kedinginan, sementara Semut duduk nyaman menikmati persediaannya.'<br><br>Tentukan kebenaran pernyataan mengenai nilai moral cerita tersebut:",
+                indicator: "Disajikan teks fabel, peserta didik mampu menilai kebenaran pernyataan mengenai pesan moral yang terkandung di dalamnya.",
+                statements: [
+                    { text: "Kita harus bekerja keras dan bersiap untuk masa depan.", isTrue: true },
+                    { text: "Hidup harus dinikmati dengan bersantai selagi bisa.", isTrue: false },
+                    { text: "Penyesalan selalu datang terlambat bagi mereka yang malas.", isTrue: true }
+                ],
+                explanation: "Cerita mengajarkan pentingnya kerja keras (Semut) dan akibat kemalasan (Belalang). Pernyataan 2 **Salah** karena bertentangan dengan nasib buruk Belalang."
+            },
+
+            // Soal 4: C5 - Pilihan Ganda (Evaluasi Perbedaan Pandangan Antarteks)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Teks 1: 'Pembelajaran daring memberikan fleksibilitas waktu bagi siswa. Mereka bisa mengakses materi kapan saja dan di mana saja.'<br>Teks 2: 'Pembelajaran daring sering kali terkendala sinyal dan mengurangi interaksi sosial antarsiswa, menyebabkan rasa jenuh.'<br><br>Perbedaan simpulan pandangan kedua penulis terhadap pembelajaran daring adalah...",
+                indicator: "Disajikan dua teks dengan tema serupa, peserta didik mampu mengevaluasi perbedaan pandangan penulis dalam kedua teks tersebut.",
+                options: [
+                    "Teks 1 menolak pembelajaran daring, Teks 2 mendukungnya.",
+                    "Teks 1 fokus pada dampak positif, Teks 2 fokus pada dampak negatif/kendala.",
+                    "Kedua teks sepakat bahwa pembelajaran daring adalah solusi terbaik.",
+                    "Teks 1 membahas peran guru, Teks 2 membahas peran orang tua.",
+                    "Teks 1 bersifat subjektif, Teks 2 bersifat objektif."
+                ],
+                answer: 1, // B
+                explanation: "Teks 1 menonjolkan kelebihan (fleksibilitas), sedangkan Teks 2 menonjolkan kekurangan (kendala sinyal/sosial). Ini adalah perbedaan sudut pandang **positif vs negatif**."
+            },
+
+            // Soal 5: C4 - Pilihan Ganda (Menyimpulkan Latar Suasana Tersirat)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Bacalah deskripsi berikut:<br><br>'Angin malam berhembus menelusup tulang. Dedaunan kering bergesekan menciptakan suara desis yang misterius. Di kejauhan, lolongan anjing terdengar menyayat hati. Budi mempercepat langkahnya, tak berani menoleh ke belakang.'<br><br>Latar suasana yang terbangun secara tersirat dalam kutipan tersebut adalah...",
+                indicator: "Disajikan deskripsi latar, peserta didik mampu menyimpulkan suasana yang terbangun secara tersirat.",
+                options: [
+                    "Damai dan syahdu",
+                    "Sedih dan mengharukan",
+                    "Mencekam dan menakutkan",
+                    "Ramai dan meriah",
+                    "Sepi dan membosankan"
+                ],
+                answer: 2, // C
+                explanation: "Kata kunci 'angin menelusup tulang', 'suara desis misterius', 'lolongan anjing', dan reaksi Budi 'tak berani menoleh' menyiratkan suasana **mencekam/menakutkan**."
+            },
+
+            // Soal 6: C6 - Pilihan Ganda Kompleks (Memprediksi Peristiwa)
+            {
+                type: 'mcma',
+                level: 'C6',
+                question: "Perhatikan rangkaian peristiwa berikut:<br>1. Langit berubah menjadi kelabu pekat.<br>2. Angin kencang mulai menumbangkan papan reklame di pinggir jalan.<br>3. Kilat menyambar-nyambar disertai gemuruh guntur yang menggelegar.<br>4. Para pedagang kaki lima panik membereskan dagangannya.<br><br>Prediksi peristiwa selanjutnya yang paling logis adalah... (Pilih jawaban yang benar)",
+                indicator: "Disajikan rangkaian peristiwa alam dalam cerita, peserta didik mampu memprediksi kelanjutan peristiwa yang logis.",
+                options: [
+                    "Matahari akan bersinar terik kembali.",
+                    "Akan turun hujan lebat atau badai.",
+                    "Para pedagang akan kembali menggelar dagangannya dengan santai.",
+                    "Jalanan akan menjadi licin dan berbahaya bagi pengendara.",
+                    "Angin akan berhenti seketika."
+                ],
+                answers: [1, 3], // B & D
+                explanation: "Tanda-tanda alam (langit gelap, angin kencang, petir) secara logis mengarah pada **hujan lebat/badai** dan dampaknya (**jalan licin**)."
+            },
+
+            // Soal 7: C3 - Pilihan Ganda (Mengidentifikasi Gagasan Pendukung)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Bacalah paragraf eksposisi berikut:<br><br>'Membaca buku fisik memiliki sensasi tersendiri dibandingkan e-book. Aroma kertas yang khas memberikan ketenangan. Tekstur halaman saat dibalik memberikan pengalaman taktil yang nyata. Selain itu, kenyamanan mata lebih terjaga karena tidak terpapar radiasi layar.'<br><br>Manakah yang **bukan** merupakan gagasan pendukung dalam paragraf di atas?",
+                indicator: "Disajikan teks eksposisi, peserta didik mampu mengidentifikasi gagasan pendukung yang memperkuat tesis penulis.",
+                options: [
+                    "Aroma kertas yang khas.",
+                    "Harga buku fisik lebih murah.",
+                    "Tekstur halaman saat dibalik.",
+                    "Kenyamanan mata dari radiasi layar.",
+                    "Sensasi pengalaman taktil."
+                ],
+                answer: 1, // B
+                explanation: "Teks menyebutkan aroma, tekstur, dan kenyamanan mata. **Harga buku** tidak disebutkan sama sekali sebagai gagasan pendukung dalam teks tersebut."
+            },
+
+            // Soal 8: C5 - Kategori Benar/Salah (Evaluasi Bukti Simpulan)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Teks Argumentasi: 'Penerapan sekolah seharian (Full Day School) dianggap memberatkan siswa. Anak kehilangan waktu bermain dan bersosialisasi di lingkungan rumah. Buktinya, banyak siswa yang pulang dalam keadaan stres dan kelelahan fisik, sehingga motivasi belajar di rumah justru menurun.'<br><br>Evaluasilah kekuatan bukti dalam teks tersebut:",
+                indicator: "Disajikan teks argumentasi, peserta didik mampu mengevaluasi kekuatan bukti yang digunakan untuk mendukung simpulan.",
+                statements: [
+                    { text: "Bukti siswa stres dan lelah mendukung simpulan bahwa sistem ini memberatkan.", isTrue: true },
+                    { text: "Argumen tentang hilangnya waktu bermain tidak relevan dengan kesejahteraan anak.", isTrue: false },
+                    { text: "Penulis menggunakan dampak psikologis (motivasi menurun) untuk memperkuat gagasannya.", isTrue: true }
+                ],
+                explanation: "Pernyataan 1 dan 3 **Benar** karena bukti (stres, lelah) relevan mendukung klaim 'memberatkan'. Pernyataan 2 **Salah** karena waktu bermain penting untuk anak."
+            },
+
+            // Soal 9: C4 - Pilihan Ganda (Menyimpulkan Tujuan Penulis - Satire)
+            {
+                type: 'mcq',
+                level: 'C4',
+                question: "Bacalah teks berikut:<br><br>'Hebat sekali kedisiplinan warga kota ini. Sungai dijadikan tempat sampah terpanjang di dunia. Botol plastik dan kantong kresek menghiasi permukaan air bagaikan pernak-pernik pesta yang tak pernah usai.'<br><br>Tujuan tersirat penulis menggunakan gaya bahasa dalam teks tersebut adalah...",
+                indicator: "Disajikan teks dengan gaya bahasa sindiran (satire), peserta didik mampu menyimpulkan tujuan tersirat penulis.",
+                options: [
+                    "Memuji keindahan sungai yang penuh hiasan.",
+                    "Mengagumi kedisiplinan warga kota.",
+                    "Mempromosikan wisata sungai di kota tersebut.",
+                    "Menyindir perilaku buruk warga yang membuang sampah di sungai.",
+                    "Menjelaskan jenis-jenis sampah plastik."
+                ],
+                answer: 3, // D
+                explanation: "Penulis menggunakan majas ironi/sarkasme ('Hebat sekali', 'pernak-pernik pesta') untuk **menyindir/mengkritik** pencemaran sungai, bukan memuji."
+            },
+
+            // Soal 10: C6 - Pilihan Ganda (Menyusun Simpulan Antarteks - Sintesis)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Teks A: 'Badan Pusat Statistik mencatat kenaikan harga beras sebesar 20% dalam tiga bulan terakhir.'<br>Teks B: 'Fenomena El Nino menyebabkan kekeringan panjang di sentra pertanian, mengakibatkan gagal panen padi di berbagai daerah.'<br><br>Simpulan sintesis yang paling tepat menghubungkan kedua informasi tersebut adalah...",
+                indicator: "Disajikan dua data/informasi berbeda, peserta didik mampu menyusun simpulan sintesis yang menghubungkan sebab-akibat kedua informasi tersebut.",
+                options: [
+                    "Harga beras naik karena petani ingin keuntungan lebih besar.",
+                    "Gagal panen akibat El Nino menyebabkan pasokan berkurang sehingga harga beras naik.",
+                    "El Nino tidak memiliki dampak langsung terhadap ekonomi pasar.",
+                    "Kenaikan harga beras menyebabkan terjadinya fenomena El Nino.",
+                    "Pemerintah menaikkan harga beras untuk membantu petani yang gagal panen."
+                ],
+                answer: 1, // B
+                explanation: "Sintesis logis (C6): Teks B (Sebab: Gagal panen krn El Nino) -> Pasokan kurang -> Teks A (Akibat: Harga naik). Jadi, **Gagal panen akibat El Nino menyebabkan kenaikan harga**."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

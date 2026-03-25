@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan TKA: Menilai Kesesuaian & Keakuratan (Fase D)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .option-card {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid #E2E8F0;
+        }
+        
+        .option-card:hover:not(:disabled) {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            transform: translateY(-1px);
+        }
+
+        .option-card.selected {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .option-card.correct {
+            border-color: #22C55E !important;
+            background-color: #DCFCE7 !important;
+            color: #15803D !important;
+        }
+
+        .option-card.incorrect {
+            border-color: #EF4444 !important;
+            background-color: #FEE2E2 !important;
+            color: #B91C1C !important;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Latihan TKA Bahasa Indonesia</h1>
+                        <p class="text-xs text-slate-500 font-medium">Fase D (Kelas IX) • Kesesuaian & Keakuratan</p>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full border border-blue-100">Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50 p-4 sm:p-6 lg:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Questions Column -->
+            <div class="lg:col-span-8 space-y-6" id="question-container">
+                <!-- Questions will be injected here via JS -->
+            </div>
+
+            <!-- Completion State (Hidden initially) -->
+            <div id="completion-state" class="hidden lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center fade-in h-full flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-2">Latihan Selesai!</h2>
+                    <p class="text-slate-600 mb-8 max-w-md">Kamu telah menyelesaikan 10 soal TKA. Silakan cek ringkasan skormu di panel samping untuk evaluasi.</p>
+                    <button onclick="resetQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-xl transition-colors shadow-lg shadow-blue-600/20">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sidebar Score -->
+            <aside class="lg:col-span-4 space-y-6">
+                <div class="sticky top-24">
+                    <!-- Score Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Laporan Hasil</h3>
+                        
+                        <div class="relative w-48 h-48 mx-auto mb-6">
+                            <canvas id="scoreChart"></canvas>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <span class="text-3xl font-bold text-slate-800" id="percentage-text">0%</span>
+                                <span class="text-xs text-slate-500">Akurasi</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center mb-6">
+                            <div class="bg-green-50 p-3 rounded-lg border border-green-100">
+                                <span class="block text-2xl font-bold text-green-600" id="score-correct">0</span>
+                                <span class="text-xs font-semibold text-green-800">Benar</span>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg border border-red-100">
+                                <span class="block text-2xl font-bold text-red-600" id="score-incorrect">0</span>
+                                <span class="text-xs font-semibold text-red-800">Salah</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <span class="block text-2xl font-bold text-slate-600" id="score-total">10</span>
+                                <span class="text-xs font-semibold text-slate-500">Total</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="resetQuiz()" class="w-full py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-200">
+                            Ulangi Latihan
+                        </button>
+                    </div>
+
+                    <!-- Legend/Help Card -->
+                    <div class="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-4">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-sm font-bold text-blue-800 mb-1">Tips Mengerjakan</h4>
+                                <p class="text-xs text-blue-700 leading-relaxed">
+                                    Bandingkan data antar teks dengan teliti. Perhatikan detail angka, urutan peristiwa, dan sudut pandang penulis untuk menemukan ketidaksesuaian.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2024 Latihan TKA Bahasa Indonesia Kelas IX. Kurikulum Merdeka.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Data Soal (Fresh Content for "Menilai Kesesuaian & Keakuratan") ---
+        const questions = [
+            // Soal 1: C4 - Pilihan Ganda Kompleks (Analisis Kesesuaian Data)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Teks Narasi: 'Pada tahun 2023, produksi padi di Desa Sukamakmur melimpah ruah berkat cuaca yang mendukung.'<br>Tabel Data Produksi Padi Desa Sukamakmur:<br>- 2021: 500 ton<br>- 2022: 450 ton<br>- 2023: 300 ton (Gagal Panen)<br><br>Manakah pernyataan yang **tepat** mengenai kesesuaian antara teks narasi dan tabel data? (Pilih jawaban yang benar)",
+                indicator: "Disajikan teks narasi dan tabel data, peserta didik mampu menganalisis ketidaksesuaian informasi data kuantitatif di antara keduanya.",
+                options: [
+                    "Teks narasi sesuai dengan data tabel karena produksi padi stabil.",
+                    "Informasi dalam teks narasi tidak akurat karena bertentangan dengan data tabel tahun 2023.",
+                    "Data tabel menunjukkan penurunan drastis pada tahun 2023, sedangkan narasi menyebutkan melimpah.",
+                    "Kedua informasi saling mendukung karena sama-sama membahas padi.",
+                    "Tabel data salah karena teks narasi pasti lebih benar."
+                ],
+                answers: [1, 2], // B & C
+                explanation: "Terdapat kontradiksi fatal: Narasi menyebut 'melimpah', sedangkan Tabel menunjukkan '300 ton (Gagal Panen)'. Maka narasi tidak akurat."
+            },
+            
+            // Soal 2: C5 - Kategori Benar/Salah (Validasi Informasi Antarteks)
+            {
+                type: 'category',
+                level: 'C5',
+                question: "Teks 1 (Berita): 'Kebakaran hutan di Kalimantan disebabkan oleh kemarau panjang dan gesekan ranting kering.'<br>Teks 2 (Laporan Investigasi): 'Ditemukan bukti sisa bahan bakar dan alat pembakar di titik api, mengindikasikan unsur kesengajaan oleh oknum pembuka lahan.'<br><br>Evaluasilah keakuratan informasi penyebab kebakaran berdasarkan perbandingan kedua teks:",
+                indicator: "Disajikan dua teks dengan sudut pandang berbeda, peserta didik mampu mengevaluasi validitas informasi berdasarkan bukti yang disajikan.",
+                statements: [
+                    { text: "Teks 1 lebih akurat karena memuat faktor alam yang umum terjadi.", isTrue: false },
+                    { text: "Teks 2 menyajikan bukti fisik (bahan bakar) yang lebih kuat untuk membuktikan penyebab kebakaran.", isTrue: true },
+                    { text: "Informasi kedua teks saling melengkapi, yaitu ada faktor alam dan faktor manusia.", isTrue: true }
+                ],
+                explanation: "Pernyataan 1 **Salah** karena Teks 2 menyajikan bukti forensik yang lebih spesifik dan kuat (akurasi tinggi) dibanding asumsi umum di Teks 1."
+            },
+
+            // Soal 3: C3 - Pilihan Ganda (Kesesuaian Ragam Bahasa)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Bacalah surat resmi berikut:<br><br>'Yth. Bapak Kepala Sekolah,<br>Gue mau minta izin nih, besok kagak bisa masuk sekolah soalnya lagi sakit demam. Tolong izinin ya, Pak.'<br><br>Ketidaksesuaian utama dalam surat tersebut terletak pada...",
+                indicator: "Disajikan teks surat resmi, peserta didik mampu menentukan ketidaksesuaian penggunaan ragam bahasa (baku/tidak baku) dengan konteks komunikasi.",
+                options: [
+                    "Format penulisan tanggal yang salah.",
+                    "Penggunaan ragam bahasa gaul/tidak baku dalam konteks komunikasi resmi.",
+                    "Isi surat yang tidak jelas tujuannya.",
+                    "Kesalahan ejaan pada kata 'sekolah'.",
+                    "Tidak adanya tanda tangan."
+                ],
+                answer: 1, // B
+                explanation: "Surat kepada Kepala Sekolah (resmi) seharusnya menggunakan bahasa baku. Kata 'Gue', 'kagak', 'nih' menunjukkan ketidaksesuaian ragam bahasa."
+            },
+
+            // Soal 4: C6 - Pilihan Ganda (Menyunting/Merevisi Isi)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Judul Berita: 'Timnas Indonesia Juara Piala Dunia 2024'<br>Isi Berita: 'Timnas Indonesia berhasil melaju ke putaran kedua Kualifikasi Piala Dunia 2026 setelah mengalahkan lawannya tadi malam.'<br><br>Berdasarkan isi berita, perbaikan judul yang paling akurat dan tidak menyesatkan adalah...",
+                indicator: "Disajikan judul dan isi berita yang tidak sinkron, peserta didik mampu mengusulkan judul baru yang sesuai dan akurat berdasarkan isi teks.",
+                options: [
+                    "Timnas Indonesia Gagal Total di Piala Dunia.",
+                    "Kemenangan Telak Timnas di Laga Persahabatan.",
+                    "Timnas Indonesia Lolos ke Putaran Kedua Kualifikasi Piala Dunia 2026.",
+                    "Indonesia Tuan Rumah Piala Dunia 2026.",
+                    "Sejarah Baru: Indonesia Juara Asia."
+                ],
+                answer: 2, // C
+                explanation: "Judul asli *clickbait* dan salah total. Revisi yang akurat sesuai isi (fakta) adalah **Timnas Indonesia Lolos ke Putaran Kedua Kualifikasi...** (C)."
+            },
+
+            // Soal 5: C5 - Pilihan Ganda (Evaluasi Poster vs Realita)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Poster Iklan: 'Obat Langsing X! Turun 10 kg dalam 1 hari tanpa olahraga dan diet!'<br>Fakta Medis: 'Penurunan berat badan yang sehat dan aman berkisar 0,5 - 1 kg per minggu dengan pola makan sehat dan olahraga.'<br><br>Penilaianmu terhadap keakuratan informasi pada poster iklan tersebut adalah...",
+                indicator: "Disajikan teks iklan dan fakta ilmiah, peserta didik mampu mengevaluasi tingkat keakuratan klaim dalam iklan tersebut.",
+                options: [
+                    "Sangat akurat karena teknologi obat sudah canggih.",
+                    "Cukup akurat, mungkin hanya berlaku untuk orang tertentu.",
+                    "Sangat tidak akurat dan menyesatkan (hoaks) karena bertentangan dengan fakta medis.",
+                    "Akurat jika diminum dengan dosis tinggi.",
+                    "Perlu dibuktikan dengan mencoba sendiri."
+                ],
+                answer: 2, // C
+                explanation: "Klaim 'turun 10 kg dalam 1 hari' secara medis tidak mungkin dan berbahaya. Maka, penilaian yang tepat adalah **sangat tidak akurat dan menyesatkan**."
+            },
+
+            // Soal 6: C4 - Pilihan Ganda Kompleks (Kesesuaian Ilustrasi)
+            {
+                type: 'mcma',
+                level: 'C4',
+                question: "Teks Prosedur: 'Langkah mencuci tangan yang benar: 1. Basahi tangan. 2. Tuang sabun. 3. Gosok telapak, punggung tangan, dan sela jari minimal 20 detik. 4. Bilas dengan air mengalir.'<br>Gambar Ilustrasi: Seseorang hanya mencelupkan ujung jari ke dalam mangkuk air (kobokan) tanpa sabun.<br><br>Manakah pernyataan kritik yang tepat mengenai kesesuaian ilustrasi dengan teks? (Pilih jawaban yang benar)",
+                indicator: "Disajikan teks prosedur dan deskripsi ilustrasi, peserta didik mampu mengkritik ketidaksesuaian antara teks dan visual pendukung.",
+                options: [
+                    "Ilustrasi sudah sesuai karena sama-sama menggunakan air.",
+                    "Ilustrasi tidak sesuai karena tidak menampilkan penggunaan sabun.",
+                    "Ilustrasi menyesatkan karena teknik mencuci tangannya berbeda dengan instruksi teks.",
+                    "Gambar lebih praktis daripada teks.",
+                    "Teks terlalu rumit dibandingkan gambar."
+                ],
+                answers: [1, 2], // B & C
+                explanation: "Ilustrasi (kobokan tanpa sabun) bertentangan dengan instruksi teks (gosok sabun 20 detik, air mengalir). Ini adalah ketidaksesuaian konten."
+            },
+
+            // Soal 7: C3 - Pilihan Ganda (Keakuratan Penulisan Ejaan)
+            {
+                type: 'mcq',
+                level: 'C3',
+                question: "Bacalah kalimat berikut:<br>'Ayah membeli obat di apotik, lalu mampir ke atm untuk mengambil uang.'<br><br>Kata baku yang tepat untuk mengganti kata yang bercetak miring (tidak baku) agar kalimat menjadi akurat secara kaidah adalah...",
+                indicator: "Disajikan kalimat dengan kesalahan ejaan, peserta didik mampu menentukan kata baku yang tepat untuk memperbaiki keakuratan bahasa.",
+                options: [
+                    "apotek, ATM",
+                    "apotik, A.T.M",
+                    "apotek, Atm",
+                    "Apotek, atm",
+                    "obat-obatan, bank"
+                ],
+                answer: 0, // A
+                explanation: "Bentuk baku dari 'apotik' adalah **apotek**, dan akronim nama diri/lembaga (Anjungan Tunai Mandiri) ditulis kapital **ATM**."
+            },
+
+            // Soal 8: C5 - Pilihan Ganda (Evaluasi Adaptasi Karya)
+            {
+                type: 'mcq',
+                level: 'C5',
+                question: "Novel: 'Tokoh A digambarkan sebagai gadis pemalu, pendiam, dan selalu menunduk saat bicara.'<br>Film Adaptasi: 'Tokoh A diperankan sebagai gadis yang sangat percaya diri, vokal, dan berani menatap mata lawan bicaranya.'<br><br>Bagaimana penilaianmu terhadap kesesuaian penokohan dalam adaptasi film tersebut?",
+                indicator: "Disajikan deskripsi tokoh dalam novel dan film, peserta didik mampu mengevaluasi tingkat kesetiaan/kesesuaian adaptasi karakter.",
+                options: [
+                    "Sangat sesuai, karena karakter harus berkembang.",
+                    "Tidak sesuai, terjadi perubahan watak yang bertolak belakang dengan karya aslinya.",
+                    "Cukup sesuai, hanya beda sedikit gaya bicara.",
+                    "Sangat bagus, karena penonton suka karakter pemberani.",
+                    "Tidak bisa dinilai karena beda media."
+                ],
+                answer: 1, // B
+                explanation: "Terdapat ketidaksesuaian mendasar (kontradiksi): Pemalu/pendiam vs Percaya diri/vokal. Ini adalah perubahan watak yang **bertolak belakang**."
+            },
+
+            // Soal 9: C4 - Kategori Benar/Salah (Analisis Sudut Pandang)
+            {
+                type: 'category',
+                level: 'C4',
+                question: "Teks 1 (Pihak Sekolah): 'Larangan membawa motor bagi siswa SMP bertujuan untuk keselamatan dan kepatuhan hukum.'<br>Teks 2 (Siswa): 'Larangan membawa motor menyulitkan kami yang rumahnya jauh dan tidak ada angkutan umum.'<br><br>Analisislah kesesuaian argumen kedua pihak:",
+                indicator: "Disajikan dua pendapat berbeda, peserta didik mampu menganalisis latar belakang argumen masing-masing pihak.",
+                statements: [
+                    { text: "Teks 1 memandang masalah dari aspek regulasi dan keamanan.", isTrue: true },
+                    { text: "Teks 2 menyoroti kendala praktis/aksesibilitas transportasi.", isTrue: true },
+                    { text: "Kedua teks memiliki pandangan yang sama persis dan saling mendukung penuh.", isTrue: false }
+                ],
+                explanation: "Pernyataan 1 dan 2 **Benar** (sudut pandang berbeda tapi valid). Pernyataan 3 **Salah** karena ada pertentangan kepentingan/pandangan."
+            },
+
+            // Soal 10: C6 - Pilihan Ganda (Sintesis Informasi Akurat)
+            {
+                type: 'mcq',
+                level: 'C6',
+                question: "Teks A: 'Buah durian mengandung alkohol alami yang bisa memabukkan jika dikonsumsi berlebihan.'<br>Teks B: 'Durian kaya akan potasium yang baik untuk otot, namun berbahaya bagi penderita gagal ginjal.'<br><br>Simpulan gabungan yang paling akurat dan menyeluruh untuk panduan konsumsi durian adalah...",
+                indicator: "Disajikan dua informasi kesehatan tentang satu objek, peserta didik mampu menyusun panduan/simpulan yang akurat dan komprehensif.",
+                options: [
+                    "Durian adalah buah yang sangat berbahaya dan tidak boleh dimakan siapa pun.",
+                    "Penderita gagal ginjal boleh makan durian sepuasnya agar otot kuat.",
+                    "Konsumsi durian sebaiknya dibatasi agar tidak mabuk, dan harus dihindari oleh penderita gagal ginjal.",
+                    "Durian hanya mengandung alkohol dan tidak memiliki nutrisi baik.",
+                    "Semua orang wajib makan durian untuk kesehatan otot."
+                ],
+                answer: 2, // C
+                explanation: "Simpulan C menggabungkan peringatan dari Teks A (batasi agar tidak mabuk) dan kontraindikasi dari Teks B (hindari bagi penderita ginjal) secara akurat."
+            }
+        ];
+
+        // --- State Management ---
+        let userAnswers = {};
+        let chartInstance = null;
+
+        // --- Inisialisasi ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderQuestions();
+            updateScoreBoard();
+        });
+
+        // --- Rendering Soal ---
+        function renderQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 fade-in";
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Header Soal
+                let headerHTML = `
+                    <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Soal ${index + 1}</span>
+                            <div class="mt-1 flex items-center gap-2">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded">Level ${q.level}</span>
+                                <span class="text-xs text-slate-500">${q.type === 'mcq' ? 'Pilihan Ganda' : q.type === 'mcma' ? 'Pilihan Ganda Kompleks' : 'Benar/Salah'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <p class="text-xs text-slate-500 font-mono"><strong>Indikator:</strong> ${q.indicator}</p>
+                    </div>
+                    <p class="text-slate-800 text-lg leading-relaxed mb-6 font-medium">
+                        ${q.question.replace(/\*(.*?)\*/g, '<span class="text-blue-600 font-bold bg-blue-50 px-1 rounded mx-0.5 italic">$1</span>')}
+                    </p>
+                `;
+
+                let bodyHTML = '';
+
+                // Body Soal Berdasarkan Tipe
+                if (q.type === 'mcq') {
+                    bodyHTML = `<div class="grid gap-3" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <button onclick="handleMCQ(${index}, ${i})" 
+                                class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 group">
+                                <div class="w-8 h-8 rounded-full border-2 border-slate-300 flex items-center justify-center text-slate-500 font-bold group-hover:border-blue-500 group-hover:text-blue-600 transition-colors bg-white shrink-0">
+                                    ${String.fromCharCode(65 + i)}
+                                </div>
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </button>
+                        `;
+                    });
+                    bodyHTML += `</div>`;
+                } 
+                else if (q.type === 'mcma') {
+                    bodyHTML = `<div class="grid gap-3 mb-4" id="options-${index}">`;
+                    q.options.forEach((opt, i) => {
+                        bodyHTML += `
+                            <label class="option-card w-full text-left p-4 rounded-xl flex items-center gap-4 cursor-pointer group hover:bg-slate-50">
+                                <input type="checkbox" name="q${index}" value="${i}" class="w-5 h-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                                <span class="text-slate-700 group-hover:text-slate-900">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleMCMA(${index})" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto">
+                            Jawab
+                        </button>`;
+                } 
+                else if (q.type === 'category') {
+                    bodyHTML = `<div class="space-y-4 mb-4" id="options-${index}">`;
+                    q.statements.forEach((stmt, i) => {
+                        bodyHTML += `
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                                <p class="text-slate-700 mb-3 text-sm">${stmt.text}</p>
+                                <div class="flex gap-2" id="q${index}-row${i}">
+                                    <button onclick="selectCategory(${index}, ${i}, true)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="true">Benar</button>
+                                    <button onclick="selectCategory(${index}, ${i}, false)" class="cat-btn flex-1 py-1.5 rounded-lg border border-slate-300 text-slate-600 text-sm font-medium hover:bg-white hover:shadow-sm transition-all" data-val="false">Salah</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    bodyHTML += `</div>
+                        <button onclick="handleCategory(${index})" id="btn-submit-${index}" class="bg-slate-800 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-slate-700 transition-colors w-full sm:w-auto hidden">
+                            Jawab
+                        </button>`;
+                }
+
+                // Feedback Container
+                const feedbackHTML = `
+                    <div id="feedback-${index}" class="hidden mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-start gap-3">
+                            <div id="icon-${index}" class="mt-1"></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm mb-1" id="status-${index}"></h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${q.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                card.innerHTML = headerHTML + bodyHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+        }
+
+        // --- Logic Jawaban ---
+
+        // 1. Multiple Choice (MCQ)
+        function handleMCQ(qIndex, selectedIdx) {
+            if (userAnswers[qIndex]) return; // Prevent re-answer
+
+            const q = questions[qIndex];
+            const isCorrect = selectedIdx === q.answer;
+            
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const buttons = document.querySelectorAll(`#options-${qIndex} button`);
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) btn.classList.add('correct');
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add('incorrect');
+                else btn.classList.add('opacity-50');
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 2. Multiple Choice Multiple Answer (MCMA)
+        function handleMCMA(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const checkboxes = document.querySelectorAll(`input[name="q${qIndex}"]:checked`);
+            if (checkboxes.length === 0) {
+                alert("Pilih minimal satu jawaban!");
+                return;
+            }
+
+            const selected = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const q = questions[qIndex];
+            
+            // Logic: Must select ALL correct answers and NO incorrect answers
+            const isCorrect = selected.length === q.answers.length && 
+                              selected.every(val => q.answers.includes(val));
+
+            userAnswers[qIndex] = { correct: isCorrect };
+
+            // UI Updates
+            const labels = document.querySelectorAll(`#options-${qIndex} label`);
+            const inputs = document.querySelectorAll(`#options-${qIndex} input`);
+            
+            inputs.forEach(inp => inp.disabled = true);
+            document.querySelector(`#options-${qIndex} + button`).style.display = 'none';
+
+            labels.forEach((label, idx) => {
+                const input = label.querySelector('input');
+                const isSelected = input.checked;
+                const isActuallyCorrect = q.answers.includes(idx);
+
+                if (isActuallyCorrect) {
+                    label.classList.add('correct');
+                    // Add checkmark if missed
+                } else if (isSelected && !isActuallyCorrect) {
+                    label.classList.add('incorrect');
+                } else {
+                    label.classList.add('opacity-50');
+                }
+            });
+
+            showFeedback(qIndex, isCorrect);
+            updateScoreBoard();
+        }
+
+        // 3. Category (True/False)
+        window.selectCategory = function(qIndex, row, val) {
+            if (userAnswers[qIndex]) return;
+            
+            // UI Toggle
+            const rowBtns = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+            rowBtns.forEach(btn => {
+                if(btn.dataset.val === String(val)) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.setAttribute('data-selected', 'true');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                    btn.removeAttribute('data-selected');
+                }
+            });
+
+            // Check if all rows answered
+            const totalRows = questions[qIndex].statements.length;
+            const answeredRows = document.querySelectorAll(`#options-${qIndex} button[data-selected="true"]`).length;
+            
+            const submitBtn = document.getElementById(`btn-submit-${qIndex}`);
+            if (answeredRows === totalRows) {
+                submitBtn.classList.remove('hidden');
+            }
+        };
+
+        function handleCategory(qIndex) {
+            if (userAnswers[qIndex]) return;
+
+            const q = questions[qIndex];
+            let allCorrect = true;
+
+            q.statements.forEach((stmt, row) => {
+                const selectedBtn = document.querySelector(`#q${qIndex}-row${row} button[data-selected="true"]`);
+                const userVal = selectedBtn.dataset.val === 'true';
+                
+                // Check Row correctness
+                if (userVal !== stmt.isTrue) allCorrect = false;
+
+                // UI Lock & Feedback per row
+                const buttons = document.querySelectorAll(`#q${qIndex}-row${row} button`);
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.classList.remove('bg-blue-600', 'border-blue-600'); // Remove selection color
+                    
+                    const btnVal = btn.dataset.val === 'true';
+                    
+                    // Logic pewarnaan:
+                    // Jika ini jawaban yang benar -> Hijau
+                    if (btnVal === stmt.isTrue) {
+                        btn.classList.add('bg-green-100', 'text-green-700', 'border-green-300', 'font-bold');
+                    }
+                    // Jika ini yang dipilih user TAPI salah -> Merah
+                    else if (btn.hasAttribute('data-selected')) {
+                        btn.classList.add('bg-red-100', 'text-red-700', 'border-red-300');
+                    } 
+                    else {
+                        btn.classList.add('opacity-40');
+                    }
+                });
+            });
+
+            userAnswers[qIndex] = { correct: allCorrect };
+            document.getElementById(`btn-submit-${qIndex}`).style.display = 'none';
+            showFeedback(qIndex, allCorrect);
+            updateScoreBoard();
+        }
+
+        // --- Helper Feedback & Score ---
+
+        function showFeedback(qIndex, isCorrect) {
+            const fb = document.getElementById(`feedback-${qIndex}`);
+            const status = document.getElementById(`status-${qIndex}`);
+            const icon = document.getElementById(`icon-${qIndex}`);
+
+            fb.classList.remove('hidden');
+            fb.classList.add('fade-in');
+
+            if (isCorrect) {
+                status.textContent = "Jawaban Benar!";
+                status.className = "font-bold text-green-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-green-100 bg-green-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                status.textContent = "Jawaban Kurang Tepat";
+                status.className = "font-bold text-red-700 text-sm mb-1";
+                fb.className = "mt-6 pt-6 border-t border-red-100 bg-red-50/50 rounded-b-xl -mx-6 px-6 pb-6 mb-[-24px] sm:mb-[-32px]";
+                icon.innerHTML = `<svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+        }
+
+        function updateScoreBoard() {
+            const answered = Object.keys(userAnswers).length;
+            const correct = Object.values(userAnswers).filter(a => a.correct).length;
+            const incorrect = answered - correct;
+            const total = questions.length;
+            const percent = answered === 0 ? 0 : Math.round((correct / total) * 100);
+
+            // Update Text
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-incorrect').innerText = incorrect;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+
+            // Update Chart
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data = [correct, incorrect, total - answered];
+                chartInstance.update();
+            }
+
+            // Check Completion
+            if (answered === total) {
+                document.getElementById('question-container').classList.add('hidden');
+                document.getElementById('completion-state').classList.remove('hidden');
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah', 'Belum'],
+                    datasets: [{
+                        data: [0, 0, questions.length],
+                        backgroundColor: ['#22C55E', '#EF4444', '#E2E8F0'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: false }
+                    },
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    }
+                }
+            });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('completion-state').classList.add('hidden');
+            renderQuestions();
+            updateScoreBoard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Teorema Pythagoras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- MathJax Configuration (dari templat asli) -->
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          },
+          svg: {
+            fontCache: 'global'
+          }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Akhir MathJax -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Teorema Pythagoras</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait Teorema Pythagoras dan kebalikannya.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Teorema Pythagoras</h2>
+            <p>Halo, anak-anak! Hari ini kita akan belajar salah satu "jurus" paling ajaib dan paling terkenal dalam matematika. Namanya adalah <strong>Teorema Pythagoras</strong>. Teorema ini ditemukan oleh seorang filsuf Yunani kuno bernama Pythagoras.</p>
+            
+            <p><strong>PENTING:</strong> Teorema ini <strong>HANYA BERLAKU</strong> untuk <strong>SEGITIGA SIKU-SIKU</strong>, yaitu segitiga yang salah satu sudutnya tepat 90°.</p>
+            
+            <h3>Konsep Kunci: Hipotenusa dan Sisi Siku-Siku</h3>
+            <p>Dalam sebuah segitiga siku-siku, kita harus bisa membedakan 3 sisinya:</p>
+            
+            <!--  -->
+            <div class="my-4 p-4 bg-gray-100 rounded-lg text-center">
+                <p class="text-gray-600 italic">[Gambar segitiga siku-siku. Sisi tegak dilabeli 'a', sisi alas dilabeli 'b', dan sisi miring (di seberang sudut 90°) dilabeli 'c'.]</p>
+            </div>
+
+            <ol class="list-decimal">
+                <li><strong>Sisi Siku-Siku (<code>a</code> dan <code>b</code>):</strong> Ini adalah dua sisi yang "mengapit" atau membentuk sudut siku-siku 90°. (Sisi tegak dan sisi alas).</li>
+                <li><strong>Hipotenusa (<code>c</code>):</strong> Ini adalah sisi terpanjang dalam segitiga siku-siku. Posisinya <strong>selalu</strong> berada di seberang sudut siku-siku 90°. (Sisi miring).</li>
+            </ol>
+
+            <h3>Bunyi Teorema Pythagoras</h3>
+            <p>Pythagoras menemukan bahwa ada hubungan ajaib antara ketiga sisi tersebut. Teoremanya berbunyi:</p>
+            <p class="text-center font-bold text-lg bg-gray-100 p-3 rounded-md">"Pada segitiga siku-siku, kuadrat dari sisi hipotenusa (sisi miring) sama dengan jumlah dari kuadrat sisi-sisi siku-sikunya."</p>
+            <p>Jika ditulis dalam rumus matematika:</p>
+            <h3 class="text-center text-2xl font-bold my-4 text-blue-800">$a² + b² = c²$</h3>
+            
+            <h2>B. Mengaplikasikan: Menggunakan Rumus Pythagoras</h2>
+            <p>Rumus dasar $a² + b² = c²$ bisa kita "otak-atik" untuk mencari panjang sisi manapun yang belum diketahui.</p>
+
+            <h3>1. Mencari Sisi Miring (Hipotenusa / <code>c</code>)</h3>
+            <p>Ini adalah rumus dasarnya. Jika <code>a</code> dan <code>b</code> diketahui, <code>c</code> dicari dengan cara dijumlah.</p>
+            <p><strong>Rumus:</strong> $c = \sqrt{a² + b²}$</p>
+            <p><strong>Contoh:</strong> Sisi siku-siku sebuah segitiga adalah 6 cm dan 8 cm. Berapa sisi miringnya?</p>
+            <ul>
+                <li>$a = 6$, $b = 8$</li>
+                <li>$c = \sqrt{6² + 8²}$</li>
+                <li>$c = \sqrt{36 + 64}$</li>
+                <li>$c = \sqrt{100}$</li>
+                <li>$c = 10$ cm.</li>
+            </ul>
+            
+            <h3>2. Mencari Sisi Siku-Siku (<code>a</code> atau <code>b</code>)</h3>
+            <p>Jika sisi miring (<code>c</code>) dan satu sisi lain (<code>b</code>) diketahui, sisi <code>a</code> dicari dengan cara dikurang.</p>
+            <p><strong>Rumus:</strong> $a = \sqrt{c² - b²}$</p>
+            <p><strong>Contoh:</strong> Sisi miring sebuah segitiga adalah 13 cm dan salah satu sisi siku-sikunya 12 cm. Berapa panjang sisi siku-siku lainnya?</p>
+            <ul>
+                <li>$c = 13$, $b = 12$</li>
+                <li>$a = \sqrt{13² - 12²}$</li>
+                <li>$a = \sqrt{169 - 144}$</li>
+                <li>$a = \sqrt{25}$</li>
+                <li>$a = 5$ cm.</li>
+            </ul>
+
+            <h3>3. Konsep Kunci: Tripel Pythagoras</h3>
+            <p>Ada beberapa "pasangan" angka bulat istimewa yang selalu pas dengan rumus Pythagoras. Menghafal pasangan ini akan sangat mempercepat perhitungan!</p>
+            <p><strong>Pasangan Dasar dan Kelipatannya:</strong></p>
+            <ul>
+                <li><strong>3, 4, 5</strong> &rarr; (Kelipatannya: 6, 8, 10; 9, 12, 15; 30, 40, 50; dst.)</li>
+                <li><strong>5, 12, 13</strong> &rarr; (Kelipatannya: 10, 24, 26; dst.)</li>
+                <li><strong>8, 15, 17</strong></li>
+                <li><strong>7, 24, 25</strong></li>
+            </ul>
+            <p>Lihat Contoh 1: sisinya 6 dan 8. Oh, ini kelipatan 2 dari (3, 4). Maka sisi miringnya pasti kelipatan 2 dari 5, yaitu 10. (Cepat!)</p>
+            
+            <h2>C. Bernalar: Menyelesaikan Masalah (Studi Kasus)</h2>
+            <p>Inilah kekuatan sejati Pythagoras: menyelesaikan masalah di dunia nyata yang melibatkan segitiga siku-siku.</p>
+
+            <h3>Studi Kasus 1: Tangga dan Tembok</h3>
+            <div class="text-example">
+                <!--  -->
+                <p><strong>Soal:</strong> Sebuah tangga sepanjang 5 meter bersandar pada tembok.  Jarak ujung bawah tangga ke tembok adalah 3 meter. Berapa tinggi ujung atas tangga dari lantai?</p>
+                <p><strong>Penalaran (Langkah 1: Visualisasi):</strong></p>
+                <p>Tangga, tembok, dan lantai membentuk SEGITIGA SIKU-SIKU.</p>
+                <ul>
+                    <li>Panjang tangga adalah sisi miring (<code>c</code> = 5 m).</li>
+                    <li>Jarak tangga ke tembok adalah sisi alas (<code>b</code> = 3 m).</li>
+                    <li>Tinggi tembok yang dicapai tangga adalah sisi tegak (<code>a</code> = ?).</li>
+                </ul>
+                <p><strong>Penalaran (Langkah 2: Hitung):</strong></p>
+                <p>Kita mencari sisi siku-siku (<code>a</code>). (Atau kita ingat Tripel Pythagoras: 3, ?, 5... Pasangannya pasti 4!)</p>
+                <ul>
+                    <li>$a = \sqrt{c² - b²}$</li>
+                    <li>$a = \sqrt{5² - 3²}$</li>
+                    <li>$a = \sqrt{25 - 9}$</li>
+                    <li>$a = \sqrt{16} = 4$ m.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Tinggi ujung atas tangga dari lantai adalah 4 meter.</p>
+            </div>
+
+            <h3>Studi Kasus 2: Jarak Terpendek (HOTS Navigasi)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Sebuah kapal berlayar 12 km ke arah Timur, kemudian berbelok 9 km ke arah Utara.  Berapa jarak terpendek kapal tersebut dari titik awal keberangkatannya?</p>
+                <p><strong>Penalaran (Langkah 1: Visualisasi):</strong></p>
+                <p>Perjalanan ke Timur (alas), perjalanan ke Utara (tegak), dan jarak terpendek (sisi miring) membentuk SEGITIGA SIKU-SIKU.</p>
+                <ul>
+                    <li>Sisi alas (<code>b</code>) = 12 km.</li>
+                    <li>Sisi tegak (<code>a</code>) = 9 km.</li>
+                    <li>Jarak terpendek (sisi miring / <code>c</code>) = ?.</li>
+                </ul>
+                <p><strong>Penalaran (Langkah 2: Hitung):</strong></p>
+                <p>Kita mencari sisi miring (<code>c</code>). (Atau kita ingat Tripel Pythagoras: 9, 12, ? ... Ini adalah kelipatan 3 dari 3, 4, ... Maka pasangannya pasti kelipatan 3 dari 5, yaitu 15!)</p>
+                <ul>
+                    <li>$c = \sqrt{a² + b²}$</li>
+                    <li>$c = \sqrt{9² + 12²}$</li>
+                    <li>$c = \sqrt{81 + 144}$</li>
+                    <li>$c = \sqrt{225} = 15$ km.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Jarak terpendek kapal dari titik awal adalah 15 km.</p>
+            </div>
+
+            <h3>Studi Kasus 3: Kebalikan Teorema (HOTS Analisis)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Seorang tukang bangunan ingin memeriksa apakah pojok ruangan sudah benar-benar siku (90°). Ia mengukur 3 sisi segitiga di lantai: 80 cm, 150 cm, dan 170 cm. Apakah pojok itu sudah siku-siku?</p>
+                <p><strong>Penalaran (Konsep Kebalikan Teorema):</strong></p>
+                <p>Jika $a² + b² = c²$ benar, maka segitiga itu PASTI siku-siku.
+                <br>Jika $a² + b² > c²$, segitiga itu Lancip.
+                <br>Jika $a² + b² < c²$, segitiga itu Tumpul.
+                <br>(<code>c</code> harus sisi terpanjang).</p>
+                
+                <p><strong>Penalaran (Langkah 2: Uji):</strong></p>
+                <ul>
+                    <li>$a = 80$, $b = 150$, $c = 170$ (terpanjang).</li>
+                    <li>(Kita bisa pakai Tripel: 8, 15, 17. Ini adalah kelipatan 10. Pasti siku-siku!)</li>
+                    <li>Mari kita buktikan:
+                    <br>$a² + b² = 80² + 150² = 6400 + 22500 = 28900$.
+                    <br>$c² = 170² = 28900$.</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Karena $a² + b² = c²$ (28900 = 28900), maka Teorema Pythagoras terbukti. Artinya, pojok ruangan itu sudah benar-benar siku-siku (90°).</p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

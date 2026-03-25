@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Hubungan Sudut, Garis, dan Bidang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Hubungan Antar Sudut, Garis, dan Bidang</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Geometri</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Hubungan dua sudut, dua garis, dan dua bidang.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Geometri</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan mempelajari fondasi dari cara kita memahami dunia di sekitar kita: Geometri. Kita akan fokus pada "Hubungan", yaitu bagaimana sudut, garis, dan bidang saling berinteraksi satu sama lain.</p>
+
+            <h3>1. Unsur Dasar: Titik, Garis, dan Bidang</h3>
+            <ul>
+                <li><strong>Titik:</strong> Sebuah lokasi di ruang, tidak punya ukuran (dimensi 0). Dilambangkan huruf kapital (A, B, C).</li>
+                <li><strong>Garis:</strong> Kumpulan titik-titik lurus tak terhingga di kedua arah (dimensi 1). Dilambangkan huruf kecil (g, h, k) atau dua titik (garis AB).</li>
+                <li><strong>Bidang:</strong> Permukaan datar yang tak terhingga luasnya (dimensi 2). Dilambangkan huruf Yunani (\(\alpha\), \(\beta\)) atau titik sudutnya (bidang ABCD).</li>
+            </ul>
+
+            <h3>2. Hubungan Dua Sudut</h3>
+            <p>Sudut terbentuk dari dua sinar garis yang bertemu di satu titik (verteks).</p>
+            <ul>
+                <li><strong>Sudut Berpenyiku (Komplementer):</strong> Dua sudut yang jika dijumlahkan hasilnya \(90^\circ\) (siku-siku).</li>
+                <li><strong>Sudut Berpelurus (Suplementer):</strong> Dua sudut yang jika dijumlahkan hasilnya \(180^\circ\) (garis lurus).</li>
+                <li><strong>Sudut Bertolak Belakang (Vertically Opposite):</strong> Terbentuk dari dua garis berpotongan. Dua sudut yang saling bertolak belakang memiliki <strong>besar yang sama</strong>.</li>
+            </ul>
+
+            <h3>3. Hubungan Dua Garis (Dalam Ruang 3D)</h3>
+            <p>Dalam ruang 3 dimensi (seperti kamar), dua garis bisa memiliki 4 hubungan:</p>
+            <ol>
+                <li><strong>Sejajar (\(\parallel\)):</strong> Terletak pada satu bidang dan tidak akan pernah berpotongan. (Contoh: Garis di lantai dan garis lain di lantai yang sejajar).</li>
+                <li><strong>Berpotongan:</strong> Terletak pada satu bidang dan bertemu di satu titik.</li>
+                <li><strong>Berimpit:</strong> Kedua garis adalah garis yang sama.</li>
+                <li><strong>Bersilangan (Skew):</strong> <strong>(Konsep 3D)</strong> Tidak terletak pada satu bidang dan tidak berpotongan. (Contoh: Garis lantai utara-selatan dan garis langit-langit timur-barat).</li>
+            </ol>
+
+            <h3>4. Hubungan Dua Bidang</h3>
+            <p>Sama seperti garis, dua bidang di dalam ruang juga punya hubungan:</p>
+            <ol>
+                <li><strong>Sejajar:</strong> Dua bidang yang tidak akan pernah berpotongan. (Contoh: Lantai dan langit-langit).</li>
+                <li><strong>Berpotongan:</strong> Dua bidang yang bertemu. Perpotongan dua bidang selalu menghasilkan sebuah <strong>garis</strong>. (Contoh: Dinding dan lantai bertemu di satu garis).</li>
+                <li><strong>Berimpit:</strong> Kedua bidang adalah bidang yang sama.</li>
+            </ol>
+
+            <h2>B. Mengaplikasikan: Sudut pada Garis Sejajar</h2>
+            <p>Ini adalah aplikasi paling penting dari hubungan garis dan sudut. Ketika dua garis sejajar (\(k \parallel l\)) dipotong oleh garis lain (disebut garis <strong>transversal</strong>), akan terbentuk 8 sudut dengan hubungan yang istimewa.</p>
+            
+            <div class="text-example">
+                <p><strong>Hubungan Sudut yang Terbentuk:</strong></p>
+                <ul>
+                    <li><strong>Pasangan Sudut Sehadap (Corresponding):</strong> Posisinya sama/serupa. <strong>Besarnya SAMA</strong>.</li>
+                    <li><strong>Pasangan Sudut Dalam Berseberangan (Alternate Interior):</strong> Berada di antara dua garis sejajar dan berseberangan sisi transversal. <strong>Besarnya SAMA</strong>.</li>
+                    <li><strong>Pasangan Sudut Luar Berseberangan (Alternate Exterior):</strong> Berada di luar dua garis sejajar dan berseberangan sisi transversal. <strong>Besarnya SAMA</strong>.</li>
+                    <li><strong>Pasangan Sudut Dalam Sepihak (Consecutive Interior):</strong> Berada di antara dua garis sejajar dan di sisi transversal yang sama. <strong>Jumlahnya \(180^\circ\)</strong>.</li>
+                    <li><strong>Pasangan Sudut Luar Sepihak (Consecutive Exterior):</strong> Berada di luar dua garis sejajar dan di sisi transversal yang sama. <strong>Jumlahnya \(180^\circ\)</strong>.</li>
+                </ul>
+            </div>
+
+            <h3>Contoh Aplikasi 1: Menghitung Sudut (Aljabar)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Dua garis berpotongan. Sudut A adalah \((2x + 10)^\circ\) dan sudut B adalah \((3x - 20)^\circ\). Jika A dan B saling bertolak belakang, tentukan nilai \(x\) dan besar sudut A.</p>
+                <p><strong>Penalaran:</strong> Sudut bertolak belakang besarnya SAMA.</p>
+                <ul>
+                    <li>Model Matematika: Sudut A = Sudut B</li>
+                    <li>Perhitungan:
+                    <br>\(2x + 10 = 3x - 20\)
+                    <br>\(10 + 20 = 3x - 2x\)
+                    <br>\(30 = x\)</li>
+                    <li>Besar Sudut A:
+                    <br>\(2x + 10 = 2(30) + 10 = 60 + 10 = 70^\circ\)</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Nilai \(x\) adalah 30, dan besar Sudut A adalah \(70^\circ\).</p>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah HOTS</h2>
+            <p>Di sinilah kita menggunakan semua konsep tadi untuk memecahkan masalah di dunia nyata atau masalah geometri yang kompleks.</p>
+
+            <h3>Studi Kasus 1: Desain Jalan Perkotaan (2D)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Jalan Merdeka dan Jalan Pahlawan sejajar. Keduanya dipotong oleh Jalan Kartini. Sudut yang dibentuk antara Jalan Merdeka dan Jalan Kartini di sebuah persimpangan adalah \(115^\circ\). Sebuah taman berada di persimpangan Jalan Pahlawan dan Jalan Kartini, di posisi <strong>dalam berseberangan</strong> dengan sudut \(115^\circ\) tadi. Berapa besar sudut taman tersebut?</p>
+                <p><strong>Penalaran (Model Matematika):</strong></p>
+                <ul>
+                    <li>Jalan Merdeka \(\parallel\) Jalan Pahlawan (Dua garis sejajar).</li>
+                    <li>Jalan Kartini (Garis transversal).</li>
+                    <li>Sudut yang diketahui = \(115^\circ\).</li>
+                    <li>Sudut yang dicari (\(\alpha\)) = Sudut <i>dalam berseberangan</i> dengan sudut \(115^\circ\).</li>
+                </ul>
+                <p><strong>Aplikasi (Sifat Sudut):</strong></p>
+                <p>Sifat sudut dalam berseberangan adalah <strong>besarnya SAMA</strong>.</p>
+                <p><strong>Jawaban:</strong> Besar sudut taman tersebut adalah \(115^\circ\).</p>
+                <p><em>(Catatan nalar: Jika yang ditanya adalah sudut <strong>dalam sepihak</strong>, maka jawabannya \(180^\circ - 115^\circ = 65^\circ\).)</em></p>
+            </div>
+
+            <h3>Studi Kasus 2: Menganalisis Ruang Kamar (3D)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Bayangkan sebuah kamar berbentuk balok ABCD.EFGH. (ABCD adalah lantai, EFGH adalah langit-langit).</p>
+                <p>Jawablah pertanyaan berikut:</p>
+                <ol>
+                    <li>Apa hubungan antara <strong>garis AE</strong> (tiang sudut) dan <strong>garis BF</strong> (tiang sudut lainnya)?</li>
+                    <li>Apa hubungan antara <strong>garis AC</strong> (diagonal lantai) dan <strong>garis HF</strong> (diagonal langit-langit)?</li>
+                    <li>Apa hubungan antara <strong>garis AB</strong> (tepi lantai) dan <strong>garis EH</strong> (tepi langit-langit di sisi lain)?</li>
+                    <li>Apa hubungan antara <strong>bidang ABCD</strong> (lantai) dan <strong>bidang EFGH</strong> (langit-langit)?</li>
+                    <li>Apa hubungan antara <strong>bidang ABFE</strong> (dinding depan) dan <strong>bidang BCGF</strong> (dinding kanan)?</li>
+                </ol>
+
+                <p><strong>Penalaran (Visualisasi Geometri Ruang):</strong></p>
+                <ol>
+                    <li><strong>Sejajar.</strong> Keduanya ada di bidang (dinding) yang sama (ABFE) dan tidak berpotongan.</li>
+                    <li><strong>Sejajar.</strong> Keduanya ada di bidang "diagonal" ACGE dan tidak berpotongan.</li>
+                    <li><strong>Bersilangan (Skew).</strong> AB ada di lantai, EH ada di langit-langit. Keduanya tidak sejajar dan tidak akan berpotongan.</li>
+                    <li><strong>Sejajar.</strong></li>
+                    <li><strong>Berpotongan.</strong> Keduanya bertemu dan membentuk <strong>garis BF</strong> (tiang sudut).</li>
+                </ol>
+            </div>
+
+        </article>
+    </div>
+</body>
+</html>

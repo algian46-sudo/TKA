@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Peluang Kejadian Tunggal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-wcIxkf4k558fYv3eWK7go8HWutnoFm9OKBOWOFqlo8lflISloYl6fM9dwQkeLRV5" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTadBENO4GRwxAqcO/hFqrifwL3iB8oW/jT1LVRbgNcFSSvYQePPOHRj2p" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/Gf1ESgqC+ESaAYxbscH9ZSQaB1FMmA1MduxMhYcVsHGYJCiF" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ]
+            });
+        });
+    </script>
+    <!-- End KaTeX -->
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        /* KaTeX specific styling */
+        .katex {
+            font-size: 1.1em;
+            font-family: 'Inter', sans-serif;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Peluang Suatu Kejadian Tunggal</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Fase / Kelas:</strong> D / IX (Sembilan)</p>
+                <p class="mb-1"><strong>Elemen:</strong> Analisis Data dan Peluang</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Peluang suatu kejadian tunggal.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Kunci Peluang</h2>
+            <p>Selamat pagi, anak-anak! Seberapa sering kalian berkata "Ah, mungkin saja..." atau "Kayaknya nggak mungkin"? Hari ini, kita akan belajar cara mengukur "kemungkinan" tersebut secara matematis. Inilah yang disebut <strong>Peluang</strong> atau Probabilitas.</p>
+            <p>Peluang adalah angka yang menunjukkan seberapa besar kemungkinan suatu peristiwa akan terjadi. Untuk memahaminya, kita harus mengerti "bahasa" peluang:</p>
+
+            <ul>
+                <li><strong>Eksperimen (Percobaan):</strong> Tindakan yang hasilnya bisa diamati, misal: melempar dadu, mengambil kelereng.</li>
+                <li><strong>Ruang Sampel (\(S\)):</strong> Himpunan <strong>semua hasil</strong> yang mungkin terjadi dari suatu eksperimen.
+                <br><i>Contoh: Melempar 1 dadu, \(S = \{1, 2, 3, 4, 5, 6\}\).</i></li>
+                <li><strong>Banyaknya Ruang Sampel (\(n(S)\)):</strong> Jumlah anggota dalam ruang sampel.
+                <br><i>Contoh: Untuk dadu, \(n(S) = 6\).</i></li>
+                <li><strong>Kejadian (\(A\)):</strong> Himpunan bagian dari ruang sampel; <strong>hasil spesifik</strong> yang kita harapkan.
+                <br><i>Contoh: Kejadian \(A\) = "muncul mata dadu genap", maka \(A = \{2, 4, 6\}\).</i></li>
+                <li><strong>Banyaknya Kejadian (\(n(A)\)):</strong> Jumlah anggota dalam himpunan kejadian.
+                <br><i>Contoh: Untuk \(A = \{2, 4, 6\}\), maka \(n(A) = 3\).</i></li>
+            </ul>
+            
+            <h3>Rumus Dasar Peluang Teoretis</h3>
+            <p>Peluang kejadian \(A\), ditulis \(P(A)\), dihitung dengan rumus:</p>
+            <p class_="text-center text-2xl font-bold bg-gray-100 p-4 rounded-md">
+                \[ P(A) = \frac{n(A)}{n(S)} \]
+            </p>
+            <p>\(P(A)\) = (Banyaknya cara kejadian A bisa terjadi) / (Jumlah semua kemungkinan hasil)</p>
+
+            <h3>Skala Peluang</h3>
+            <p>Nilai peluang selalu berada di antara 0 dan 1 (inklusif).</p>
+            <ul>
+                <li><strong>\(P(A) = 0\):</strong> Kejadian yang <strong>Mustahil</strong> (Impossible).
+                <br><i>Contoh: Peluang dadu 6 sisi memunculkan angka 7. \(n(A)=0\), \(P(A) = \frac{0}{6} = 0\).</i></li>
+                <li><strong>\(P(A) = 1\):</strong> Kejadian yang <strong>Pasti Terjadi</strong> (Certain).
+                <br><i>Contoh: Peluang dadu 6 sisi memunculkan angka kurang dari 10. \(n(A)=6\), \(P(A) = \frac{6}{6} = 1\).</i></li>
+            </ul>
+            <p>Jadi, \(0 \le P(A) \le 1\). Semakin dekat ke 1, semakin mungkin terjadi.</p>
+
+            <h2>B. Mengaplikasikan: Menghitung Peluang Kejadian Tunggal</h2>
+            <p>Kejadian tunggal berarti kita hanya melakukan satu aksi (melempar 1 koin, mengambil 1 kelereng, memutar 1 spinner).</p>
+
+            <h3>Contoh 1: Pelemparan Satu Koin</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Sebuah koin logam Rp500 dilempar. Berapa peluang muncul sisi "Gambar"?</p>
+                <p><strong>Aplikasi Rumus:</strong></p>
+                <ol>
+                    <li>Ruang Sampel \(S = \{\text{Angka, Gambar}\}\).</li>
+                    <li>Banyaknya Ruang Sampel \(n(S) = 2\).</li>
+                    <li>Kejadian \(A = \{\text{Gambar}\}\).</li>
+                    <li>Banyaknya Kejadian \(n(A) = 1\).</li>
+                    <li>Peluang \(P(A) = \frac{n(A)}{n(S)} = \frac{1}{2}\).</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Peluangnya adalah \(\frac{1}{2}\) (atau 0.5 atau 50%).</p>
+            </div>
+
+            <h3>Contoh 2: Pengambilan Kelereng (Dasar Teori Himpunan)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Dalam sebuah kantong, terdapat 5 kelereng merah, 3 kelereng kuning, dan 2 kelereng biru. Jika diambil satu kelereng secara acak, berapa peluang terambil kelereng <strong>biru</strong>?</p>
+                <p><strong>Aplikasi Rumus:</strong></p>
+                <ol>
+                    <li>Banyaknya Ruang Sampel \(n(S)\) = Total semua kelereng = \(5 + 3 + 2 = 10\).</li>
+                    <li>Kejadian \(A = \{\text{Terambil biru}\}\).</li>
+                    <li>Banyaknya Kejadian \(n(A)\) = Jumlah kelereng biru = 2.</li>
+                    <li>Peluang \(P(A) = \frac{n(A)}{n(S)} = \frac{2}{10} = \frac{1}{5}\).</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Peluangnya adalah \(\frac{1}{5}\) (atau 0.2 atau 20%).</p>
+            </div>
+            
+            <h3>Contoh 3: Pengambilan Kartu Bridge</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Dari satu set lengkap kartu bridge (remi) tanpa Joker, diambil satu kartu. Berapa peluang terambil kartu <strong>As (Ace)</strong>?</p>
+                <p><strong>Aplikasi Rumus:</strong></p>
+                <ol>
+                    <li>Banyaknya Ruang Sampel \(n(S)\) = Total kartu bridge = 52.</li>
+                    <li>Kejadian \(A = \{\text{Terambil kartu As}\}\).</li>
+                    <li>Banyaknya Kejadian \(n(A)\) = Ada 4 kartu As (As Wajik, As Hati, As Keriting, As Sekop) = 4.</li>
+                    <li>Peluang \(P(A) = \frac{n(A)}{n(S)} = \frac{4}{52}\) (Sederhanakan) \( = \frac{1}{13}\).</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Peluangnya adalah \(\frac{1}{13}\).</p>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah HOTS</h2>
+            <p>Di sinilah kita menggunakan konsep peluang untuk bernalar dan membuat keputusan.</p>
+
+            <h3>1. Peluang Komplemen (Kejadian Sebaliknya)</h3>
+            <p>Peluang komplemen adalah peluang suatu kejadian <strong>tidak terjadi</strong>, dilambangkan \(P(A')\) atau \(P(A^c)\).</p>
+            <p>Karena total peluang adalah 1 (Pasti), maka:</p>
+            <p>\[ P(A') = 1 - P(A) \]</p>
+            <p>(Peluang Gagal = 1 - Peluang Sukses)</p>
+
+            <div class="text-example-green">
+                <p><strong>Studi Kasus 1: Peluang Hujan</strong></p>
+                <p><strong>Soal:</strong> BMKG memprediksi peluang hujan hari ini adalah 75% (atau 0.75). Berapa peluang bahwa hari ini <strong>tidak</strong> hujan?</p>
+                <p><strong>Penalaran (Komplemen):</strong></p>
+                <ul>
+                    <li>Kejadian \(A = \{\text{Hujan}\}\). \(P(A) = 0.75\).</li>
+                    <li>Kejadian \(A' = \{\text{Tidak Hujan}\}\).</li>
+                </ul>
+                <p><strong>Aplikasi:</strong></p>
+                <p>\(P(A') = 1 - P(A) = 1 - 0.75 = 0.25\)</p>
+                <p><strong>Jawaban:</strong> Peluang tidak hujan adalah 0.25 (atau 25%).</p>
+                <p><em>(Bonus: Ini adalah penalaran yang lebih cepat daripada menghitung peluang kelereng "bukan merah" di Contoh 2. \(P(\text{Merah}) = \frac{5}{10}\). Maka \(P(\text{Bukan Merah}) = 1 - \frac{5}{10} = \frac{5}{10}\).)</em></p>
+            </div>
+
+            <h3>2. Frekuensi Harapan (Expected Frequency)</h3>
+            <p>Frekuensi Harapan (\(F_h\)) adalah "ekspektasi" atau "harapan" kita, berapa kali suatu kejadian akan muncul jika eksperimennya diulang-ulang.</p>
+            <p>\[ F_h(A) = P(A) \times N \]</p>
+            <p>N = Banyaknya percobaan (pelemparan, pengambilan, dll).</p>
+
+            <div class="text-example-green">
+                <p><strong>Studi Kasus 2: Kontrol Kualitas Pabrik</strong></p>
+                <p><strong>Soal:</strong> Sebuah pabrik memproduksi lampu. Diketahui dari data sebelumnya bahwa peluang sebuah lampu <strong>cacat</strong> adalah \(\frac{1}{500}\). Jika pabrik tersebut memproduksi 10.000 lampu bulan ini, berapa <strong>frekuensi harapan</strong> (perkiraan jumlah) lampu yang cacat?</p>
+                <p><strong>Penalaran (Frekuensi Harapan):</strong></p>
+                <ul>
+                    <li>Kejadian \(A = \{\text{Lampu Cacat}\}\).</li>
+                    <li>Peluang \(P(A) = \frac{1}{500}\).</li>
+                    <li>Banyak "percobaan" (produksi) \(N = 10.000\).</li>
+                </ul>
+                <p><strong>Aplikasi:</strong></p>
+                <p>\(F_h(A) = P(A) \times N = \frac{1}{500} \times 10.000 = \frac{10000}{500} = 20\)</p>
+                <p><strong>Jawaban:</strong> Pabrik tersebut dapat berharap ada sekitar 20 lampu yang cacat dari 10.000 produksi.</p>
+            </div>
+
+            <h3>3. Peluang Teoretis vs. Peluang Empiris (HOTS)</h3>
+            <p><strong>Peluang Teoretis:</strong> Apa yang kita hitung dengan rumus (misal \(P(\text{Dadu 5}) = \frac{1}{6}\)).
+            <br><strong>Peluang Empiris:</strong> Apa yang terjadi di dunia nyata setelah percobaan. (Misal: Melempar dadu 10x, angka 5 muncul 3x. Peluang empiris = \(\frac{3}{10}\)).</p>
+
+            <div class="text-example-green">
+                <p><strong>Studi Kasus 3: Jebakan Data Masa Lalu</strong></p>
+                <p><strong>Soal:</strong> Andi melempar dadu (yang diasumsikan adil) sebanyak 5 kali. Hasilnya adalah: {1, 1, 2, 1, 1}. Andi akan melempar dadu itu untuk <strong>keenam kalinya</strong>. Teman Budi berkata, "Peluang muncul angka 1 pasti kecil, kan sudah muncul 4 kali." Apakah Budi benar? Berapa peluang muncul angka 1 pada lemparan keenam?</p>
+                <p><strong>Penalaran (Peristiwa Saling Lepas):</strong></p>
+                <p>Ini adalah jebakan penalaran yang umum. Dadu tidak punya "ingatan". Hasil lemparan sebelumnya (peluang empiris) <strong>tidak mempengaruhi</strong> hasil lemparan berikutnya (peluang teoretis).</p>
+                <p>Setiap lemparan dadu adalah kejadian tunggal yang independen.</p>
+                <p><strong>Aplikasi:</strong></p>
+                <p>Pada lemparan keenam:</p>
+                <ul>
+                    <li>\(S = \{1, 2, 3, 4, 5, 6\}\), \(n(S) = 6\).</li>
+                    <li>\(A = \{1\}\), \(n(A) = 1\).</li>
+                    <li>\(P(A) = \frac{1}{6}\).</li>
+                </ul>
+                <p><strong>Jawaban:</strong> Budi salah. Peluang muncul angka 1 pada lemparan keenam tetap \(\frac{1}{6}\), sama seperti peluang angka lainnya.</p>
+            </div>
+
+        </article>
+    </div>
+</body>
+</html>

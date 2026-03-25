@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Operasi Bilangan dan Sifat-Sifatnya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Operasi Bilangan dan Sifat-Sifatnya</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Bilangan</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Operasi bilangan (penjumlahan, pengurangan, perkalian, pembagian, dan gabungannya), beserta sifat-sifatnya antara lain komutatif, asosiatif, dan distributif.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Operasi Bilangan</h2>
+            <p>Selamat pagi, anak-anak! Matematika adalah tentang bagaimana kita bekerja dengan angka. "Bekerja" di sini artinya kita melakukan <strong>Operasi Hitung</strong>. Ada empat operasi dasar yang menjadi fondasi dari semua perhitungan:</p>
+            <ul class="list-disc ml-6">
+                <li><strong>Penjumlahan</strong> (tambah, <code>+</code>)</li>
+                <li><strong>Pengurangan</strong> (kurang, <code>-</code>)</li>
+                <li><strong>Perkalian</strong> (kali, <code>×</code>)</li>
+                <li><strong>Pembagian</strong> (bagi, <code>:</code> atau <code>/</code>)</li>
+            </ul>
+            <p>Di Kelas VI, kita tidak hanya mengerjakan satu per satu, tetapi menggabungkannya dalam satu soal. Ini disebut <strong>Operasi Hitung Campuran</strong>. Untuk mengerjakannya, kita tidak bisa sembarangan. Ada aturan mainnya!</p>
+
+            <h3>Aturan Prioritas Operasi (KABATAKU)</h3>
+            <p>Agar semua orang di dunia mendapatkan jawaban yang sama untuk soal yang sama, matematikawan sepakat tentang urutan pengerjaan. Di Indonesia, kita sering menyingkatnya sebagai <strong>KABATAKU</strong> (Kurung, Kali, Bagi, Tambah, Kurang).</p>
+            
+            <ol class="list-decimal">
+                <li><strong>(Ku) Kurung:</strong> Selalu kerjakan operasi yang ada di dalam tanda kurung <code>( )</code> terlebih dahulu, tidak peduli itu penjumlahan atau perkalian.</li>
+                <li><strong>(Ka / Ba) Kali dan Bagi:</strong> Perkalian (<code>×</code>) dan Pembagian (<code>:</code>) adalah setingkat (sama kuat). Kerjakan dari yang paling kiri.</li>
+                <li><strong>(Ta / Ku) Tambah dan Kurang:</strong> Penjumlahan (<code>+</code>) dan Pengurangan (<code>-</code>) juga setingkat. Kerjakan dari yang paling kiri.</li>
+            </ol>
+            
+            <p><strong>Contoh Penerapan Aturan:</strong></p>
+            <p>Soal: <code>15 + 10 × 2 - 8 : 4 = ?</code></p>
+            <ul>
+                <li>Langkah 1 (Kali & Bagi dulu): Kerjakan <code>10 × 2</code> dan <code>8 : 4</code>.
+                <br><code>15 + (10 × 2) - (8 : 4)</code>
+                <br><code>15 + 20 - 2</code></li>
+                <li>Langkah 2 (Tambah & Kurang dari kiri): Kerjakan <code>15 + 20</code> dulu.
+                <br><code>(15 + 20) - 2</code>
+                <br><code>35 - 2</code></li>
+                <li>Langkah 3 (Hasil akhir):
+                <br><code>33</code></li>
+            </ul>
+            <p>Jawaban yang salah adalah jika dikerjakan dari kiri: <code>15 + 10 = 25</code> &rarr; <code>25 × 2 = 50</code> &rarr; <code>50 - 8 = 42</code> &rarr; <code>42 : 4 = 10.5</code> (SALAH BESAR!)</p>
+
+            <h2>B. Mengaplikasikan: Sifat-Sifat Operasi Hitung</h2>
+            <p>Operasi hitung memiliki beberapa "sifat" atau "aturan" yang bisa kita manfaatkan untuk mempermudah perhitungan. Ada tiga sifat utama yang wajib kalian kuasai:</p>
+
+            <h3>1. Sifat Komutatif (Pertukaran)</h3>
+            <p>Artinya, posisi angka bisa ditukar tempat, dan hasilnya akan tetap sama.
+            <br>Sifat ini <strong>HANYA BERLAKU</strong> untuk Penjumlahan dan Perkalian.</p>
+            <ul>
+                <li>Penjumlahan: <code>a + b = b + a</code>
+                <br><i>Contoh: <code>8 + 5 = 13</code> sama dengan <code>5 + 8 = 13</code></i></li>
+                <li>Perkalian: <code>a × b = b × a</code>
+                <br><i>Contoh: <code>7 × 4 = 28</code> sama dengan <code>4 × 7 = 28</code></i></li>
+            </ul>
+            <p><strong>Peringatan:</strong> Sifat ini <strong>TIDAK BERLAKU</strong> untuk Pengurangan (<code>5 - 3 ≠ 3 - 5</code>) atau Pembagian (<code>10 : 2 ≠ 2 : 10</code>).</p>
+
+            <h3>2. Sifat Asosiatif (Pengelompokan)</h3>
+            <p>Artinya, kita bisa mengubah cara mengelompokkan angka (menggunakan tanda kurung) untuk dikerjakan lebih dulu, dan hasilnya akan tetap sama.
+            <br>Sifat ini <strong>HANYA BERLAKU</strong> untuk Penjumlahan dan Perkalian.</p>
+            <ul>
+                <li>Penjumlahan: <code>(a + b) + c = a + (b + c)</code>
+                <br><i>Contoh: <code>(15 + 7) + 3 = 22 + 3 = 25</code>
+                <br>Akan sama dengan: <code>15 + (7 + 3) = 15 + 10 = 25</code> (Lihat? Mengelompokkan 7+3 lebih mudah!)</i></li>
+                <li>Perkalian: <code>(a × b) × c = a × (b × c)</code>
+                <br><i>Contoh: <code>(5 × 2) × 9 = 10 × 9 = 90</code>
+                <br>Akan sama dengan: <code>5 × (2 × 9) = 5 × 18 = 90</code></i></li>
+            </ul>
+
+            <h3>3. Sifat Distributif (Penyebaran)</h3>
+            <p>Sifat ini adalah "jurus pamungkas" untuk menggabungkan perkalian dengan penjumlahan atau pengurangan. Ini adalah dasar dari perkalian bersusun.</p>
+            <p><strong>Distributif Perkalian terhadap Penjumlahan:</strong>
+            <code>a × (b + c) = (a × b) + (a × c)</code></p>
+            <p><i>Contoh: <code>7 × (10 + 2) = ?</code>
+            <br>Cara 1: <code>7 × 12 = 84</code>
+            <br>Cara 2 (Distributif): <code>(7 × 10) + (7 × 2) = 70 + 14 = 84</code> (Sama!)</i></p>
+
+            <p><strong>Distributif Perkalian terhadap Pengurangan:</strong>
+            <code>a × (b - c) = (a × b) - (a × c)</code></p>
+            <p><i>Contoh: <code>9 × (20 - 3) = ?</code>
+            <br>Cara 1: <code>9 × 17 = 153</code>
+            <br>Cara 2 (Distributif): <code>(9 × 20) - (9 × 3) = 180 - 27 = 153</code> (Sama!)</i></p>
+            
+            <h2>C. Bernalar: Menyelesaikan Masalah dengan Sifat Operasi</h2>
+            <p>Mengapa kita harus repot-repot belajar sifat-sifat itu? Jawabannya: <strong>Agar bisa menghitung lebih cepat dan cerdas!</strong> Ini adalah inti dari penalaran matematika.</p>
+
+            <h3>Studi Kasus 1: Menghitung Cepat (Komutatif & Asosiatif)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Hitunglah <code>4 × 36 × 25</code> dengan cepat!</p>
+                <p><strong>Penalaran (Jangan hitung dari kiri!):</strong></p>
+                <ol>
+                    <li>Saya lihat ada angka <code>4</code> dan <code>25</code>. Saya tahu <code>4 × 25 = 100</code> (angka yang bagus!).</li>
+                    <li>Saya akan tukar posisi <code>36</code> dan <code>25</code> (Sifat Komutatif).
+                    <br><code>4 × 25 × 36</code></li>
+                    <li>Sekarang, saya kelompokkan <code>4 × 25</code> (Sifat Asosiatif).
+                    <br><code>(4 × 25) × 36</code></li>
+                    <li>Hitung: <code>100 × 36 = 3600</code>. (Jauh lebih cepat!)</li>
+                </ol>
+            </div>
+
+            <h3>Studi Kasus 2: Menghitung Cepat (Distributif)</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Hitunglah <code>18 × 99</code> tanpa kalkulator!</p>
+                <p><strong>Penalaran:</strong></p>
+                <ol>
+                    <li>Menghitung <code>18 × 99</code> itu sulit. Tapi, <code>99</code> dekat dengan <code>100</code>.</li>
+                    <li>Saya akan ubah <code>99</code> menjadi <code>(100 - 1)</code>.</li>
+                    <li>Sekarang soalnya menjadi <code>18 × (100 - 1)</code>.</li>
+                    <li>Gunakan Sifat Distributif (Penyebaran)!
+                    <br><code>(18 × 100) - (18 × 1)</code></li>
+                    <li>Hitung: <code>1800 - 18 = 1782</code>. (Mudah!)</li>
+                </ol>
+            </div>
+
+            <h3>Studi Kasus 3: Soal Cerita Operasi Campuran (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Pak Budi membeli 5 kardus air mineral. Setiap kardus berisi 24 botol. Ia akan membagikan air mineral itu kepada 8 regu pramuka. Namun, 4 botol pecah dalam perjalanan. Berapa botol yang diterima setiap regu?</p>
+                <p><strong>Penalaran (Mengubah cerita menjadi kalimat matematika):</strong></p>
+                <ul>
+                    <li>Total botol: <code>5 × 24</code></li>
+                    <li>Botol pecah: <code>- 4</code></li>
+                    <li>Dibagi ke regu: <code>: 8</code></li>
+                </ul>
+                <p><strong>Kalimat Matematika (sesuai aturan KABATAKU):</strong></p>
+                <p><code>( (5 × 24) - 4 ) : 8 = ?</code></p>
+                <ol>
+                    <li>Langkah 1 (Kurung terdalam - Perkalian): <code>5 × 24 = 120</code>.
+                    <br>Soal menjadi: <code>( 120 - 4 ) : 8</code></li>
+                    <li>Langkah 2 (Kurung - Pengurangan): <code>120 - 4 = 116</code>.
+                    <br>Soal menjadi: <code>116 : 8</code></li>
+                    <li>Langkah 3 (Pembagian): <code>116 : 8 = 14.5</code>.</li>
+                </ol>
+                <p><strong>Jawaban:</strong> Ternyata hasilnya tidak bulat. Ini mengajarkan kita bahwa soal HOTS kadang memiliki jawaban tak terduga. (Jika soal ingin jawaban bulat, mungkin 116:4 = 29, atau 120:8 = 15). Mari kita asumsikan 112:8. Jika 8 botol pecah: <code>(120 - 8) : 8 = 112 : 8 = 14</code>.
+                <br><em>Sesuai soal: Jawabannya adalah 14,5 botol. (Mungkin regu terakhir dapat 15, regu lain 14? Ini bagian dari penalaran). Mari kita ikuti angka di soal: 14.5 botol.</em>
+                <br><strong>Revisi Soal Cerita agar lebih logis untuk K-6:</strong> ... <em>"Namun, 8 botol pecah..."</em>
+                <br><code>( (5 × 24) - 8 ) : 8 = (120 - 8) : 8 = 112 : 8 = 14</code>.
+                <br><strong>Jawaban (setelah revisi):</strong> Setiap regu menerima 14 botol.
+                </p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar: Sistem Pertidaksamaan Linear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <style>
+        /* Menggunakan CSS yang sama dari template */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .content h1 {
+            font-size: 2.25rem; /* 36px */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0F172A;
+        }
+        .content h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 0.25rem;
+        }
+        .content h3 {
+            font-size: 1.5rem; /* 24px */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #334155;
+        }
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content ul, .content ol {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+        .content strong {
+            color: #0F172A;
+        }
+        .content code {
+            background-color: #E2E8F0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 600;
+        }
+        .content .meta-info {
+            background-color: #F1F5F9;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem; /* 14px */
+            color: #475569;
+        }
+        /* Style tambahan untuk teks contoh */
+        .content .text-example {
+            background-color: #FFFBEB; /* Kuning muda */
+            border: 1px solid #FDE68A; /* Kuning */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .content .text-example-green {
+            background-color: #F0FDF4; /* Hijau muda */
+            border: 1px solid #BBF7D0; /* Hijau */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-12">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 sm:p-8 lg:p-10 rounded-xl shadow-md border border-gray-200">
+        <article class="content">
+            <h1>Materi Ajar: Sistem Pertidaksamaan Linear</h1>
+
+            <div class="meta-info">
+                <p class="mb-1"><strong>Mata Pelajaran:</strong> Matematika</p>
+                <p class="mb-1"><strong>Elemen:</strong> Aljabar</p>
+                <p><strong>Kompetensi:</strong> Memahami, mengaplikasikan, dan bernalar yang lebih tinggi untuk menyelesaikan permasalahan terkait cakupan sub-elemen Sistem pertidaksamaan linear multivariabel.</p>
+            </div>
+
+            <h2>A. Memahami: Konsep Dasar Pertidaksamaan Linear</h2>
+            <p>Selamat pagi, anak-anak! Hari ini kita akan masuk ke topik yang sangat penting di dalam aljabar, yaitu Pertidaksamaan Linear. Ini adalah fondasi untuk topik yang lebih besar yang disebut <strong>Program Linear</strong>.</p>
+            
+            <h3>1. Apa itu Pertidaksamaan Linear Dua Variabel (PtLDV)?</h3>
+            <p>Mari kita bedah namanya:</p>
+            <ul>
+                <li><strong>Pertidaksamaan:</strong> Kalimat matematika yang menggunakan tanda ketidaksamaan: <code>&lt;</code> (kurang dari), <code>&gt;</code> (lebih dari), <code>≤</code> (kurang dari atau sama dengan), atau <code>≥</code> (lebih dari atau sama dengan).</li>
+                <li><strong>Linear:</strong> Semua variabelnya berpangkat satu.</li>
+                <li><strong>Dua Variabel:</strong> Melibatkan dua variabel, biasanya <code>x</code> dan <code>y</code>.</li>
+            </ul>
+            <p>Contoh: <code>2x + 3y ≤ 12</code>, <code>x - y > 5</code>, <code>x ≥ 0</code>.</p>
+            <p>Berbeda dengan <i>persamaan</i> (<code>=</code>) yang solusinya berupa garis lurus di grafik, solusi dari <i>pertidaksamaan</i> adalah sebuah <strong>daerah</strong>, yang kita sebut <strong>Daerah Himpunan Penyelesaian (DHP)</strong>.</p>
+
+            <h3>2. Cara Menentukan DHP dari sebuah PtLDV</h3>
+            <p>Mari kita ambil contoh: <code>2x + y ≤ 6</code></p>
+            <ol class="list-decimal">
+                <li><strong>Gambar Garis Batas:</strong> Ubah tanda pertidaksamaan menjadi <code>=</code>.
+                <br><code>2x + y = 6</code>
+                <br>Cari titik potong:
+                <ul>
+                    <li>Jika <code>x = 0</code>, maka <code>y = 6</code>. Titik: (0, 6).</li>
+                    <li>Jika <code>y = 0</code>, maka <code>2x = 6</code> &rarr; <code>x = 3</code>. Titik: (3, 0).</li>
+                </ul>
+                Tarik garis lurus yang menghubungkan (0, 6) dan (3, 0).
+                <br><strong>Penting:</strong> Karena tandanya <code>≤</code> (ada sama dengan), garisnya digambar <strong>penuh/tegas</strong>. Jika tandanya <code>&lt;</code> atau <code>&gt;</code>, garisnya digambar <strong>putus-putus</strong>.
+                </li>
+                <li><strong>Uji Titik (Test Point):</strong> Ambil satu titik yang mudah di luar garis, biasanya <code>(0, 0)</code>.
+                <br>Masukkan <code>(0, 0)</code> ke pertidaksamaan <code>2x + y ≤ 6</code>:
+                <br><code>2(0) + (0) ≤ 6</code>
+                <br><code>0 ≤ 6</code>
+                </li>
+                <li><strong>Tentukan Daerah Arsiran:</strong>
+                <br>Pernyataan <code>0 ≤ 6</code> adalah <strong>BENAR</strong>.
+                <br>Artinya, daerah yang ada titik (0,0) adalah daerah penyelesaian. Kita arsir daerah tersebut. (Catatan: Ada juga metode "arsir daerah yang salah" agar DHP-nya bersih, tapi kita pakai metode arsir daerah yang benar dulu). 
+                </li>
+            </ol>
+
+            <h2>B. Mengaplikasikan: Sistem Pertidaksamaan Linear</h2>
+            <p>Sebuah "Sistem" berarti ada lebih dari satu pertidaksamaan yang harus dipenuhi secara bersamaan. DHP dari sebuah sistem adalah <strong>irisan</strong> atau <strong>daerah tumpukan</strong> dari semua arsiran masing-masing pertidaksamaan.</p>
+            <p>Paling sering, kita akan bekerja dengan "multivariabel" dalam konteks dua variabel (<code>x</code> dan <code>y</code>) karena bisa digambarkan di bidang Kartesius.</p>
+
+            <h3>Studi Kasus 1: Menggambar DHP Sistem</h3>
+            <div class="text-example">
+                <p><strong>Soal:</strong> Tentukan Daerah Himpunan Penyelesaian (DHP) dari sistem berikut:
+                <br>1. <code>x + y ≤ 5</code>
+                <br>2. <code>2x + y ≤ 8</code>
+                <br>3. <code>x ≥ 0</code>
+                <br>4. <code>y ≥ 0</code>
+                </p>
+                <p><strong>Penyelesaian:</strong></p>
+                <ol>
+                    <li><strong>Garis 1 (<code>x + y = 5</code>):</strong> Titik potong (0, 5) dan (5, 0). Uji (0,0) &rarr; <code>0 ≤ 5</code> (BENAR). Arsir ke bawah/kiri.</li>
+                    <li><strong>Garis 2 (<code>2x + y = 8</code>):</strong> Titik potong (0, 8) dan (4, 0). Uji (0,0) &rarr; <code>0 ≤ 8</code> (BENAR). Arsir ke bawah/kiri.</li>
+                    <li><strong>Garis 3 (<code>x = 0</code>):</strong> Ini adalah sumbu Y. Karena <code>x ≥ 0</code>, arsir ke kanan.</li>
+                    <li><strong>Garis 4 (<code>y = 0</code>):</strong> Ini adalah sumbu X. Karena <code>y ≥ 0</code>, arsir ke atas.</li>
+                </ol>
+                <p><strong>Hasil:</strong> DHP adalah daerah segi empat yang tertutup di Kuadran I, dibatasi oleh sumbu X, sumbu Y, garis 1, dan garis 2. </p>
+            </div>
+
+            <h2>C. Bernalar: Menyelesaikan Masalah (Program Linear)</h2>
+            <p>Inilah inti dari "bernalar yang lebih tinggi". Kita menggunakan sistem pertidaksamaan linear untuk memecahkan masalah optimasi di dunia nyata, yang disebut <strong>Program Linear</strong>.</p>
+            <p>Tujuannya adalah untuk menemukan nilai <strong>maksimum</strong> (misal: keuntungan, pendapatan) atau <strong>minimum</strong> (misal: biaya, pengeluaran) dari suatu kondisi yang memiliki batasan.</p>
+            
+            <h3>Konsep Kunci Program Linear:</h3>
+            <ul class="list-disc ml-6">
+                <li><strong>Model Matematika:</strong> Menerjemahkan soal cerita menjadi sistem pertidaksamaan (disebut <strong>fungsi kendala</strong>).</li>
+                <li><strong>Fungsi Objektif (Tujuan):</strong> Fungsi yang akan dimaksimalkan/diminimalkan, bentuknya <code>f(x, y) = ax + by</code>.</li>
+                <li><strong>Metode Uji Titik Pojok:</strong> Nilai optimum (maks/min) PASTI terjadi di salah satu <strong>titik pojok (verteks)</strong> dari Daerah Himpunan Penyelesaian (DHP).</li>
+            </ul>
+
+            <h3>Studi Kasus 2: Soal Cerita (HOTS)</h3>
+            <div class="text-example-green">
+                <p><strong>Soal:</strong> Seorang pengusaha parkir memiliki lahan seluas 240 m². Ia hanya bisa menampung maksimal 30 kendaraan. Untuk sebuah mobil, diperlukan lahan 6 m² dan bus 24 m². Biaya parkir mobil Rp5.000/jam dan bus Rp15.000/jam. Berapa pendapatan maksimum yang bisa diperoleh pengusaha itu per jam?</p>
+                
+                <p><strong>Penalaran (Membuat Model Matematika):</strong></p>
+                <ol>
+                    <li><strong>Tentukan Variabel:</strong>
+                    <br><code>x</code> = jumlah mobil
+                    <br><code>y</code> = jumlah bus
+                    </li>
+                    <li><strong>Buat Fungsi Kendala (Batasan):</strong>
+                    <ul>
+                        <li>Kapasitas Tampung: <code>x + y ≤ 30</code></li>
+                        <li>Kapasitas Lahan: <code>6x + 24y ≤ 240</code> (Bisa disederhanakan, bagi 6) &rarr; <code>x + 4y ≤ 40</code></li>
+                        <li>Non-negatif: <code>x ≥ 0</code> (Mobil tidak mungkin minus)</li>
+                        <li>Non-negatif: <code>y ≥ 0</code> (Bus tidak mungkin minus)</li>
+                    </ul>
+                    </li>
+                    <li><strong>Buat Fungsi Objektif (Tujuan):</strong>
+                    <br>Pendapatan: <code>f(x, y) = 5000x + 15000y</code> &larr; Ini yang akan kita maksimalkan.
+                    </li>
+                </ol>
+
+                <p><strong>Aplikasi (Mencari Titik Pojok DHP):</strong></p>
+                <p>Kita perlu menggambar DHP dari sistem: <code>x + y ≤ 30</code>, <code>x + 4y ≤ 40</code>, <code>x ≥ 0</code>, <code>y ≥ 0</code>.</p>
+                <ol>
+                    <li>Titik Pojok A: <code>(0, 0)</code></li>
+                    <li>Titik Pojok B (di sumbu X): Dari <code>x + y = 30</code>, jika <code>y=0</code>, <code>x=30</code>. Titik: <code>(30, 0)</code>.</li>
+                    <li>Titik Pojok C (di sumbu Y): Dari <code>x + 4y = 40</code>, jika <code>x=0</code>, <code>4y=40</code> &rarr; <code>y=10</code>. Titik: <code>(0, 10)</code>.</li>
+                    <li>Titik Pojok D (Perpotongan <code>x+y=30</code> dan <code>x+4y=40</code>):
+                        <br><code>x + 4y = 40</code>
+                        <br><code>x +  y = 30</code>
+                        <br>------------------ (Dikurangi)
+                        <br><code>3y = 10</code> &rarr; <code>y = 10/3</code>
+                        <br><code>x + (10/3) = 30</code> &rarr; <code>x = 30 - 10/3 = 90/3 - 10/3 = 80/3</code>
+                        <br>Titik: <code>(80/3, 10/3)</code>
+                    </li>
+                </ol>
+                <p><em>Catatan: Karena <code>x</code> dan <code>y</code> adalah jumlah kendaraan, idealnya harus bilangan bulat. Namun, kita tetap uji titik pojok ini. <code>x=80/3 ≈ 26.6</code> dan <code>y=10/3 ≈ 3.3</code>.</em></p>
+
+                <p><strong>Bernalar (Uji Titik Pojok ke Fungsi Objektif):</strong></p>
+                <p>Kita uji semua titik pojok ke <code>f(x, y) = 5000x + 15000y</code>:</p>
+                <ul>
+                    <li>A (0, 0): <code>5000(0) + 15000(0) = 0</code></li>
+                    <li>B (30, 0): <code>5000(30) + 15000(0) = 150.000</code></li>
+                    <li>C (0, 10): <code>5000(0) + 15000(10) = 150.000</code></li>
+                    <li>D (80/3, 10/3): <code>5000(80/3) + 15000(10/3) = 400000/3 + 150000/3 = 550000/3 ≈ 183.333</code></li>
+                </ul>
+                <p><strong>Jawaban:</strong> Pendapatan maksimum yang bisa diperoleh adalah <strong>Rp 183.333</strong> (jika kendaraan bisa dihitung pecahan, atau jika ini adalah rata-rata jam). Jika harus bulat, kita perlu menguji titik-titik integer di sekitar (26.6, 3.3) yang masih di dalam DHP, seperti (26, 3) atau (25, 3), dsb. Namun, berdasarkan metode titik pojok, nilai tertingginya adalah Rp 183.333.</p>
+                <p><em>(Dalam konteks soal HOTS, seringkali jawaban tidak bulat dan menguji pemahaman konsep bahwa nilai maksimum ada di perpotongan, meskipun itu pecahan).</em></p>
+            </div>
+
+        </article>
+    </div>
+
+</body>
+</html>
